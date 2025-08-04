@@ -1,5 +1,9 @@
+[user]
+  name={{.git_name}}
+  email={{.git_email}}
+
 [core]
-  excludesfile = ~/.gitignore
+  excludesfile = {{.xdgConfigDir}}/git/ignore
 
 [merge]
   conflictStyle = zdiff3
@@ -65,7 +69,7 @@
   la = "!git finda"
 
 [commit]
-  template = ~/.commit-template
+  template = {{.xdgConfigDir}}/git/commit-template
 
 # Allow local customizations in the .gitconfig.local file
 [include]

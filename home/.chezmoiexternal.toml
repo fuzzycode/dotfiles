@@ -1,0 +1,6 @@
+[".config/emacs"]
+    type="git-repo"
+    url="https://github.com/doomemacs/doomemacs.git"
+[".config/doom"]
+    type = "git-repo"
+    url = "https://github.com/fuzzycode/doom.d.git"
