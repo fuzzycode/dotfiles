@@ -4,5 +4,8 @@ export PATH="$HOME/.dotfiles/git/scripts":$PATH
 # Disable homebrew hints
 export HOMEBREW_NO_ENV_HINTS=1
 
+# Should only exist on macOS when using the default terminal.
+export SHELL_SESSIONS_DISABLE=1
+
 # Local config
 [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local

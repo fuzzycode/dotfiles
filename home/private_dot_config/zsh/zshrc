@@ -1,4 +1,8 @@
 
+#XDG setup
+export HISTFILE="$XDG_STATE_HOME"/zsh/history
+compinit -d "$XDG_CACHE_HOME"/zsh/zcompdump-"$ZSH_VERSION"
+
 #nvm configuration
 export NVM_DIR="$HOME/.nvm"
 export NVM_COMPLETION=true
@@ -27,7 +31,7 @@ else
 fi
 
 # ripgrep
-export RIPGREP_CONFIG_PATH=~/.ripgreprc
+# export RIPGREP_CONFIG_PATH=~/.ripgreprc
 
 # FZF settings
 export FZF_COMPLETION_TRIGGER='**'

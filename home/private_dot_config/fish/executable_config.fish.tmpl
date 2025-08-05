@@ -1,0 +1,73 @@
+#!/usr/bin/env fish
+
+#Setup base XDG structure
+set -x XDG_DATA_HOME ~/.local/share
+set -x XDG_CONFIG_HOME ~/.config
+set -x XDG_CACHE_HOME ~/Library/Caches
+set -x XDG_STATE_HOME ~/.local/state
+set -x XDG_BIN_HOME ~/.local/bin
+set -x XDG_RUNTIME_DIR $(getconf DARWIN_USER_TEMP_DIR)
+
+fish_add_path $XDG_BIN_HOME
+
+set -Ux fisher_path $XDG_DATA_HOME/fish
+
+# Add homebrew directories to path
+fish_add_path /opt/homebrew/bin/
+
+# Add my custom git scripts to path
+# fish_add_path ~/.dotfiles/git/scripts
+
+# Add doom bin folder to path
+fish_add_path $XDG_CONFIG_HOME/emacs/bin
+
+set -x RIPGREP_CONFIG_PATH $XDG_CONFIG_HOME/ripgrep/ripgreprc
+
+#clear greeting message
+set -U fish_greeting
+
+set -x LANG en_US.UTF-8
+set -x HOMEBREW_NO_ENV_HINTS 1
+set -x EDITOR emacsclient
+set -x FORGIT_NO_ALIASES 1
+
+# Setup the interactive shell
+if status is-interactive
+    starship init fish | source
+
+    # Abbreviations
+    abbr --add la eza --long --all --icons=auto
+    abbr --add ls eza
+    abbr --add tree eza --tree
+    abbr --add cdr cd-gitroot
+
+
+    # Aliases
+    alias c clear
+    alias s "source $XDG_CONFIG_HOME/fish/config.fish"
+    alias gs 'git status'
+    alias gd 'git diff'
+    alias gt 'git difftool'
+    alias ca 'chezmoi apply '
+    alias ci 'chezmoi diff '
+
+    # Special aliases when running fish from vterm
+    if test 'vterm' = "$INSIDE_EMACS"
+        alias dired vd
+    end
+end
+
+# Setup things to not be in my HOME but to use the XDG folders instead
+set -x LESSHISTFILE $XDG_STATE_HOME/lesshst
+set -x PLATFORMIO_CORE_DIR $XDG_DATA_HOME/platformio
+set -x CARGO_HOME $XDG_DATA_HOME/cargo
+set -x ZDOTDIR $XDG_CONFIG_HOME/zsh
+set -x _Z_DATA $XDG_DATA_HOME/z
+
+# Load fzf configuration
+source $XDG_CONFIG_HOME/fish/fzf.fish
+
+# Load local config if it exists
+# if test -e ~/.config.local.fish
+    # source ~/.config.local.fish
+# end

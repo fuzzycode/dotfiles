@@ -6,6 +6,8 @@
 {{ $git_name := promptStringOnce . "git_name" "Name for the author/committer" "Björn Larsson" }}
 {{ $git_email := promptStringOnce . "git_email" "Git email address for the author/committer" "develop@bjornlarsson.net" }}
 
+{{ $github_user := promptStringOnce . "github_user" "Github user name" "fuzzycode" }}
+
 
 [data]
     personal_setup = {{ $personal }}
@@ -14,6 +16,7 @@
 
     git_name = {{ $git_name | quote }}
     git_email = {{ $git_email | quote }}
+    github_user = {{ $github_user | quote }}
 
     xdgCacheDir  = "{{ env "XDG_CACHE_HOME" | default "{{ .chezmoi.homeDir }}/.cache" }}"
     xdgConfigDir = "{{ env "XDG_CONFIG_HOME" | default "{{ .chezmoi.homeDir }}/.config" }}"
