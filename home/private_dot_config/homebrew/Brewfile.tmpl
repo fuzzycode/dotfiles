@@ -2,9 +2,12 @@ tap "1password/tap"
 tap "d12frosted/emacs-plus"
 tap "homebrew/services"
 
+{{ if .personal_setup }}
+brew "arduino-cli"
+{{ end }}
+
 brew "abseil"
 brew "ack"
-brew "arduino-cli"
 brew "ast-grep"
 brew "libunistring"
 brew "bash"
@@ -110,6 +113,11 @@ brew "xclip"
 brew "zsh"
 brew "d12frosted/emacs-plus/emacs-plus@30", args: ["with-savchenkovaleriy-big-sur-curvy-3d-icon", "with-xwidgets"]
 
+{{ if .personal_setup }}
+cask "graphql-playground"
+cask "mactex"
+{{ end }}
+
 cask "1password-cli"
 cask "font-ibm-plex"
 cask "font-inconsolata"
@@ -119,5 +127,3 @@ cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-juliamono"
 cask "font-overpass"
-cask "graphql-playground"
-cask "mactex"
