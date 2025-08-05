@@ -2,6 +2,12 @@
   name={{.git_name}}
   email={{.git_email}}
 
+[github]
+   user={{.github_user}}
+
+[init]
+    defaultBranch = main
+
 [core]
   excludesfile = {{.xdgConfigDir}}/git/ignore
 
@@ -30,6 +36,8 @@
 
 [fetch]
   prune = true
+  pruneTags = true
+  all = true
 
 [alias]
   # Convenience aliases
