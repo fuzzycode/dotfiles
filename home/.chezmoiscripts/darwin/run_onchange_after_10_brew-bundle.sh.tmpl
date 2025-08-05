@@ -1,0 +1,10 @@
+{{- if lookPath "brew" -}}
+#!/bin/bash
+
+# Ensure this script runs on Brewfile changes by including a hash of its file contents:
+# Brewfile: {{ include (joinPath .xdgConfigDir "homebrew" "Brewfile") | sha256sum }}
+
+eval "$(brew shellenv)"
+brew bundle --file {{ (joinPath .xdgConfigDir "homebrew" "Brewfile") }}
+
+{{ end -}}
