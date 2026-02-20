@@ -1,0 +1,32 @@
+# Ghostty configuration
+font-family = JetBrainsMono Nerd Font
+font-size = 16
+theme = Rose Pine Moon
+command = /opt/homebrew/bin/fish
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+
+# Window & visual
+window-padding-x = 8
+window-padding-y = 4,8
+window-padding-color = extend
+window-padding-balance = true
+window-save-state = always
+
+# Splits
+unfocused-split-opacity = 0.85
+keybind = super+arrow_left=goto_split:left
+keybind = super+arrow_right=goto_split:right
+keybind = super+arrow_up=goto_split:up
+keybind = super+arrow_down=goto_split:down
+
+# Quality of life
+mouse-hide-while-typing = true
+confirm-close-surface = false
+
+# macOS
+macos-titlebar-style = tabs
+macos-option-as-alt = true
