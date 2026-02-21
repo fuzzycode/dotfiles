@@ -49,6 +49,7 @@ if status is-interactive
     alias gd 'git diff'
     alias gt 'git difftool'
     alias cc 'clear; copilot'
+    alias cop '_copilot_with_permissions'
     alias ca 'chezmoi apply '
     alias ci 'chezmoi diff '
 
@@ -70,6 +71,32 @@ set -x RUSTUP_HOME $XDG_DATA_HOME/rustup
 
 # Load fzf configuration
 source $XDG_CONFIG_HOME/fish/fzf.fish
+
+function _copilot_with_permissions
+    set -l args \
+        --allow-tool 'shell(mkdir)' \
+        --allow-tool 'shell(ls)' \
+        --allow-tool 'shell(cat)' \
+        --allow-tool 'shell(head)' \
+        --allow-tool 'shell(tail)' \
+        --allow-tool 'shell(wc)' \
+        --allow-tool 'shell(find)' \
+        --allow-tool 'shell(which)' \
+        --allow-tool 'shell(echo)' \
+        --allow-tool 'shell(open)' \
+        --allow-tool 'shell(git:*)' \
+        --allow-tool 'shell(chezmoi:*)' \
+        --allow-tool 'shell(gh:*)' \
+        --allow-tool 'write'
+{{ if .personal_setup }}
+    set -a args \
+        --allow-tool 'shell(brew:*)' \
+        --allow-tool 'shell(npm:*)' \
+        --allow-tool 'shell(pip:*)' \
+        --allow-tool 'shell(cargo:*)'
+{{ end }}
+    copilot $args $argv
+end
 
 # Load local config if it exists
 # if test -e ~/.config.local.fish
