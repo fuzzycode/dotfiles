@@ -1,0 +1,22 @@
+{{- if lookPath "code" -}}
+#!/bin/bash
+
+# Ensure this script runs on VS Code config changes by including hashes:
+# settings.json: {{ include (joinPath .xdgConfigDir "vscode" "settings.json") | sha256sum }}
+# keybindings.json: {{ include (joinPath .xdgConfigDir "vscode" "keybindings.json") | sha256sum }}
+# mcp.json: {{ include (joinPath .xdgConfigDir "vscode" "mcp.json") | sha256sum }}
+
+set -eufo pipefail
+
+VSCODE_USER_DIR="$HOME/Library/Application Support/Code/User"
+SOURCE_DIR="{{ .xdgConfigDir }}/vscode"
+
+mkdir -p "$VSCODE_USER_DIR"
+
+cp "$SOURCE_DIR/settings.json" "$VSCODE_USER_DIR/settings.json"
+cp "$SOURCE_DIR/keybindings.json" "$VSCODE_USER_DIR/keybindings.json"
+cp "$SOURCE_DIR/mcp.json" "$VSCODE_USER_DIR/mcp.json"
+
+echo "VS Code config updated."
+
+{{ end -}}

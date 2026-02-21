@@ -1,0 +1,18 @@
+{{- if lookPath "code" -}}
+# Ensure this script runs on VS Code config changes by including hashes:
+# settings.json: {{ include (joinPath .xdgConfigDir "vscode" "settings.json") | sha256sum }}
+# keybindings.json: {{ include (joinPath .xdgConfigDir "vscode" "keybindings.json") | sha256sum }}
+# mcp.json: {{ include (joinPath .xdgConfigDir "vscode" "mcp.json") | sha256sum }}
+
+$VscodeUserDir = Join-Path $env:APPDATA "Code" "User"
+$SourceDir = "{{ .xdgConfigDir }}/vscode"
+
+New-Item -ItemType Directory -Force -Path $VscodeUserDir | Out-Null
+
+Copy-Item -Path "$SourceDir/settings.json" -Destination "$VscodeUserDir/settings.json" -Force
+Copy-Item -Path "$SourceDir/keybindings.json" -Destination "$VscodeUserDir/keybindings.json" -Force
+Copy-Item -Path "$SourceDir/mcp.json" -Destination "$VscodeUserDir/mcp.json" -Force
+
+Write-Host "VS Code config updated."
+
+{{ end -}}
