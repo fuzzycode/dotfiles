@@ -29,4 +29,4 @@ confirm-close-surface = false
 
 # macOS
 macos-titlebar-style = tabs
-macos-option-as-alt = true
+macos-option-as-alt = left
