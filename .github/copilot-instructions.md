@@ -1,0 +1,80 @@
+# Copilot Instructions
+
+If an instruction seems unintuitive or likely wrong, ask for clarification before proceeding.
+
+## Architecture
+
+This is a **chezmoi**-managed dotfiles repository. The chezmoi source root is remapped to `home/` via `.chezmoiroot`, so all managed files live under `home/`, not the repo root.
+
+The target environment is **macOS (Darwin)** with **Fish** as the primary shell. Zsh config exists but is minimal.
+
+### Chezmoi File Naming
+
+Chezmoi encodes file attributes through naming prefixes and suffixes:
+
+- `dot_` → `.` in the target path (e.g., `dot_ignore` → `~/.ignore`)
+- `private_` → restrictive permissions (e.g., `private_dot_config/` → `~/.config/`)
+- `executable_` → sets the execute bit
+- `empty_` → ensures the file exists, even if empty
+- `.tmpl` suffix → Go template, rendered by chezmoi before applying
+
+Scripts use the pattern `run_onchange_after_NN_<name>.sh.tmpl` where `NN` controls execution order.
+
+### Template Variables
+
+Available in `.tmpl` files via Go template syntax:
+
+- `.personal_setup` (bool) — distinguishes personal vs. work machines
+- `.name`, `.email` — user identity
+- `.git_name`, `.git_email`, `.github_user` — git/GitHub identity
+- `.xdgCacheDir`, `.xdgConfigDir`, `.xdgDataDir`, `.xdgStateDir` — XDG base directories
+- `.chezmoi.os` — OS detection (`darwin`, `windows`, `linux`)
+- `.chezmoi.homeDir` — home directory
+
+### Platform-Specific Scripts
+
+Scripts in `home/.chezmoiscripts/` are organized by platform:
+
+- `common/` — runs on all platforms
+- `darwin/` — macOS only
+- `windows/` — Windows only (currently empty)
+
+## Conventions
+
+### Code Style
+
+Per `.editorconfig`:
+
+- LF line endings, always end files with a newline
+- **Templates (`.tmpl`) and Fish (`.fish`)**: 4-space indent
+- **YAML**: 2-space indent
+
+### Adding New Tool Configs
+
+Place config files under `home/private_dot_config/<toolname>/` using appropriate chezmoi prefixes. Use the `.tmpl` suffix only when the file needs template variables or conditional logic. Prefer XDG Base Directory standard paths (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, etc.) when configuring tools.
+
+### VS Code Config
+
+VS Code config is managed via chezmoi with a **copy script**, not directly. The source of truth is:
+
+- `home/private_dot_config/vscode/settings.json.tmpl`
+- `home/private_dot_config/vscode/keybindings.json`
+- `home/private_dot_config/vscode/mcp.json`
+
+**Always edit these source files**, never the active VS Code location (`~/Library/Application Support/Code/User/` on macOS, `%APPDATA%/Code/User/` on Windows). A `run_onchange` script copies files to the platform-specific location when `chezmoi apply` runs.
+
+### Applying Changes
+
+After making changes to chezmoi source files, run `chezmoi apply` to apply them to the target system.
+
+### Homebrew Packages
+
+The Brewfile at `home/private_dot_config/homebrew/Brewfile.tmpl` is a template. Packages only needed on personal machines must be wrapped in `{{ if .personal_setup }}...{{ end }}`.
+
+### External Repos
+
+Managed via `home/.chezmoiexternal.toml` as `type = "git-repo"` entries. Currently manages Doom Emacs and its personal config.
+
+### Security
+
+**Never commit sensitive data** — no passwords, tokens, API keys, private keys, or secrets of any kind. This is a public dotfiles repository. Always audit every change before committing to ensure nothing sensitive is included. Use chezmoi's template variables or external secret managers for any values that must remain private.
