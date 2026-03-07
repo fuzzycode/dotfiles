@@ -24,6 +24,11 @@
     xdgStateDir  = "{{ env "XDG_STATE_HOME" | default "{{ .chezmoi.homeDir }}/.local/state" }}"
 
 
+{{ if lookPath "fish" -}}
+[cd]
+    command = "fish"
+
+{{ end -}}
 [diff]
 {{ if lookPath "difft" -}}
     command = "difft"
