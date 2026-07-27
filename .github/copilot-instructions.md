@@ -60,7 +60,7 @@ Place config files under `home/private_dot_config/<toolname>/` using appropriate
 VS Code config is managed via chezmoi with a **copy script**, not directly. The source of truth is:
 
 - `home/private_dot_config/vscode/settings.json.tmpl`
-- `home/private_dot_config/vscode/keybindings.json`
+- `home/private_dot_config/vscode/keybindings.jsonc`
 - `home/private_dot_config/vscode/mcp.json`
 
 **Always edit these source files**, never the active VS Code location (`~/Library/Application Support/Code/User/` on macOS, `%APPDATA%/Code/User/` on Windows). A `run_onchange` script copies files to the platform-specific location when `chezmoi apply` runs.

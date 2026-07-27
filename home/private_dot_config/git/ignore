@@ -69,7 +69,6 @@ cscope.po.out
 # Configurarion Files #
 #######################
 .agignore
-.pre-commit-config.yaml
 .clang_complete
 .ycm_extra_flags
 .cquery
