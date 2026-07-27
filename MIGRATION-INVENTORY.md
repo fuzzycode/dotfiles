@@ -62,14 +62,14 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `aliases` | `~/.aliases` | `candidate` | Portable Fish aliases and helpers migrated; review remaining process helper and Zsh-only entries |
 | `antigen` | `~/.antigen` | `retire` | Active symlink removed; legacy submodule remains pending repository cleanup |
 | `antigenrc` | `~/.antigenrc` | `retire` | Already absent from the current home directory and no longer supported |
-| `ctags` | `~/.ctags` | `candidate` | Legacy-only ctags exclusions; review whether Universal Ctags is still used |
+| `ctags` | `~/.ctags` | `retire` | Never used; LSP tooling is preferred |
 | `doom.d` | `~/.doom.d` or XDG Doom path | `managed` | Chezmoi external owns the XDG checkout; local external repository has uncommitted changes and must be preserved |
 | `fish/**` | `~/.config/fish/**` | `blocked` | Legacy files have uncommitted changes; compare individually |
 | `git/commit-template` | Git commit template | `managed` | Current chezmoi has an equivalent file |
 | `git/gitconfig` | `~/.gitconfig` | `candidate` | Current chezmoi uses `~/.config/git/config`; decide whether to retain or replace |
 | `git/gitignore` | Git global excludes | `managed` | Current chezmoi has an equivalent file |
 | `git/scripts/**` | `~/.dotfiles/git/scripts/**` | `candidate` | Legacy-only helpers; review individually and replace the old path before migration |
-| `globalrc` | `~/.globalrc` | `legacy` | Large GNU GLOBAL config remains behind a legacy symlink; migrate only if GNU GLOBAL is still used |
+| `globalrc` | `~/.globalrc` | `retire` | Never used; GNU Global is not part of the active toolchain |
 | `ignore` | `~/.ignore` | `managed` | Current chezmoi has an equivalent file |
 | `nvim/**` | Neovim config | `candidate` | Separate migration decision; legacy tree has uncommitted changes |
 | `nvim-vanilla/**` | Neovim alternate config | `candidate` | Review intended target and profile/platform scope |
@@ -89,7 +89,6 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.zprofile.local` | Local Zsh fragment | `local-only` | Contains Homebrew shell initialization; keep local or make platform-aware |
 | `~/.zshenv.local` | Local Zsh fragment | `local-only` | Contains Cargo initialization and a local workspace path; review privacy and portability |
 | `~/.zshrc.local` | Local Zsh fragment | `local-only` | Contains prompt customization; likely safe to keep local |
-| `~/.globalrc` | Symlink to legacy file | `legacy` | Decide whether to migrate or retire |
 | `~/.authinfo.gpg` | Local encrypted credentials file | `local-only` | Keep out of public repository; evaluate separate secret workflow only if needed |
 | `~/.config/gh/hosts.yml` | Local GitHub CLI credentials | `local-only` | Keep out of repository |
 | `~/.doom.local.el` | Local Doom customization | `local-only` | Review privacy and ownership before migration |

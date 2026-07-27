@@ -63,11 +63,11 @@ The following remain in `~/Workspace/dotfiles` and have not been migrated or ret
 
 - `aliases`
 - `antigen` and `antigenrc` (retired from the active setup; legacy submodule remains for later cleanup)
-- `ctags`
+- `ctags` (retired; LSP tooling is preferred)
 - `doom.d`
 - `fish/**`
 - `git/**`
-- `globalrc`
+- `globalrc` (retired; GNU Global is not used)
 - `nvim/**`
 - `ripgreprc`
 - `starship.toml`
@@ -81,7 +81,6 @@ The legacy repository currently has uncommitted changes. Its working tree must b
 
 These are present on the current macOS machine but are not currently managed by chezmoi:
 
-- `~/.globalrc` -> legacy `globalrc`
 - `~/.config.local.fish`
 - `~/.zprofile.local`
 - `~/.zshenv.local`
