@@ -1,0 +1,103 @@
+# Dotfiles Ownership
+
+This repository is the active chezmoi source state for the dotfiles setup.
+
+## Repository Roles
+
+- `~/.local/share/chezmoi` is authoritative for files listed by `chezmoi managed`.
+- `~/Workspace/dotfiles` is the legacy Dotbot repository. It is reference material only until individual files are reviewed and migrated.
+- The public `fuzzycode/dotfiles` repository must not contain work-specific configuration or sensitive machine details.
+- `~/.config/chezmoi/chezmoi.toml` is machine-local configuration and must not be committed to either repository.
+- The machine profile is stored in local chezmoi data as `profile = "personal"` or `profile = "work"`.
+
+## Change Rules
+
+- Do not edit a destination file directly when it is managed by chezmoi.
+- Do not remove legacy symlinks or repositories until their replacements have been tested on a clean machine.
+- Do not migrate uncommitted changes from the legacy repository automatically. Review them separately before migration.
+- Do not add work-specific configuration to this public repository, even if it appears harmless or is encrypted, unless its filenames and metadata are also approved for public disclosure.
+- Prefer a separate private work repository or local-only configuration for employer-specific files.
+
+## Current Ownership Categories
+
+### Chezmoi-managed
+
+These are currently authoritative in the active chezmoi repository:
+
+- `.config/enchant/**`
+- `.config/fish/conf.d/fisher_path.fish`
+- `.config/fish/config.fish`
+- `.config/fish/fish_plugins`
+- `.config/gh-dash/config.yml`
+- `.config/gh/config.yml`
+- `.config/ghostty/config`
+- `.config/git/commit-template`
+- `.config/git/config`
+- `.config/git/ignore`
+- `.config/glow/glow.yml`
+- `.config/homebrew/Brewfile`
+- `.config/ripgrep/ripgreprc`
+- `.config/starship.toml`
+- `.config/zsh/**`
+- `.ignore`
+- `.tmux.conf`
+
+The source files for these targets live below `home/` because `.chezmoiroot` is set to `home`.
+
+### Chezmoi source-only or script inputs
+
+These files are tracked by chezmoi but are not ordinary destination files:
+
+- `home/.chezmoi.toml.tmpl`
+- `home/.chezmoiignore`
+- `home/.chezmoiexternal.toml`
+- `home/.chezmoiscripts/**`
+- `home/private_dot_config/vscode/**`
+- `home/workspace/.keep`
+
+The VS Code files are source inputs for platform-specific copy scripts and are intentionally excluded from ordinary target application by `.chezmoiignore`. This arrangement still needs validation before it is considered complete.
+
+### Legacy reference material
+
+The following remain in `~/Workspace/dotfiles` and have not been migrated or retired:
+
+- `aliases`
+- `antigen` and `antigenrc`
+- `ctags`
+- `doom.d`
+- `fish/**`
+- `git/**`
+- `globalrc`
+- `nvim/**`
+- `ripgreprc`
+- `starship.toml`
+- `tmux.conf`
+- `zsh/**`
+- Dotbot bootstrap files and metadata
+
+The legacy repository currently has uncommitted changes. Its working tree must be reviewed before any of these files are migrated.
+
+### Existing local or legacy-only targets
+
+These are present on the current macOS machine but are not currently managed by chezmoi:
+
+- `~/.antigen` -> legacy `antigen` submodule
+- `~/.globalrc` -> legacy `globalrc`
+- `~/.config.local.fish`
+- `~/.zprofile.local`
+- `~/.zshenv.local`
+- `~/.zshrc.local`
+
+The local files may contain machine-specific configuration. Review them before deciding whether they belong in a private repository, a chezmoi template input, or remain local-only.
+
+## Migration Status Vocabulary
+
+Use these statuses in future inventory updates:
+
+- `managed`: authoritative in chezmoi and validated
+- `source-only`: tracked by chezmoi as an input, not installed directly
+- `legacy`: still supplied by the old repository or symlinks
+- `local-only`: exists on a machine but is intentionally not versioned
+- `candidate`: reviewed as a possible migration, but not yet moved
+- `retire`: obsolete after a replacement is validated
+- `blocked`: requires a decision about privacy, platform, or ownership
