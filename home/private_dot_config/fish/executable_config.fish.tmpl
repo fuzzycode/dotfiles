@@ -56,6 +56,16 @@ if status is-interactive
     end
 
     # Abbreviations
+    abbr --add g git
+    abbr --add e emacs
+    abbr --add ec emacsclient
+    abbr --add gs 'git status'
+    abbr --add gb 'git branch'
+    abbr --add gd 'git diff'
+    abbr --add gp 'git pull'
+    abbr --add gpr 'git pull --rebase'
+    abbr --add gf 'git fetch'
+    abbr --add f fzf
     if type -q eza
         abbr --add la eza --long --all --icons=auto
         abbr --add ls eza
@@ -69,8 +79,6 @@ if status is-interactive
     # Aliases
     alias c clear
     alias s "source $XDG_CONFIG_HOME/fish/config.fish"
-    alias gs 'git status'
-    alias gd 'git diff'
     alias gt 'git difftool'
     alias cc 'clear; copilot'
     alias cop '_copilot_with_permissions'
@@ -81,6 +89,15 @@ if status is-interactive
     if test 'vterm' = "$INSIDE_EMACS"
         alias dired vd
     end
+end
+
+# Portable interactive helpers from the legacy shell configuration.
+function path
+    string split : -- $PATH
+end
+
+function cpwd
+    pwd | fish_clipboard_copy
 end
 
 # Setup things to not be in my HOME but to use the XDG folders instead

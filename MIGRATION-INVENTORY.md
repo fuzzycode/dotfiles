@@ -6,7 +6,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 
 | Area | Current owner | Status | Next action |
 | --- | --- | --- | --- |
-| Fish configuration | Chezmoi, with legacy changes still present | `blocked` | Core configuration is covered; review legacy-only aliases and local paths |
+| Fish configuration | Chezmoi, with legacy changes still present | `blocked` | Core configuration and portable legacy aliases are covered; review remaining local paths |
 | Zsh configuration | Chezmoi for base files; local files remain unmanaged | `blocked` | Base files are covered; review local fragments; plugin manager intentionally retired |
 | Git configuration | Chezmoi for `.config/git`; legacy `~/.gitconfig` is absent | `managed` | Core config is covered; review legacy helper scripts separately |
 | Tmux configuration | Chezmoi | `managed` | Validate against legacy changes before cleanup |
@@ -59,7 +59,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 
 | Legacy path | Likely destination | Status | Next action |
 | --- | --- | --- | --- |
-| `aliases` | `~/.aliases` | `candidate` | Legacy-only aliases/functions; review Fish and Zsh replacements before migration |
+| `aliases` | `~/.aliases` | `candidate` | Portable Fish aliases and helpers migrated; review remaining process helper and Zsh-only entries |
 | `antigen` | `~/.antigen` | `retire` | Active symlink removed; legacy submodule remains pending repository cleanup |
 | `antigenrc` | `~/.antigenrc` | `retire` | Already absent from the current home directory and no longer supported |
 | `ctags` | `~/.ctags` | `candidate` | Legacy-only ctags exclusions; review whether Universal Ctags is still used |
@@ -85,7 +85,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 
 | Path | Current state | Status | Next action |
 | --- | --- | --- | --- |
-| `~/.config.local.fish` | Local Fish fragment | `local-only` | Contains macOS-only PATH entries; keep local or split by platform |
+| `~/.config.local.fish` | Local Fish fragment | `local-only` | Contains guarded macOS-only application paths; keep local-only |
 | `~/.zprofile.local` | Local Zsh fragment | `local-only` | Contains Homebrew shell initialization; keep local or make platform-aware |
 | `~/.zshenv.local` | Local Zsh fragment | `local-only` | Contains Cargo initialization and a local workspace path; review privacy and portability |
 | `~/.zshrc.local` | Local Zsh fragment | `local-only` | Contains prompt customization; likely safe to keep local |
