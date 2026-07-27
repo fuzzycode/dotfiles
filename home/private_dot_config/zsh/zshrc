@@ -9,12 +9,6 @@ export NVM_COMPLETION=true
 export NVM_AUTO_USE=true
 
 if [[ -o interactive ]]; then
-    # Setup Antigen
-    if [[ -f "$HOME/.antigen/antigen.zsh" && -f "$HOME/.antigenrc" ]]; then
-      source "$HOME/.antigen/antigen.zsh"
-      antigen init "$HOME/.antigenrc"
-    fi
-
     # Configure aliases
     [[ -f "$HOME/.aliases" ]] && source "$HOME/.aliases"
 
