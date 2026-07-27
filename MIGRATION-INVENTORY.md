@@ -6,17 +6,17 @@ This inventory records the initial ownership review. It is deliberately conserva
 
 | Area | Current owner | Status | Next action |
 | --- | --- | --- | --- |
-| Fish configuration | Chezmoi, with legacy changes still present | `blocked` | Compare current destination and legacy files before consolidating; platform-aware paths are now rendered |
-| Zsh configuration | Chezmoi for base files; local files remain unmanaged | `blocked` | Review local fragments; Zsh is omitted on native Windows |
-| Git configuration | Chezmoi for `.config/git`; legacy `~/.gitconfig` is absent | `managed` | Validate generated config and local include strategy |
+| Fish configuration | Chezmoi, with legacy changes still present | `blocked` | Core configuration is covered; review legacy-only aliases and local paths |
+| Zsh configuration | Chezmoi for base files; local files remain unmanaged | `blocked` | Base files are covered; review local fragments; plugin manager intentionally retired |
+| Git configuration | Chezmoi for `.config/git`; legacy `~/.gitconfig` is absent | `managed` | Core config is covered; review legacy helper scripts separately |
 | Tmux configuration | Chezmoi | `managed` | Validate against legacy changes before cleanup |
 | Starship | Chezmoi | `managed` | Check platform-specific behavior |
 | VS Code | Chezmoi source-only plus platform scripts | `source-only` | Validate ignored-source and copy workflow |
 | Homebrew | Chezmoi on macOS only | `managed` | Confirm profile and platform boundaries |
 | Doom Emacs | Chezmoi external Git repository | `managed` | Confirm ownership of external personal configuration |
-| Antigen | Legacy symlink and submodule | `legacy` | Decide whether Zsh still uses it |
+| Antigen | Legacy repository submodule only | `retire` | Removed from managed Zsh configuration and current home directory; clean up legacy submodule later |
 | Neovim | Legacy repository only | `candidate` | Decide whether to migrate or retire |
-| Git helper scripts | Legacy repository only | `candidate` | Review for migration into chezmoi |
+| Git helper scripts | Legacy repository only | `candidate` | Review scripts individually; do not migrate destructive or obsolete helpers blindly |
 | Work configuration | No explicit owner | `blocked` | Create private work-repository or local-only policy |
 
 ## Chezmoi-Managed Targets
@@ -25,20 +25,20 @@ This inventory records the initial ownership review. It is deliberately conserva
 | --- | --- | --- | --- |
 | `~/.config/enchant/**` | `home/private_dot_config/enchant/**` | `managed` | Dictionary files are tracked as configuration data |
 | `~/.config/fish/conf.d/fisher_path.fish` | `home/private_dot_config/fish/conf.d/fisher_path.fish` | `managed` | Common Fish support file |
-| `~/.config/fish/config.fish` | `home/private_dot_config/fish/executable_config.fish.tmpl` | `blocked` | Platform-aware paths and optional-tool guards are now rendered; compare current destination and legacy file |
+| `~/.config/fish/config.fish` | `home/private_dot_config/fish/executable_config.fish.tmpl` | `blocked` | Platform-aware paths and optional-tool guards are rendered; legacy aliases and local paths remain separate |
 | `~/.config/fish/fish_plugins` | `home/private_dot_config/fish/fish_plugins` | `blocked` | Legacy file has uncommitted changes |
 | `~/.config/fish/fzf.fish` | `home/private_dot_config/fish/executable_fzf.fish` | `managed` | Verify generated target and platform dependencies |
 | `~/.config/gh/config.yml` | `home/private_dot_config/gh/config.yml` | `managed` | No obvious sensitive data found during initial review |
 | `~/.config/gh-dash/config.yml` | `home/private_dot_config/gh-dash/config.yml` | `managed` | No obvious sensitive data found during initial review |
 | `~/.config/ghostty/config` | `home/private_dot_config/ghostty/config.tmpl` | `managed` | Fish command and macOS-only settings are rendered conditionally |
-| `~/.config/git/config` | `home/private_dot_config/git/config.tmpl` | `blocked` | Depends on local data and includes `~/.gitconfig.local` |
+| `~/.config/git/config` | `home/private_dot_config/git/config.tmpl` | `managed` | Generated config intentionally adds identity and XDG paths; local include remains unmanaged |
 | `~/.config/git/commit-template` | `home/private_dot_config/git/commit-template` | `managed` | Validate generated path |
 | `~/.config/git/ignore` | `home/private_dot_config/git/ignore` | `managed` | Validate generated path |
 | `~/.config/glow/glow.yml` | `home/private_dot_config/glow/glow.yml` | `managed` | Platform-neutral at initial review |
 | `~/.config/homebrew/Brewfile` | `home/private_dot_config/homebrew/Brewfile.tmpl` | `managed` | Ignored on Windows; profile-dependent contents |
 | `~/.config/ripgrep/ripgreprc` | `home/private_dot_config/ripgrep/ripgreprc` | `managed` | Validate environment variable setup |
 | `~/.config/starship.toml` | `home/private_dot_config/starship.toml` | `managed` | Contains Windows-related timeout comment only |
-| `~/.config/zsh/**` | `home/private_dot_config/zsh/**` | `blocked` | Omitted on native Windows; local fragments and remaining legacy dependencies still need review |
+| `~/.config/zsh/**` | `home/private_dot_config/zsh/**` | `blocked` | Base files are covered and omitted on native Windows; local fragments remain separate |
 | `~/.ignore` | `home/dot_ignore` | `managed` | Validate target ownership |
 | `~/.tmux.conf` | `home/dot_tmux.conf` | `blocked` | Current destination differs from legacy repository state |
 
@@ -59,24 +59,24 @@ This inventory records the initial ownership review. It is deliberately conserva
 
 | Legacy path | Likely destination | Status | Next action |
 | --- | --- | --- | --- |
-| `aliases` | `~/.aliases` | `candidate` | Review content and whether Fish/Zsh still consume it |
-| `antigen` | `~/.antigen` | `legacy` | Do not remove until Zsh migration is complete |
-| `antigenrc` | `~/.antigenrc` | `candidate` | Review with Zsh configuration |
-| `ctags` | `~/.ctags` | `candidate` | Review whether still used |
-| `doom.d` | `~/.doom.d` or XDG Doom path | `managed` | Current chezmoi external points to a separate Git repository; reconcile ownership |
+| `aliases` | `~/.aliases` | `candidate` | Legacy-only aliases/functions; review Fish and Zsh replacements before migration |
+| `antigen` | `~/.antigen` | `retire` | Active symlink removed; legacy submodule remains pending repository cleanup |
+| `antigenrc` | `~/.antigenrc` | `retire` | Already absent from the current home directory and no longer supported |
+| `ctags` | `~/.ctags` | `candidate` | Legacy-only ctags exclusions; review whether Universal Ctags is still used |
+| `doom.d` | `~/.doom.d` or XDG Doom path | `managed` | Chezmoi external owns the XDG checkout; local external repository has uncommitted changes and must be preserved |
 | `fish/**` | `~/.config/fish/**` | `blocked` | Legacy files have uncommitted changes; compare individually |
 | `git/commit-template` | Git commit template | `managed` | Current chezmoi has an equivalent file |
 | `git/gitconfig` | `~/.gitconfig` | `candidate` | Current chezmoi uses `~/.config/git/config`; decide whether to retain or replace |
 | `git/gitignore` | Git global excludes | `managed` | Current chezmoi has an equivalent file |
-| `git/scripts/**` | `~/.dotfiles/git/scripts/**` | `candidate` | Review scripts and replace hard-coded legacy path references |
-| `globalrc` | `~/.globalrc` | `legacy` | Current symlink points to this file; review before migration |
+| `git/scripts/**` | `~/.dotfiles/git/scripts/**` | `candidate` | Legacy-only helpers; review individually and replace the old path before migration |
+| `globalrc` | `~/.globalrc` | `legacy` | Large GNU GLOBAL config remains behind a legacy symlink; migrate only if GNU GLOBAL is still used |
 | `ignore` | `~/.ignore` | `managed` | Current chezmoi has an equivalent file |
 | `nvim/**` | Neovim config | `candidate` | Separate migration decision; legacy tree has uncommitted changes |
 | `nvim-vanilla/**` | Neovim alternate config | `candidate` | Review intended target and profile/platform scope |
 | `ripgreprc` | Ripgrep config | `managed` | Current chezmoi has an equivalent file |
 | `starship.toml` | `~/.config/starship.toml` | `managed` | Current chezmoi has an equivalent file |
 | `tmux.conf` | `~/.tmux.conf` | `blocked` | Current destination and legacy file both have changes or different ownership |
-| `zsh/**` | `~/.zprofile`, `~/.zshenv`, `~/.zshrc` | `blocked` | Current chezmoi has replacements, but local fragments remain |
+| `zsh/**` | `~/.zprofile`, `~/.zshenv`, `~/.zshrc` | `blocked` | Current chezmoi covers the base files; local fragments remain |
 | `bootstrap.sh` | Package installation | `retire` candidate | Replaced conceptually by the chezmoi Brewfile workflow |
 | `install`, `install.conf.yaml`, `dotbot/**` | Dotbot bootstrap | `retire` candidate | Retain until clean-machine migration is complete |
 | `.gitmodules` | Legacy submodules | `retire` candidate | Replace only after external repository ownership is confirmed |
@@ -85,11 +85,10 @@ This inventory records the initial ownership review. It is deliberately conserva
 
 | Path | Current state | Status | Next action |
 | --- | --- | --- | --- |
-| `~/.config.local.fish` | Local Fish fragment | `local-only` | Review for private values and platform assumptions |
-| `~/.zprofile.local` | Local Zsh fragment | `local-only` | Review before consolidating Zsh configuration |
-| `~/.zshenv.local` | Local Zsh fragment | `local-only` | Review before consolidating Zsh configuration |
-| `~/.zshrc.local` | Local Zsh fragment | `local-only` | Review before consolidating Zsh configuration |
-| `~/.antigen` | Symlink to legacy submodule | `legacy` | Retire after Zsh no longer depends on it |
+| `~/.config.local.fish` | Local Fish fragment | `local-only` | Contains macOS-only PATH entries; keep local or split by platform |
+| `~/.zprofile.local` | Local Zsh fragment | `local-only` | Contains Homebrew shell initialization; keep local or make platform-aware |
+| `~/.zshenv.local` | Local Zsh fragment | `local-only` | Contains Cargo initialization and a local workspace path; review privacy and portability |
+| `~/.zshrc.local` | Local Zsh fragment | `local-only` | Contains prompt customization; likely safe to keep local |
 | `~/.globalrc` | Symlink to legacy file | `legacy` | Decide whether to migrate or retire |
 | `~/.authinfo.gpg` | Local encrypted credentials file | `local-only` | Keep out of public repository; evaluate separate secret workflow only if needed |
 | `~/.config/gh/hosts.yml` | Local GitHub CLI credentials | `local-only` | Keep out of repository |
