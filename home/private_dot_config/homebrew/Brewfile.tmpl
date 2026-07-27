@@ -2,7 +2,7 @@ tap "1password/tap"
 tap "d12frosted/emacs-plus"
 tap "homebrew/services"
 
-{{ if .personal_setup }}
+{{ if eq .profile "personal" }}
 brew "arduino-cli"
 {{ end }}
 
@@ -112,7 +112,7 @@ brew "xclip"
 brew "zsh"
 brew "d12frosted/emacs-plus/emacs-plus@30", args: ["with-savchenkovaleriy-big-sur-curvy-3d-icon", "with-xwidgets"]
 
-{{ if .personal_setup }}
+{{ if eq .profile "personal" }}
 cask "graphql-playground"
 cask "mactex"
 {{ end }}

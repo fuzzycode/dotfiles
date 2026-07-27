@@ -24,7 +24,7 @@ Scripts use the pattern `run_onchange_after_NN_<name>.sh.tmpl` where `NN` contro
 
 Available in `.tmpl` files via Go template syntax:
 
-- `.personal_setup` (bool) — distinguishes personal vs. work machines
+- `.profile` (string) — machine profile, currently `personal` or `work`
 - `.name`, `.email` — user identity
 - `.git_name`, `.git_email`, `.github_user` — git/GitHub identity
 - `.xdgCacheDir`, `.xdgConfigDir`, `.xdgDataDir`, `.xdgStateDir` — XDG base directories
@@ -69,7 +69,7 @@ After making changes to chezmoi source files, run `chezmoi apply` to apply them 
 
 ### Homebrew Packages
 
-The Brewfile at `home/private_dot_config/homebrew/Brewfile.tmpl` is a template. Packages only needed on personal machines must be wrapped in `{{ if .personal_setup }}...{{ end }}`.
+The Brewfile at `home/private_dot_config/homebrew/Brewfile.tmpl` is a template. Packages only needed on personal machines must be wrapped in `{{ if eq .profile "personal" }}...{{ end }}`.
 
 ### External Repos
 

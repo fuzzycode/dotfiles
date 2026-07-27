@@ -1,4 +1,4 @@
-{{- $personal := promptBoolOnce . "personal" "Private Machine" true -}}
+{{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "personal" "work") "personal" -}}
 
 {{- $name := promptStringOnce . "name" "Your full name" "Björn Larsson" -}}
 {{- $email := promptStringOnce . "email" "Your email address" "develop@bjornlarsson.net" -}}
@@ -10,7 +10,7 @@
 
 
 [data]
-    personal_setup = {{ $personal }}
+    profile = {{ $profile | quote }}
     name = {{ $name | quote }}
     email = {{ $email | quote }}
 

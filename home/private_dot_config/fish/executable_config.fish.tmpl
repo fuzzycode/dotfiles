@@ -88,7 +88,7 @@ function _copilot_with_permissions
         --allow-tool 'shell(chezmoi:*)' \
         --allow-tool 'shell(gh:*)' \
         --allow-tool 'write'
-{{ if .personal_setup }}
+{{ if eq .profile "personal" }}
     set -a args \
         --allow-tool 'shell(brew:*)' \
         --allow-tool 'shell(npm:*)' \
