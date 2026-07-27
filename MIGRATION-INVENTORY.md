@@ -16,7 +16,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Doom Emacs | Chezmoi external Git repository | `managed` | Confirm ownership of external personal configuration |
 | Antigen | Legacy repository submodule only | `retire` | Removed from managed Zsh configuration and current home directory; clean up legacy submodule later |
 | Neovim | Legacy repository only | `candidate` | Decide whether to migrate or retire |
-| Git helper scripts | Legacy repository only | `candidate` | Review scripts individually; do not migrate destructive or obsolete helpers blindly |
+| Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
 | Work configuration | No explicit owner | `blocked` | Create private work-repository or local-only policy |
 
 ## Chezmoi-Managed Targets
@@ -68,7 +68,12 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `git/commit-template` | Git commit template | `managed` | Current chezmoi has an equivalent file |
 | `git/gitconfig` | `~/.gitconfig` | `candidate` | Current chezmoi uses `~/.config/git/config`; decide whether to retain or replace |
 | `git/gitignore` | Git global excludes | `managed` | Current chezmoi has an equivalent file |
-| `git/scripts/**` | `~/.dotfiles/git/scripts/**` | `candidate` | Legacy-only helpers; review individually and replace the old path before migration |
+| `git/scripts/git-amend` | `git amend` | `retire` | Replaced by the managed `alias.amend` Git alias |
+| `git/scripts/git-ctags` | `git ctags` | `retire` | Depends on retired GNU Global/Ctags tooling |
+| `git/scripts/git-full-reset` | `git full-reset` | `retire` | Destructive wrapper; use explicit `git reset` and `git clean` commands when needed |
+| `git/scripts/git-rename` | `git rename` | `retire` | Obsolete wrapper; use native `git mv` |
+| `git/scripts/git-up` | `git up` / `git reup` | `retire` | Redundant with configured `pull.rebase` and standard Git log/diff commands |
+| `git/scripts/git-wtf` | `git wtf` | `retire` | Legacy Ruby/YAML tool with no active replacement requirement |
 | `globalrc` | `~/.globalrc` | `retire` | Never used; GNU Global is not part of the active toolchain |
 | `ignore` | `~/.ignore` | `managed` | Current chezmoi has an equivalent file |
 | `nvim/**` | Neovim config | `candidate` | Separate migration decision; legacy tree has uncommitted changes |
