@@ -2,7 +2,9 @@
 font-family = JetBrainsMono Nerd Font
 font-size = 16
 theme = Rose Pine Moon
-command = /opt/homebrew/bin/fish
+{{ if lookPath "fish" }}
+command = fish
+{{ end }}
 
 # Cursor
 cursor-style = block
@@ -27,6 +29,8 @@ keybind = super+arrow_down=goto_split:down
 mouse-hide-while-typing = true
 confirm-close-surface = false
 
-# macOS
+{{ if eq .chezmoi.os "darwin" }}
+# macOS-only settings.
 macos-titlebar-style = tabs
 macos-option-as-alt = left
+{{ end }}

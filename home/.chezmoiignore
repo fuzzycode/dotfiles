@@ -1,4 +1,5 @@
 {{ if eq .chezmoi.os "windows" }}
 .config/homebrew/**
+.config/zsh/**
 {{ end }}
 .config/vscode/**

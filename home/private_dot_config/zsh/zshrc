@@ -10,14 +10,18 @@ export NVM_AUTO_USE=true
 
 if [[ -o interactive ]]; then
     # Setup Antigen
-    source ~/.antigen/antigen.zsh
-    antigen init ~/.antigenrc
+    if [[ -f "$HOME/.antigen/antigen.zsh" && -f "$HOME/.antigenrc" ]]; then
+      source "$HOME/.antigen/antigen.zsh"
+      antigen init "$HOME/.antigenrc"
+    fi
 
     # Configure aliases
-    source ~/.aliases
+    [[ -f "$HOME/.aliases" ]] && source "$HOME/.aliases"
 
     # Setup starship prompt
-    eval "$(starship init zsh)"
+    if (( $+commands[starship] )); then
+      eval "$(starship init zsh)"
+    fi
 fi
 
 # You may need to manually set your language environment
@@ -46,7 +50,7 @@ export FZF_DEFAULT_OPTS="
 --prompt='∼ ' --pointer='▶' --marker='✓'
 --bind '?:toggle-preview'
 --bind 'ctrl-a:select-all'
---bind 'ctrl-y:execute-silent(echo {+} | pbcopy)'
+$(command -v pbcopy >/dev/null && printf "%s\n" "--bind 'ctrl-y:execute-silent(echo {+} | pbcopy)'")
 "
 
 # FZF History

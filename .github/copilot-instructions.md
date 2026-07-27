@@ -6,7 +6,7 @@ If an instruction seems unintuitive or likely wrong, ask for clarification befor
 
 This is a **chezmoi**-managed dotfiles repository. The chezmoi source root is remapped to `home/` via `.chezmoiroot`, so all managed files live under `home/`, not the repo root.
 
-The target environment is **macOS (Darwin)** with **Fish** as the primary shell. Zsh config exists but is minimal.
+The target environments are **macOS (Darwin)** and native **Windows**, with **Fish** as the primary shell. Zsh config exists for Unix-like systems but is minimal.
 
 ### Chezmoi File Naming
 
@@ -30,6 +30,8 @@ Available in `.tmpl` files via Go template syntax:
 - `.xdgCacheDir`, `.xdgConfigDir`, `.xdgDataDir`, `.xdgStateDir` — XDG base directories
 - `.chezmoi.os` — OS detection (`darwin`, `windows`, `linux`)
 - `.chezmoi.homeDir` — home directory
+
+Shared shell configuration must not assume macOS paths or tools. Platform-specific paths and tools should be guarded with `.chezmoi.os` or runtime checks such as Fish `type -q`.
 
 ### Platform-Specific Scripts
 

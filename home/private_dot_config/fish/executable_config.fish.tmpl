@@ -1,45 +1,69 @@
 #!/usr/bin/env fish
 
-#Setup base XDG structure
-set -x XDG_DATA_HOME ~/.local/share
-set -x XDG_CONFIG_HOME ~/.config
-set -x XDG_CACHE_HOME ~/Library/Caches
-set -x XDG_STATE_HOME ~/.local/state
-set -x XDG_BIN_HOME ~/.local/bin
-set -x XDG_RUNTIME_DIR $(getconf DARWIN_USER_TEMP_DIR)
+# Setup base XDG structure.
+set -q XDG_DATA_HOME; or set -gx XDG_DATA_HOME ~/.local/share
+set -q XDG_CONFIG_HOME; or set -gx XDG_CONFIG_HOME ~/.config
+set -q XDG_STATE_HOME; or set -gx XDG_STATE_HOME ~/.local/state
+set -q XDG_BIN_HOME; or set -gx XDG_BIN_HOME ~/.local/bin
+{{ if eq .chezmoi.os "darwin" }}
+set -q XDG_CACHE_HOME; or set -gx XDG_CACHE_HOME ~/Library/Caches
+set -q XDG_RUNTIME_DIR; or set -gx XDG_RUNTIME_DIR (getconf DARWIN_USER_TEMP_DIR)
+{{ else }}
+set -q XDG_CACHE_HOME; or set -gx XDG_CACHE_HOME ~/.cache
+{{ end }}
 
-fish_add_path $XDG_BIN_HOME
+if test -d "$XDG_BIN_HOME"
+    fish_add_path "$XDG_BIN_HOME"
+end
 
 set -Ux fisher_path $XDG_DATA_HOME/fish
 
-# Add homebrew directories to path
-fish_add_path /opt/homebrew/bin/
+{{ if eq .chezmoi.os "darwin" }}
+# Add Homebrew directories to PATH when available.
+for brew_bin in /opt/homebrew/bin /usr/local/bin
+    if test -d "$brew_bin"
+        fish_add_path "$brew_bin"
+    end
+end
+{{ end }}
 
 # Add my custom git scripts to path
 # fish_add_path ~/.dotfiles/git/scripts
 
-# Add doom bin folder to path
-fish_add_path $XDG_CONFIG_HOME/emacs/bin
+# Add Doom Emacs bin folder to PATH when available.
+if test -d "$XDG_CONFIG_HOME/emacs/bin"
+    fish_add_path "$XDG_CONFIG_HOME/emacs/bin"
+end
 
 set -x RIPGREP_CONFIG_PATH $XDG_CONFIG_HOME/ripgrep/ripgreprc
 
-#clear greeting message
+# Clear greeting message.
 set -U fish_greeting
 
+{{ if ne .chezmoi.os "windows" }}
 set -x LANG en_US.UTF-8
+{{ end }}
+{{ if eq .chezmoi.os "darwin" }}
 set -x HOMEBREW_NO_ENV_HINTS 1
+{{ end }}
 set -x EDITOR emacsclient
 set -x FORGIT_NO_ALIASES 1
 
 # Setup the interactive shell
 if status is-interactive
-    starship init fish | source
+    if type -q starship
+        starship init fish | source
+    end
 
     # Abbreviations
-    abbr --add la eza --long --all --icons=auto
-    abbr --add ls eza
-    abbr --add tree eza --tree
-    abbr --add cdr cd-gitroot
+    if type -q eza
+        abbr --add la eza --long --all --icons=auto
+        abbr --add ls eza
+        abbr --add tree eza --tree
+    end
+    if type -q cd-gitroot
+        abbr --add cdr cd-gitroot
+    end
 
 
     # Aliases
@@ -69,8 +93,10 @@ set -x PLATFORMIO_CORE_DIR $XDG_DATA_HOME/platformio
 set -x RUSTUP_HOME $XDG_DATA_HOME/rustup
 
 
-# Load fzf configuration
-source $XDG_CONFIG_HOME/fish/fzf.fish
+# Load fzf configuration when installed.
+if test -f "$XDG_CONFIG_HOME/fish/fzf.fish"
+    source "$XDG_CONFIG_HOME/fish/fzf.fish"
+end
 
 function _copilot_with_permissions
     set -l args \
@@ -83,7 +109,9 @@ function _copilot_with_permissions
         --allow-tool 'shell(find)' \
         --allow-tool 'shell(which)' \
         --allow-tool 'shell(echo)' \
+{{ if eq .chezmoi.os "darwin" }}
         --allow-tool 'shell(open)' \
+{{ end }}
         --allow-tool 'shell(git:*)' \
         --allow-tool 'shell(chezmoi:*)' \
         --allow-tool 'shell(gh:*)' \
@@ -99,6 +127,6 @@ function _copilot_with_permissions
 end
 
 # Load local config if it exists
-if test -e ~/.config.local.fish
+if test -f ~/.config.local.fish
     source ~/.config.local.fish
 end

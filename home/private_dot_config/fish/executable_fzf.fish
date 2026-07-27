@@ -24,16 +24,25 @@ function frg -a query -d "Fuzzy search using FZF and Ripgrep"
     set -q query[1]
     or set query ""
 
-    command fzf --no-multi --ansi --disabled --query "$query" \
+    set -l fzf_args \
+        --no-multi \
+        --ansi \
+        --disabled \
+        --query "$query" \
         --bind "start:reload($RG_PREFIX {q})" \
         --bind "change:reload:sleep 0.1; $RG_PREFIX {q} || true" \
         --prompt '1. ripgrep> ' \
         --delimiter : \
-        --header 'CRTL-E: Edit'  \
+        --header 'CRTL-E: Edit' \
         --preview 'bat --theme=Dracula --color=always {1} --highlight-line {2}' \
         --preview-window 'up,60%,border-bottom,+{2}+3/3,~3' \
-        --bind 'ctrl-e:become(emacsclient -n +{2} {1})' \
-        --bind 'ctrl-y:execute-silent(echo {1} | tr -d "\n" | pbcopy)+abort'
+        --bind 'ctrl-e:become(emacsclient -n +{2} {1})'
+
+    if type -q pbcopy
+        set -a fzf_args --bind 'ctrl-y:execute-silent(echo {1} | tr -d "\n" | pbcopy)+abort'
+    end
+
+    command fzf $fzf_args
 end
 
 if status is-interactive
