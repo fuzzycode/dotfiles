@@ -113,7 +113,7 @@ These should be handled first, after confirming each tool's supported environmen
 - Retire `~/.fasd` and the Homebrew `fasd` package; fasd was not initialized by the active shell configuration and is now removed. **Complete.**
 - Set `HISTFILE` for Bash to `$XDG_STATE_HOME/bash/history` if Bash remains a supported shell, then migrate `~/.bash_history`.
 - Review `~/.cups` for relocation to `$XDG_CONFIG_HOME/cups`; confirm macOS printing continues to work before moving it.
-- Remove `~/.zsh_sessions` after confirming `SHELL_SESSIONS_DISABLE=1` is effective; the managed Zsh environment already sets this flag.
+- Remove `~/.zsh_sessions` after confirming `SHELL_SESSIONS_DISABLE=1` is effective; the managed Zsh environment already sets this flag. **Complete.**
 - Remove unused mail tooling (`isync`, `mailutils`, and `mu`) from the Homebrew profile. `unbound` is no longer a direct Brewfile entry, but remains installed as a dependency of Emacs Plus, `gpgmepp`, and `pdf2svg`.
 
 ### Tool-specific candidates
@@ -162,8 +162,8 @@ Do not move these as part of generic XDG cleanup:
 | `~/.python_history` | Migrated | Compatibility symlink now points to XDG state |
 | `~/.trash` | macOS-specific | Keep in place unless macOS support changes |
 | `~/.vscode` | Unsupported by XDG convention | Leave as application state; handle separately |
-| `~/.zprofile` | Legacy application PATH entry | Review against the managed XDG Zsh profile |
-| `~/.zsh_sessions` | Generated macOS state | Remove after confirming session disabling |
+| `~/.zprofile` | Legacy application PATH entry | Retired; Obsidian PATH is provided by the local Fish overlay |
+| `~/.zsh_sessions` | Generated macOS state | Retired after confirming the managed Zsh environment disables sessions |
 
 ### Execution order
 
