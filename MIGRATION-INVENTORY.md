@@ -107,10 +107,13 @@ This phase covers files and directories currently stored directly under `~` that
 
 These should be handled first, after confirming each tool's supported environment variable or configuration setting:
 
-- Move the local Fish overlay from `~/.config.local.fish` to `$XDG_CONFIG_HOME/fish/local.fish`, keep it untracked, and update managed Fish configuration to source the new path.
-- Set `PYTHON_HISTORY` to `$XDG_STATE_HOME/python/history` and migrate `~/.python_history` if Python history retention is desired. This uses the CPython 3.13+ environment variable; a POSIX compatibility symlink keeps older Python versions on the same history file. The migration script and Python 3.14 interactive behavior have been validated; the legacy path is now a compatibility symlink.
-- Confirm the existing `LESSHISTFILE`, Zsh `HISTFILE`, `_Z_DATA`, and `ZDOTDIR` settings are used consistently, then remove stale legacy files such as `~/.lesshst`, `~/.zsh_history`, `~/.zcompdump*`, and `~/.z` only after verification. This cleanup is now complete; Zsh history and completion cache use XDG locations.
-- Retire `~/.fasd` and the Homebrew `fasd` package; fasd was not initialized by the active shell configuration and is now removed.
+- Move the local Fish overlay from `~/.config.local.fish` to `$XDG_CONFIG_HOME/fish/local.fish`, keep it untracked, and update managed Fish configuration to source the new path. **Complete.**
+- Set `PYTHON_HISTORY` to `$XDG_STATE_HOME/python/history` and migrate `~/.python_history` if Python history retention is desired. This uses the CPython 3.13+ environment variable; a POSIX compatibility symlink keeps older Python versions on the same history file. The migration script and Python 3.14 interactive behavior have been validated; the legacy path is now a compatibility symlink. **Complete.**
+- Confirm the existing `LESSHISTFILE`, Zsh `HISTFILE`, `_Z_DATA`, and `ZDOTDIR` settings are used consistently, then remove stale legacy files such as `~/.lesshst`, `~/.zsh_history`, `~/.zcompdump*`, and `~/.z` only after verification. This cleanup is now complete; Zsh history and completion cache use XDG locations. **Complete.**
+- Retire `~/.fasd` and the Homebrew `fasd` package; fasd was not initialized by the active shell configuration and is now removed. **Complete.**
+- Set `HISTFILE` for Bash to `$XDG_STATE_HOME/bash/history` if Bash remains a supported shell, then migrate `~/.bash_history`.
+- Review `~/.cups` for relocation to `$XDG_CONFIG_HOME/cups`; confirm macOS printing continues to work before moving it.
+- Remove `~/.zsh_sessions` after confirming `SHELL_SESSIONS_DISABLE=1` is effective; the managed Zsh environment already sets this flag.
 - Remove unused mail tooling (`isync`, `mailutils`, and `mu`) from the Homebrew profile. `unbound` is no longer a direct Brewfile entry, but remains installed as a dependency of Emacs Plus, `gpgmepp`, and `pdf2svg`.
 
 ### Tool-specific candidates
@@ -124,24 +127,52 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.nuget`: evaluate `NUGET_PACKAGES` and related NuGet settings before moving the package cache.
 - `~/.vscode`: treat as macOS application state and coordinate with the separate VS Code configuration phase.
 - `~/.arduinoIDE`: use Arduino IDE's supported configuration settings before relocating it.
+- `~/.local/pipx`: check pipx's supported migration procedure and move it only if the old layout is still active.
+- `~/.gnupg`: XDG relocation is possible through `GNUPGHOME=$XDG_DATA_HOME/gnupg`, but requires socket and client validation; do not move generically.
+- `~/.fzf.bash` and `~/.fzf.zsh`: compare with the managed Fish/fzf setup and retire or relocate only if Bash or Zsh support is retained.
+- `~/.viminfo`: review Vim's supported state-file configuration before moving it.
+- `~/.jssc`: Arduino-related application state; relocate only if Arduino tooling supports it.
 
 ### Keep in conventional home locations
 
 Do not move these as part of generic XDG cleanup:
 
 - `~/.ssh`
-- `~/.gnupg`
+- `~/.gnupg` until a complete GnuPG socket migration is tested
 - `~/.authinfo.gpg`
 - `~/.CFUserTextEncoding`
+- `~/.trash` on macOS, where the platform may require the conventional location
+- `~/.bashrc`, because Bash does not currently provide a portable XDG startup path
 - Shell startup entry points such as `.bashrc`, `.zprofile`, `.zshenv`, and `.zshrc`
+
+### XDG-Ninja findings requiring review
+
+`xdg-ninja` also reported these existing home-directory items:
+
+| Path | Assessment | Planned action |
+| --- | --- | --- |
+| `~/.bash_history` | Actionable | Add Bash history configuration only if Bash remains supported |
+| `~/.bashrc` | Unsupported by Bash | Keep as the conventional startup entry point |
+| `~/.cups` | Potential XDG config | Test macOS printing before relocation |
+| `~/.fzf.bash`, `~/.fzf.zsh` | Legacy shell integration | Compare with current shell configuration before retiring |
+| `~/.gnupg` | High-risk state directory | Keep in place until sockets and clients are tested |
+| `~/.jssc` | Arduino application state | Review with Arduino tooling |
+| `~/.local/pipx` | Supported migration | Follow pipx's documented move procedure |
+| `~/.platformio` | Already configured for XDG data | Compare old and new locations before removing the old directory |
+| `~/.python_history` | Migrated | Compatibility symlink now points to XDG state |
+| `~/.trash` | macOS-specific | Keep in place unless macOS support changes |
+| `~/.vscode` | Unsupported by XDG convention | Leave as application state; handle separately |
+| `~/.zprofile` | Legacy application PATH entry | Review against the managed XDG Zsh profile |
+| `~/.zsh_sessions` | Generated macOS state | Remove after confirming session disabling |
 
 ### Execution order
 
 1. Move and validate the Fish local overlay.
 2. Configure Python history and migrate its existing history if desired.
 3. Verify existing Zsh, Less, Z, and other state paths; remove only confirmed stale files.
-4. Handle npm, NVM, PlatformIO, Ollama, NuGet, VS Code, and Arduino IDE separately.
-5. Add only stable, non-sensitive configuration to chezmoi; keep machine-specific state local.
+4. Review Bash history, CUPS, Zsh sessions, fzf shell integrations, and the root Zsh profile.
+5. Handle npm, NVM, PlatformIO, pipx, NuGet, VS Code, Arduino IDE, and GnuPG separately.
+6. Add only stable, non-sensitive configuration to chezmoi; keep machine-specific state local.
 
 ## Immediate Decisions Required
 
