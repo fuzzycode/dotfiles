@@ -13,7 +13,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Starship | Chezmoi | `managed` | Check platform-specific behavior |
 | VS Code | Chezmoi source-only plus platform scripts | `source-only` | Validate ignored-source and copy workflow |
 | Homebrew | Chezmoi on macOS only | `managed` | Confirm profile and platform boundaries |
-| Doom Emacs | Chezmoi external Git repository | `managed` | Confirm ownership of external personal configuration |
+| Doom Emacs | Chezmoi external Git repositories | `managed` | Chezmoi owns checkout declarations and paths; review dirty `~/.config/doom` before apply |
 | Antigen | Legacy repository submodule only | `retire` | Removed from managed Zsh configuration and current home directory; clean up legacy submodule later |
 | Neovim | Legacy repository only | `candidate` | Decide whether to migrate or retire |
 | Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
@@ -47,7 +47,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | --- | --- | --- |
 | `home/.chezmoi.toml.tmpl` | `managed` | Active local config has been regenerated from this template |
 | `home/.chezmoiignore` | `blocked` | Globally ignores VS Code target files, Homebrew on Windows, and Zsh on native Windows |
-| `home/.chezmoiexternal.toml` | `managed` | Declares Doom Emacs and Doom configuration repositories |
+| `home/.chezmoiexternal.toml` | `managed` | Declares the Doom Emacs and `doom.d` repositories; external contents are owned by their own Git repositories |
 | `home/.chezmoiscripts/common/**` | `managed` | Fisher update script is conditional on `fisher` being available |
 | `home/.chezmoiscripts/darwin/**` | `blocked` | Brew and VS Code scripts are macOS-specific; macOS defaults script is empty |
 | `home/.chezmoiscripts/windows/**` | `blocked` | Only VS Code script exists and has not been tested on native Windows |
@@ -62,7 +62,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `antigen` | `~/.antigen` | `retire` | Active symlink removed; legacy submodule remains pending repository cleanup |
 | `antigenrc` | `~/.antigenrc` | `retire` | Already absent from the current home directory and no longer supported |
 | `ctags` | `~/.ctags` | `retire` | Never used; LSP tooling is preferred |
-| `doom.d` | `~/.doom.d` or XDG Doom path | `managed` | Chezmoi external owns the XDG checkout; local external repository has uncommitted changes and must be preserved |
+| `doom.d` | `~/.config/doom` | `retire` | Legacy Dotbot submodule representation replaced by the chezmoi external checkout; preserve the dirty external checkout separately |
 | `fish/**` | `~/.config/fish/**` | `blocked` | Legacy files have uncommitted changes; compare individually |
 | `git/commit-template` | Git commit template | `managed` | Current chezmoi has an equivalent file |
 | `git/gitconfig` | `~/.gitconfig` | `candidate` | Current chezmoi uses `~/.config/git/config`; decide whether to retain or replace |

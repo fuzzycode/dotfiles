@@ -75,7 +75,7 @@ The Brewfile at `home/private_dot_config/homebrew/Brewfile.tmpl` is a template. 
 
 ### External Repos
 
-Managed via `home/.chezmoiexternal.toml` as `type = "git-repo"` entries. Currently manages Doom Emacs and its personal config.
+Managed via `home/.chezmoiexternal.toml` as `type = "git-repo"` entries. Currently manages Doom Emacs and its personal config. The external directories are independent Git repositories: inspect their status before applying or refreshing chezmoi, and commit their changes in the external repository rather than here.
 
 ### Security
 

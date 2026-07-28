@@ -56,6 +56,17 @@ These files are tracked by chezmoi but are not ordinary destination files:
 
 The VS Code files are source inputs for platform-specific copy scripts and are intentionally excluded from ordinary target application by `.chezmoiignore`. This arrangement still needs validation before it is considered complete.
 
+### External repositories
+
+`home/.chezmoiexternal.toml` declares two active Git repositories:
+
+- `~/.config/emacs` -> `https://github.com/doomemacs/doomemacs.git`
+- `~/.config/doom` -> `git@github.com:fuzzycode/doom.d.git`
+
+Chezmoi owns the declarations and target locations. Each external directory remains an independent Git repository whose files, commits, branches, and uncommitted changes are owned by that repository. Edit and commit those repositories from their own directories, not from this chezmoi repository.
+
+Before running `chezmoi apply` or refreshing externals, inspect both external repositories with `git status`. Do not refresh or overwrite a dirty external checkout without reviewing its changes first.
+
 ### Legacy reference material
 
 The following remain in `~/Workspace/dotfiles` and have not been migrated or retired:
@@ -63,7 +74,7 @@ The following remain in `~/Workspace/dotfiles` and have not been migrated or ret
 - `aliases`
 - `antigen` and `antigenrc` (retired from the active setup; legacy submodule remains for later cleanup)
 - `ctags` (retired; LSP tooling is preferred)
-- `doom.d`
+- `doom.d` (legacy submodule representation; active checkout is managed externally at `~/.config/doom`)
 - `fish/**`
 - `git/**`
 - `globalrc` (retired; GNU Global is not used)
