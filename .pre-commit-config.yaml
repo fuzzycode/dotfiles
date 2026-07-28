@@ -14,3 +14,18 @@ repos:
       - id: check-case-conflict
       - id: check-symlinks
       - id: detect-private-key
+  - repo: local
+    hooks:
+      - id: fish-syntax
+        name: check fish syntax
+        entry: fish --no-execute
+        language: system
+        files: \.fish$
+      - id: rendered-fish-syntax
+        name: check rendered fish template syntax
+        entry: >-
+          bash -c 'for file in "$@"; do chezmoi execute-template --file "$file" |
+          fish --no-execute || exit 1; done' --
+        language: system
+        files: \.fish\.tmpl$
+        require_serial: true
