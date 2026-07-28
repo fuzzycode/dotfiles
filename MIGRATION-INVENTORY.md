@@ -111,6 +111,7 @@ These should be handled first, after confirming each tool's supported environmen
 - Set `PYTHON_HISTORY` to `$XDG_STATE_HOME/python/history` and migrate `~/.python_history` if Python history retention is desired. This uses the CPython 3.13+ environment variable; a POSIX compatibility symlink keeps older Python versions on the same history file. The migration script and Python 3.14 interactive behavior have been validated; the legacy path is now a compatibility symlink.
 - Confirm the existing `LESSHISTFILE`, Zsh `HISTFILE`, `_Z_DATA`, and `ZDOTDIR` settings are used consistently, then remove stale legacy files such as `~/.lesshst`, `~/.zsh_history`, `~/.zcompdump*`, and `~/.z` only after verification. This cleanup is now complete; Zsh history and completion cache use XDG locations.
 - Retire `~/.fasd` and the Homebrew `fasd` package; fasd was not initialized by the active shell configuration and is now removed.
+- Remove unused mail tooling (`isync`, `mailutils`, and `mu`) from the Homebrew profile. `unbound` is no longer a direct Brewfile entry, but remains installed as a dependency of Emacs Plus, `gpgmepp`, and `pdf2svg`.
 
 ### Tool-specific candidates
 
@@ -119,7 +120,7 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.nvm`: evaluate `NVM_DIR=$XDG_DATA_HOME/nvm` and migrate installed Node versions deliberately.
 - `~/.npm`: evaluate npm cache and user-prefix settings before moving the large cache directory.
 - `~/.platformio`: compare with the configured `$XDG_DATA_HOME/platformio`; determine whether the home-directory copy is stale before removing it.
-- `~/.ollama`: evaluate model storage and `OLLAMA_MODELS` before moving the large model directory.
+- `~/.ollama`: Ollama and its model/data directory are retired and removed.
 - `~/.nuget`: evaluate `NUGET_PACKAGES` and related NuGet settings before moving the package cache.
 - `~/.vscode`: treat as macOS application state and coordinate with the separate VS Code configuration phase.
 - `~/.arduinoIDE`: use Arduino IDE's supported configuration settings before relocating it.
