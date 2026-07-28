@@ -129,7 +129,8 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.arduinoIDE`: use Arduino IDE's supported configuration settings before relocating it.
 - `~/.local/pipx`: check pipx's supported migration procedure and move it only if the old layout is still active.
 - `~/.gnupg`: XDG relocation is possible through `GNUPGHOME=$XDG_DATA_HOME/gnupg`, but requires socket and client validation; do not move generically.
-- `~/.fzf.bash` and `~/.fzf.zsh`: compare with the managed Fish/fzf setup and retire or relocate only if Bash or Zsh support is retained.
+- `~/.fzf.bash`: retired with the obsolete interactive Bash setup.
+- `~/.fzf.zsh`: compare with the managed Fish/fzf setup before retiring; Zsh remains a supported fallback shell.
 - `~/.viminfo`: review Vim's supported state-file configuration before moving it.
 - `~/.jssc`: Arduino-related application state; relocate only if Arduino tooling supports it.
 
@@ -151,10 +152,11 @@ Do not move these as part of generic XDG cleanup:
 
 | Path | Assessment | Planned action |
 | --- | --- | --- |
-| `~/.bash_history` | Actionable | Add Bash history configuration only if Bash remains supported |
-| `~/.bashrc` | Unsupported by Bash | Keep as the conventional startup entry point |
+| `~/.bash_history` | Actionable | Add Bash history configuration only if Bash becomes a supported interactive shell |
+| `~/.bashrc` | Retired | Removed because it only loaded the retired fzf Bash integration; Bash remains available for scripts |
 | `~/.cups` | Potential XDG config | Test macOS printing before relocation |
-| `~/.fzf.bash`, `~/.fzf.zsh` | Legacy shell integration | Compare with current shell configuration before retiring |
+| `~/.fzf.bash` | Retired shell integration | Removed; Fish owns the active fzf integration |
+| `~/.fzf.zsh` | Legacy shell integration | Review separately if Zsh interactive support is retained |
 | `~/.gnupg` | High-risk state directory | Keep in place until sockets and clients are tested |
 | `~/.jssc` | Arduino application state | Review with Arduino tooling |
 | `~/.local/pipx` | Supported migration | Follow pipx's documented move procedure |
