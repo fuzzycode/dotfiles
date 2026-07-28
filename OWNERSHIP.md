@@ -9,6 +9,7 @@ This repository is the active chezmoi source state for the dotfiles setup.
 - The public `fuzzycode/dotfiles` repository must not contain work-specific configuration or sensitive machine details.
 - `~/.config/chezmoi/chezmoi.toml` is machine-local configuration and must not be committed to either repository.
 - The machine profile is stored in local chezmoi data as `profile = "personal"` or `profile = "work"`.
+- Home-directory state migration is tracked in `MIGRATION-INVENTORY.md`; generated state and tool caches must not be moved or managed generically without tool-specific validation.
 
 ## Change Rules
 
@@ -91,7 +92,7 @@ The legacy repository currently has uncommitted changes. Its working tree must b
 
 These are present on the current macOS machine but are not currently managed by chezmoi:
 
-- `~/.config.local.fish`
+- `~/.config/fish/local.fish`
 - `~/.zprofile.local`
 - `~/.zshenv.local`
 - `~/.zshrc.local`

@@ -7,7 +7,9 @@ set -q XDG_STATE_HOME; or set -gx XDG_STATE_HOME ~/.local/state
 set -q XDG_BIN_HOME; or set -gx XDG_BIN_HOME ~/.local/bin
 {{ if eq .chezmoi.os "darwin" }}
 set -q XDG_CACHE_HOME; or set -gx XDG_CACHE_HOME ~/Library/Caches
-set -q XDG_RUNTIME_DIR; or set -gx XDG_RUNTIME_DIR (getconf DARWIN_USER_TEMP_DIR)
+if not set -q XDG_RUNTIME_DIR
+    set -gx XDG_RUNTIME_DIR (getconf DARWIN_USER_TEMP_DIR)
+end
 {{ else }}
 set -q XDG_CACHE_HOME; or set -gx XDG_CACHE_HOME ~/.cache
 {{ end }}
@@ -84,6 +86,7 @@ if status is-interactive
     alias cop '_copilot_with_permissions'
     alias ca 'chezmoi apply '
     alias ci 'chezmoi diff '
+    alias oo 'opencode '
 
     # Special aliases when running fish from vterm
     if test 'vterm' = "$INSIDE_EMACS"
@@ -143,7 +146,7 @@ function _copilot_with_permissions
     copilot $args $argv
 end
 
-# Load local config if it exists
-if test -f ~/.config.local.fish
-    source ~/.config.local.fish
+# Load local config if it exists.
+if test -f "$XDG_CONFIG_HOME/fish/local.fish"
+    source "$XDG_CONFIG_HOME/fish/local.fish"
 end

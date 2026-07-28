@@ -18,6 +18,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Neovim | Legacy repository only | `candidate` | Decide whether to migrate or retire |
 | Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
 | Work configuration | No explicit owner | `blocked` | Create private work-repository or local-only policy |
+| XDG state migration | Home-directory state and tool caches | `planned` | Move safe state files first, then handle tool-specific paths with explicit migration steps |
 
 ## Chezmoi-Managed Targets
 
@@ -89,7 +90,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 
 | Path | Current state | Status | Next action |
 | --- | --- | --- | --- |
-| `~/.config.local.fish` | Local Fish fragment | `local-only` | Contains guarded macOS-only application paths; keep local-only |
+| `~/.config/fish/local.fish` | Local Fish fragment | `local-only` | Contains guarded macOS-only application paths; keep local-only |
 | `~/.zprofile.local` | Local Zsh fragment | `local-only` | Contains Homebrew shell initialization; keep local or make platform-aware |
 | `~/.zshenv.local` | Local Zsh fragment | `local-only` | Contains Cargo initialization and a local workspace path; review privacy and portability |
 | `~/.zshrc.local` | Local Zsh fragment | `local-only` | Contains prompt customization; likely safe to keep local |
@@ -97,6 +98,49 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/gh/hosts.yml` | Local GitHub CLI credentials | `local-only` | Keep out of repository |
 | `~/.doom.local.el` | Local Doom customization | `local-only` | Review privacy and ownership before migration |
 | `~/.fish_variables` or equivalent Fish state | Generated application state | `local-only` | Do not migrate unless a specific setting requires it |
+
+## Planned XDG State Migration
+
+This phase covers files and directories currently stored directly under `~` that may belong in the XDG configuration, data, cache, or state directories. It is intentionally separate from dotfile configuration migration because many entries are generated state or application-managed data.
+
+### Safe or low-risk candidates
+
+These should be handled first, after confirming each tool's supported environment variable or configuration setting:
+
+- Move the local Fish overlay from `~/.config.local.fish` to `$XDG_CONFIG_HOME/fish/local.fish`, keep it untracked, and update managed Fish configuration to source the new path.
+- Set `PYTHONHISTFILE` to `$XDG_STATE_HOME/python/history` and migrate `~/.python_history` if Python history retention is desired.
+- Confirm the existing `LESSHISTFILE`, Zsh `HISTFILE`, `_Z_DATA`, and `ZDOTDIR` settings are used consistently, then remove stale legacy files such as `~/.lesshst`, `~/.zsh_history`, `~/.zcompdump*`, and `~/.z` only after verification.
+- Review `~/.fasd` as stale generated state; retire it if no active tool uses fasd.
+
+### Tool-specific candidates
+
+These require tool-specific migration and should not be moved by a generic cleanup:
+
+- `~/.nvm`: evaluate `NVM_DIR=$XDG_DATA_HOME/nvm` and migrate installed Node versions deliberately.
+- `~/.npm`: evaluate npm cache and user-prefix settings before moving the large cache directory.
+- `~/.platformio`: compare with the configured `$XDG_DATA_HOME/platformio`; determine whether the home-directory copy is stale before removing it.
+- `~/.ollama`: evaluate model storage and `OLLAMA_MODELS` before moving the large model directory.
+- `~/.nuget`: evaluate `NUGET_PACKAGES` and related NuGet settings before moving the package cache.
+- `~/.vscode`: treat as macOS application state and coordinate with the separate VS Code configuration phase.
+- `~/.arduinoIDE`: use Arduino IDE's supported configuration settings before relocating it.
+
+### Keep in conventional home locations
+
+Do not move these as part of generic XDG cleanup:
+
+- `~/.ssh`
+- `~/.gnupg`
+- `~/.authinfo.gpg`
+- `~/.CFUserTextEncoding`
+- Shell startup entry points such as `.bashrc`, `.zprofile`, `.zshenv`, and `.zshrc`
+
+### Execution order
+
+1. Move and validate the Fish local overlay.
+2. Configure Python history and migrate its existing history if desired.
+3. Verify existing Zsh, Less, Z, and other state paths; remove only confirmed stale files.
+4. Handle npm, NVM, PlatformIO, Ollama, NuGet, VS Code, and Arduino IDE separately.
+5. Add only stable, non-sensitive configuration to chezmoi; keep machine-specific state local.
 
 ## Immediate Decisions Required
 
