@@ -130,7 +130,7 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.local/pipx`: check pipx's supported migration procedure and move it only if the old layout is still active.
 - `~/.gnupg`: XDG relocation is possible through `GNUPGHOME=$XDG_DATA_HOME/gnupg`, but requires socket and client validation; do not move generically.
 - `~/.fzf.bash`: retired with the obsolete interactive Bash setup.
-- `~/.fzf.zsh`: compare with the managed Fish/fzf setup before retiring; Zsh remains a supported fallback shell.
+- `~/.fzf.zsh`: retired; managed Zsh configuration contains the remaining fzf behavior.
 - `~/.viminfo`: review Vim's supported state-file configuration before moving it.
 - `~/.jssc`: Arduino-related application state; relocate only if Arduino tooling supports it.
 
@@ -156,7 +156,7 @@ Do not move these as part of generic XDG cleanup:
 | `~/.bashrc` | Retired | Removed because it only loaded the retired fzf Bash integration; Bash remains available for scripts |
 | `~/.cups` | Potential XDG config | Test macOS printing before relocation |
 | `~/.fzf.bash` | Retired shell integration | Removed; Fish owns the active fzf integration |
-| `~/.fzf.zsh` | Legacy shell integration | Review separately if Zsh interactive support is retained |
+| `~/.fzf.zsh` | Retired shell integration | Removed; managed Zsh configuration contains the remaining fzf behavior |
 | `~/.gnupg` | High-risk state directory | Keep in place until sockets and clients are tested |
 | `~/.jssc` | Arduino application state | Review with Arduino tooling |
 | `~/.local/pipx` | Supported migration | Follow pipx's documented move procedure |
