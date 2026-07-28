@@ -9,7 +9,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Fish configuration | Chezmoi, with legacy changes still present | `blocked` | Core configuration and portable legacy aliases are covered; review remaining local paths |
 | Zsh configuration | Chezmoi for base files; local files remain unmanaged | `blocked` | Base files are covered; review local fragments; plugin manager intentionally retired |
 | Git configuration | Chezmoi for `.config/git`; legacy `~/.gitconfig` is absent | `managed` | Core config is covered; review legacy helper scripts separately |
-| Tmux configuration | Chezmoi | `managed` | Validate against legacy changes before cleanup |
+| Tmux configuration | Retired | `retire` | Tmux, TPM, and the Homebrew package are no longer used |
 | Starship | Chezmoi | `managed` | Check platform-specific behavior |
 | VS Code | Chezmoi source-only plus platform scripts | `source-only` | Validate ignored-source and copy workflow |
 | Homebrew | Chezmoi on macOS only | `managed` | Confirm profile and platform boundaries |
@@ -40,7 +40,6 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/starship.toml` | `home/private_dot_config/starship.toml` | `managed` | Contains Windows-related timeout comment only |
 | `~/.config/zsh/**` | `home/private_dot_config/zsh/**` | `blocked` | Base files are covered and omitted on native Windows; local fragments remain separate |
 | `~/.ignore` | `home/dot_ignore` | `managed` | Validate target ownership |
-| `~/.tmux.conf` | `home/dot_tmux.conf` | `blocked` | Current destination differs from legacy repository state |
 
 ## Chezmoi Source-Only Items
 
@@ -48,7 +47,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | --- | --- | --- |
 | `home/.chezmoi.toml.tmpl` | `managed` | Active local config has been regenerated from this template |
 | `home/.chezmoiignore` | `blocked` | Globally ignores VS Code target files, Homebrew on Windows, and Zsh on native Windows |
-| `home/.chezmoiexternal.toml` | `managed` | Declares Doom Emacs, Doom configuration, and TPM repositories |
+| `home/.chezmoiexternal.toml` | `managed` | Declares Doom Emacs and Doom configuration repositories |
 | `home/.chezmoiscripts/common/**` | `managed` | Fisher update script is conditional on `fisher` being available |
 | `home/.chezmoiscripts/darwin/**` | `blocked` | Brew and VS Code scripts are macOS-specific; macOS defaults script is empty |
 | `home/.chezmoiscripts/windows/**` | `blocked` | Only VS Code script exists and has not been tested on native Windows |
@@ -80,7 +79,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `nvim-vanilla/**` | Neovim alternate config | `candidate` | Review intended target and profile/platform scope |
 | `ripgreprc` | Ripgrep config | `managed` | Current chezmoi has an equivalent file |
 | `starship.toml` | `~/.config/starship.toml` | `managed` | Current chezmoi has an equivalent file |
-| `tmux.conf` | `~/.tmux.conf` | `blocked` | Current destination and legacy file both have changes or different ownership |
+| `tmux.conf` | `~/.tmux.conf` | `retire` | Tmux is unused and no longer managed |
 | `zsh/**` | `~/.zprofile`, `~/.zshenv`, `~/.zshrc` | `blocked` | Current chezmoi covers the base files; local fragments remain |
 | `bootstrap.sh` | Package installation | `retire` candidate | Replaced conceptually by the chezmoi Brewfile workflow |
 | `install`, `install.conf.yaml`, `dotbot/**` | Dotbot bootstrap | `retire` candidate | Retain until clean-machine migration is complete |

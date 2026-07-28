@@ -40,7 +40,6 @@ These are currently authoritative in the active chezmoi repository:
 - `.config/starship.toml`
 - `.config/zsh/**`
 - `.ignore`
-- `.tmux.conf`
 
 The source files for these targets live below `home/` because `.chezmoiroot` is set to `home`.
 
@@ -71,7 +70,7 @@ The following remain in `~/Workspace/dotfiles` and have not been migrated or ret
 - `nvim/**`
 - `ripgreprc`
 - `starship.toml`
-- `tmux.conf`
+- `tmux.conf` (retired; tmux is not used)
 - `zsh/**`
 - Dotbot bootstrap files and metadata
 
