@@ -109,8 +109,8 @@ These should be handled first, after confirming each tool's supported environmen
 
 - Move the local Fish overlay from `~/.config.local.fish` to `$XDG_CONFIG_HOME/fish/local.fish`, keep it untracked, and update managed Fish configuration to source the new path.
 - Set `PYTHON_HISTORY` to `$XDG_STATE_HOME/python/history` and migrate `~/.python_history` if Python history retention is desired. This uses the CPython 3.13+ environment variable; a POSIX compatibility symlink keeps older Python versions on the same history file. The migration script and Python 3.14 interactive behavior have been validated; the legacy path is now a compatibility symlink.
-- Confirm the existing `LESSHISTFILE`, Zsh `HISTFILE`, `_Z_DATA`, and `ZDOTDIR` settings are used consistently, then remove stale legacy files such as `~/.lesshst`, `~/.zsh_history`, `~/.zcompdump*`, and `~/.z` only after verification.
-- Review `~/.fasd` as stale generated state; retire it if no active tool uses fasd.
+- Confirm the existing `LESSHISTFILE`, Zsh `HISTFILE`, `_Z_DATA`, and `ZDOTDIR` settings are used consistently, then remove stale legacy files such as `~/.lesshst`, `~/.zsh_history`, `~/.zcompdump*`, and `~/.z` only after verification. This cleanup is now complete; Zsh history and completion cache use XDG locations.
+- Retire `~/.fasd` and the Homebrew `fasd` package; fasd was not initialized by the active shell configuration and is now removed.
 
 ### Tool-specific candidates
 
