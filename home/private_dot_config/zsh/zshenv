@@ -15,5 +15,7 @@ if [[ -d "$XDG_BIN_HOME" ]]; then
   export PATH="$XDG_BIN_HOME:$PATH"
 fi
 
+export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
+
 # Local config
 [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local

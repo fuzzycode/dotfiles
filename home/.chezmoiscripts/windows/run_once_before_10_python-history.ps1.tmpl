@@ -1,0 +1,11 @@
+{{- if eq .chezmoi.os "windows" -}}
+$HistoryDir = Join-Path "{{ .xdgStateDir }}" "python"
+$HistoryFile = Join-Path $HistoryDir "history"
+$LegacyHistory = Join-Path $env:USERPROFILE ".python_history"
+
+New-Item -ItemType Directory -Force -Path $HistoryDir | Out-Null
+
+if (-not (Test-Path $HistoryFile) -and (Test-Path $LegacyHistory -PathType Leaf)) {
+    Copy-Item -Path $LegacyHistory -Destination $HistoryFile
+}
+{{- end -}}

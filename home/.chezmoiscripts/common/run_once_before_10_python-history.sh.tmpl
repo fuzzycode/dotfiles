@@ -1,0 +1,37 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/sh
+
+set -eu
+
+history_dir="{{ .xdgStateDir }}/python"
+history_file="$history_dir/history"
+legacy_history="$HOME/.python_history"
+legacy_backup="$HOME/.python_history.legacy"
+
+mkdir -p "$history_dir"
+chmod 700 "$history_dir"
+
+if [ -L "$legacy_history" ]; then
+    if [ "$(readlink "$legacy_history")" != "$history_file" ]; then
+        printf '%s\n' "error: refusing to replace unexpected $legacy_history symlink" >&2
+        exit 1
+    fi
+elif [ -f "$legacy_history" ]; then
+    if [ ! -e "$history_file" ]; then
+        cp "$legacy_history" "$history_file"
+    elif ! cmp -s "$legacy_history" "$history_file"; then
+        cp "$legacy_history" "$legacy_backup"
+    fi
+    rm "$legacy_history"
+    ln -s "$history_file" "$legacy_history"
+elif [ ! -e "$legacy_history" ]; then
+    ln -s "$history_file" "$legacy_history"
+else
+    printf '%s\n' "error: refusing to replace unexpected $legacy_history" >&2
+    exit 1
+fi
+
+if [ -e "$history_file" ]; then
+    chmod 600 "$history_file"
+fi
+{{- end -}}
