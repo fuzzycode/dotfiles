@@ -66,6 +66,8 @@ The VS Code files are source inputs for platform-specific copy scripts and are i
 
 Chezmoi owns the declarations and target locations. Each external directory remains an independent Git repository whose files, commits, branches, and uncommitted changes are owned by that repository. Edit and commit those repositories from their own directories, not from this chezmoi repository.
 
+The `~/.config/doom` checkout currently contains intentional uncommitted work. Do not reset, clean, refresh, or overwrite it as part of chezmoi maintenance; review and commit those changes in the external repository when ready.
+
 Before running `chezmoi apply` or refreshing externals, inspect both external repositories with `git status`. Do not refresh or overwrite a dirty external checkout without reviewing its changes first.
 
 ### Legacy reference material

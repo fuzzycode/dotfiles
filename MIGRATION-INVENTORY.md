@@ -13,7 +13,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Starship | Chezmoi | `managed` | Check platform-specific behavior |
 | VS Code | Chezmoi source-only plus platform scripts | `managed` | Source-only copy workflow renders directly from chezmoi source; macOS validated, Windows remains to be tested |
 | Homebrew | Chezmoi on macOS only | `managed` | Confirm profile and platform boundaries |
-| Doom Emacs | Chezmoi external Git repositories | `managed` | Chezmoi owns checkout declarations and paths; review dirty `~/.config/doom` before apply |
+| Doom Emacs | External Git repositories | `managed` | Chezmoi owns checkout declarations and paths; `~/.config/doom` owns its contents and currently contains intentional uncommitted work |
 | Antigen | Legacy repository submodule only | `retire` | Removed from managed Zsh configuration and current home directory; clean up legacy submodule later |
 | Neovim | Retired experiment | `retire` | Do not migrate into chezmoi; if revived, create a dedicated repository like Doom Emacs |
 | Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
@@ -48,7 +48,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | --- | --- | --- |
 | `home/.chezmoi.toml.tmpl` | `managed` | Active local config has been regenerated from this template |
 | `home/.chezmoiignore` | `managed` | Keeps VS Code source files out of the intermediate target tree; platform scripts render/copy them directly |
-| `home/.chezmoiexternal.toml` | `managed` | Declares the Doom Emacs and `doom.d` repositories; external contents are owned by their own Git repositories |
+| `home/.chezmoiexternal.toml` | `managed` | Declares the Doom Emacs and personal configuration repositories; external contents are owned by their own Git repositories |
 | `home/.chezmoiscripts/common/**` | `managed` | Fisher update script is conditional on `fisher` being available |
 | `home/.chezmoiscripts/darwin/**` | `blocked` | Brew and VS Code scripts are macOS-specific; macOS defaults script is empty |
 | `home/.chezmoiscripts/windows/**` | `blocked` | Only VS Code script exists and has not been tested on native Windows |
@@ -63,7 +63,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `antigen` | `~/.antigen` | `retire` | Active symlink removed; legacy submodule remains pending repository cleanup |
 | `antigenrc` | `~/.antigenrc` | `retire` | Already absent from the current home directory and no longer supported |
 | `ctags` | `~/.ctags` | `retire` | Never used; LSP tooling is preferred |
-| `doom.d` | `~/.config/doom` | `retire` | Legacy Dotbot submodule representation replaced by the chezmoi external checkout; preserve the dirty external checkout separately |
+| `doom.d` | `~/.config/doom` | `retire` | Legacy Dotbot submodule representation replaced by the external checkout; active uncommitted work belongs to that external repository |
 | `fish/**` | `~/.config/fish/**` | `blocked` | Legacy files have uncommitted changes; compare individually |
 | `git/commit-template` | Git commit template | `managed` | Current chezmoi has an equivalent file |
 | `git/gitconfig` | `~/.gitconfig` | `candidate` | Current chezmoi uses `~/.config/git/config`; decide whether to retain or replace |
@@ -189,6 +189,5 @@ These are deliberately not resolved by this inventory:
 
 1. Is native Windows a required target, or is Windows support primarily through WSL/Git Bash?
 2. Should Zsh remain supported, or is Fish the only maintained shell?
-3. Is Doom Emacs configuration owned by the chezmoi repository or by its external Git repository?
-4. Where should work-specific configuration live?
-5. Which local fragments are safe to migrate and which must remain local-only?
+3. Where should work-specific configuration live?
+4. Which local fragments are safe to migrate and which must remain local-only?
