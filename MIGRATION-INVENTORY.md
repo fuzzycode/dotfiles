@@ -19,6 +19,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
 | Work configuration | Private manually managed overlay repository | `local-only` | Baseline loads `~/.config/dotfiles-work` only for the `work` profile; checkout and updates remain manual |
 | OpenCode configuration | Private work/local overlays | `local-only` | Public repo contains only profile-aware environment hooks; work content lives under `dotfiles-work/opencode` and host overrides under `dotfiles-local/opencode` |
+| Personal AI configuration | Current `~/.config/opencode` directory | `planned` | Create a separate private personal AI repository, migrate portable OpenCode content selectively, and leave state, dependencies, and host-specific data local |
 | XDG state migration | Home-directory state and tool caches | `planned` | Move safe state files first, then handle tool-specific paths with explicit migration steps |
 
 ## Chezmoi-Managed Targets
@@ -193,3 +194,27 @@ These are deliberately not resolved by this inventory:
 1. Is native Windows a required target, or is Windows support primarily through WSL/Git Bash?
 2. Should Zsh remain supported, or is Fish the only maintained shell?
 3. Which local fragments are safe to migrate and which must remain local-only?
+
+## Planned Private Repositories
+
+### Private Personal AI Repository
+
+Create a separate private repository for personal AI configuration, with
+OpenCode content kept outside the public dotfiles baseline. The repository
+should provide the personal OpenCode configuration, skills, themes, commands,
+agents, and plugins that are portable across personal machines.
+
+Migration from the current `~/.config/opencode` directory must be selective:
+
+- Migrate portable configuration and reusable content after removing absolute
+  host paths and personal machine assumptions.
+- Keep notifier state, `node_modules`, package manager metadata, and generated
+  runtime files local or regenerate them on each machine.
+- Review personal Obsidian skills separately; they may belong in the private AI
+  repository but must not expose vault contents or sensitive paths publicly.
+- Keep credentials and provider authentication outside the repository.
+- Add a future loader for the private personal repository without making it
+  compete with the public chezmoi targets or the private work overlay.
+
+The repository name and remote location are intentionally undecided. Do not
+create or reference a public repository until its privacy boundary is clear.
