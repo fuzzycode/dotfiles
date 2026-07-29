@@ -120,7 +120,7 @@ These should be handled first, after confirming each tool's supported environmen
 
 These require tool-specific migration and should not be moved by a generic cleanup:
 
-- `~/.nvm`: evaluate `NVM_DIR=$XDG_DATA_HOME/nvm` and migrate installed Node versions deliberately.
+- `~/.nvm`: stale 2022 NVM checkout with no installed Node versions; remove it. Fish `nvm.fish` already uses `$XDG_DATA_HOME/nvm`, while active Node/npm come from Homebrew.
 - `~/.npm`: evaluate npm cache and user-prefix settings before moving the large cache directory.
 - `~/.platformio`: compare with the configured `$XDG_DATA_HOME/platformio`; determine whether the home-directory copy is stale before removing it.
 - `~/.ollama`: Ollama and its model/data directory are retired and removed.

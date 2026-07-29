@@ -3,11 +3,6 @@
 export HISTFILE="$XDG_STATE_HOME"/zsh/history
 compinit -d "$XDG_CACHE_HOME"/zsh/zcompdump-"$ZSH_VERSION"
 
-#nvm configuration
-export NVM_DIR="$HOME/.nvm"
-export NVM_COMPLETION=true
-export NVM_AUTO_USE=true
-
 if [[ -o interactive ]]; then
     # Configure aliases
     [[ -f "$HOME/.aliases" ]] && source "$HOME/.aliases"
