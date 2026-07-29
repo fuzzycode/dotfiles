@@ -129,7 +129,7 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.nuget`: evaluate `NUGET_PACKAGES` and related NuGet settings before moving the package cache.
 - `~/.vscode`: treat as macOS application state and coordinate with the separate VS Code configuration phase.
 - `~/.arduinoIDE`: use Arduino IDE's supported configuration settings before relocating it.
-- `~/.local/pipx`: check pipx's supported migration procedure and move it only if the old layout is still active.
+- `~/.local/pipx`: retired; the two applications were reinstalled with `uv tool` and are now managed by uv. **Complete.**
 - `~/.gnupg`: XDG relocation is possible through `GNUPGHOME=$XDG_DATA_HOME/gnupg`, but requires socket and client validation; do not move generically.
 - `~/.fzf.bash`: retired with the obsolete interactive Bash setup.
 - `~/.fzf.zsh`: retired; managed Zsh configuration contains the remaining fzf behavior.
@@ -164,7 +164,7 @@ Do not move these as part of generic XDG cleanup:
 | `~/.gnupg` | High-risk state directory | Keep in place until sockets and clients are tested |
 | `~/.jssc` | Arduino application state | Review with Arduino tooling |
 | `~/.aspell.en.pws`, `~/.aspell.en.prepl` | Personal Aspell data | Moved to `$XDG_DATA_HOME/aspell`; `ASPELL_CONF` validated; keep local-only |
-| `~/.local/pipx` | Supported migration | Follow pipx's documented move procedure |
+| `~/.local/pipx` | Retired pipx installation | Replaced by uv-managed tools in `~/.local/share/uv/tools` |
 | `~/.platformio` | Already configured for XDG data | Compare old and new locations before removing the old directory |
 | `~/.python_history` | Migrated | Compatibility symlink now points to XDG state |
 | `~/.trash` | macOS-specific | Keep in place unless macOS support changes |
