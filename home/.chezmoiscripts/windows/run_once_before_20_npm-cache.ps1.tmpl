@@ -1,0 +1,15 @@
+{{- if eq .chezmoi.os "windows" -}}
+$CacheDir = Join-Path "{{ .xdgCacheDir }}" "npm"
+$LegacyCache = Join-Path $env:USERPROFILE ".npm"
+$ConfigDir = Join-Path "{{ .xdgConfigDir }}" "npm" "config"
+
+New-Item -ItemType Directory -Force -Path $CacheDir, $ConfigDir | Out-Null
+
+if ((Test-Path $LegacyCache -PathType Container) -and -not (Test-Path (Join-Path $CacheDir "_cacache"))) {
+    Copy-Item -Path (Join-Path $LegacyCache "*") -Destination $CacheDir -Recurse -Force
+}
+
+if ((Test-Path $LegacyCache -PathType Container) -and (Test-Path (Join-Path $CacheDir "_cacache"))) {
+    Remove-Item -Path $LegacyCache -Recurse -Force
+}
+{{- end -}}

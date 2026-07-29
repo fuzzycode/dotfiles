@@ -5,10 +5,12 @@ export XDG_BIN_HOME="${XDG_BIN_HOME:-$HOME/.local/bin}"
 
 if [[ "$OSTYPE" == darwin* ]]; then
   export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/Library/Caches}"
+  export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-$(getconf DARWIN_USER_TEMP_DIR)}"
   export HOMEBREW_NO_ENV_HINTS=1
   export SHELL_SESSIONS_DISABLE=1
 else
   export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+  export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}"
 fi
 
 if [[ -d "$XDG_BIN_HOME" ]]; then
@@ -16,6 +18,8 @@ if [[ -d "$XDG_BIN_HOME" ]]; then
 fi
 
 export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
+export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
+export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME/npm/config/npm-init.js"
 
 # Local config
 [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local

@@ -1,0 +1,20 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/sh
+
+set -eu
+
+cache_dir="{{ .xdgCacheDir }}/npm"
+legacy_cache="$HOME/.npm"
+
+mkdir -p "$cache_dir"
+
+if [ -d "$legacy_cache" ] && [ ! -e "$cache_dir/_cacache" ]; then
+    cp -R "$legacy_cache"/. "$cache_dir"/
+fi
+
+if [ -d "$legacy_cache" ] && [ -d "$cache_dir/_cacache" ]; then
+    rm -rf "$legacy_cache"
+fi
+
+mkdir -p "{{ .xdgConfigDir }}/npm/config"
+{{- end -}}
