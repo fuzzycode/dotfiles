@@ -17,7 +17,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Antigen | Legacy repository submodule only | `retire` | Removed from managed Zsh configuration and current home directory; clean up legacy submodule later |
 | Neovim | Retired experiment | `retire` | Do not migrate into chezmoi; if revived, create a dedicated repository like Doom Emacs |
 | Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
-| Work configuration | No explicit owner | `blocked` | Create private work-repository or local-only policy |
+| Work configuration | Private manually managed overlay repository | `local-only` | Baseline loads `~/.config/dotfiles-work` only for the `work` profile; checkout and updates remain manual |
 | XDG state migration | Home-directory state and tool caches | `planned` | Move safe state files first, then handle tool-specific paths with explicit migration steps |
 
 ## Chezmoi-Managed Targets
@@ -91,6 +91,8 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Path | Current state | Status | Next action |
 | --- | --- | --- | --- |
 | `~/.config/fish/local.fish` | Local Fish fragment | `local-only` | Contains guarded macOS-only application paths; keep local-only |
+| `~/.config/dotfiles-work/**` | Private work overlay | `local-only` | Optional manually managed private repository; loaded only when the chezmoi profile is `work` |
+| `~/.config/dotfiles-local/**` | Machine-local overlay | `local-only` | Optional untracked machine-specific layer loaded after the work overlay |
 | `~/.zprofile.local` | Local Zsh fragment | `local-only` | Contains Homebrew shell initialization; keep local or make platform-aware |
 | `~/.zshenv.local` | Local Zsh fragment | `local-only` | Contains Cargo initialization and a local workspace path; review privacy and portability |
 | `~/.zshrc.local` | Local Zsh fragment | `local-only` | Contains prompt customization; likely safe to keep local |
@@ -189,5 +191,4 @@ These are deliberately not resolved by this inventory:
 
 1. Is native Windows a required target, or is Windows support primarily through WSL/Git Bash?
 2. Should Zsh remain supported, or is Fish the only maintained shell?
-3. Where should work-specific configuration live?
-4. Which local fragments are safe to migrate and which must remain local-only?
+3. Which local fragments are safe to migrate and which must remain local-only?

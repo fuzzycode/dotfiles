@@ -80,6 +80,12 @@
 [commit]
   template = {{.xdgConfigDir}}/git/commit-template
 
-# Allow local customizations in the .gitconfig.local file
+# Load work configuration first, then machine-local configuration.
 [include]
+{{ if eq .profile "work" -}}
+  path = {{.xdgConfigDir}}/dotfiles-work/git/config
+{{ end -}}
+  path = {{.xdgConfigDir}}/dotfiles-local/git/config
+
+# Keep the existing local hook as a compatibility layer during migration.
   path = ~/.gitconfig.local

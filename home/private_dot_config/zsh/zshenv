@@ -2,6 +2,9 @@ export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 export XDG_BIN_HOME="${XDG_BIN_HOME:-$HOME/.local/bin}"
+export DOTFILES_PROFILE="{{ .profile }}"
+export DOTFILES_WORK_CONFIG_DIR="$XDG_CONFIG_HOME/dotfiles-work"
+export DOTFILES_LOCAL_CONFIG_DIR="$XDG_CONFIG_HOME/dotfiles-local"
 
 if [[ "$OSTYPE" == darwin* ]]; then
   export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/Library/Caches}"
@@ -27,5 +30,13 @@ if [[ -z "${GNUPGHOME:-}" ]]; then
 fi
 {{ end }}
 
-# Local config
+# Load the optional work overlay when this machine uses the work profile.
+{{ if eq .profile "work" -}}
+[[ -f "$DOTFILES_WORK_CONFIG_DIR/zsh/zshenv" ]] && source "$DOTFILES_WORK_CONFIG_DIR/zsh/zshenv"
+{{ end -}}
+
+# Load the machine-local overlay after the shared and work configuration.
+[[ -f "$DOTFILES_LOCAL_CONFIG_DIR/zsh/zshenv" ]] && source "$DOTFILES_LOCAL_CONFIG_DIR/zsh/zshenv"
+
+# Keep the existing local hook as a compatibility layer during migration.
 [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local

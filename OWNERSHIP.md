@@ -90,16 +90,21 @@ The following remain in `~/Workspace/dotfiles` and have not been migrated or ret
 
 The legacy repository currently has uncommitted changes. Its working tree must be reviewed before any of these files are migrated.
 
-### Existing local or legacy-only targets
+### Existing or supported local-only targets
 
-These are present on the current macOS machine but are not currently managed by chezmoi:
+These are either present on the current macOS machine or are supported
+unmanaged overlay locations:
 
 - `~/.config/fish/local.fish`
+- `~/.config/dotfiles-work/**` (private manually managed work overlay)
+- `~/.config/dotfiles-local/**` (machine-local overlay)
 - `~/.zprofile.local`
 - `~/.zshenv.local`
 - `~/.zshrc.local`
 
-The local files may contain machine-specific configuration. Review them before deciding whether they belong in a private repository, a chezmoi template input, or remain local-only.
+The local files may contain machine-specific configuration. Review them before
+deciding whether they belong in a private repository, a chezmoi template input,
+or remain local-only.
 
 ## Migration Status Vocabulary
 

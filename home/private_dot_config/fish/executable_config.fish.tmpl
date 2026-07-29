@@ -5,6 +5,9 @@ set -q XDG_DATA_HOME; or set -gx XDG_DATA_HOME ~/.local/share
 set -q XDG_CONFIG_HOME; or set -gx XDG_CONFIG_HOME ~/.config
 set -q XDG_STATE_HOME; or set -gx XDG_STATE_HOME ~/.local/state
 set -q XDG_BIN_HOME; or set -gx XDG_BIN_HOME ~/.local/bin
+set -gx DOTFILES_PROFILE "{{ .profile }}"
+set -gx DOTFILES_WORK_CONFIG_DIR "$XDG_CONFIG_HOME/dotfiles-work"
+set -gx DOTFILES_LOCAL_CONFIG_DIR "$XDG_CONFIG_HOME/dotfiles-local"
 {{ if eq .chezmoi.os "darwin" }}
 set -q XDG_CACHE_HOME; or set -gx XDG_CACHE_HOME ~/Library/Caches
 if not set -q XDG_RUNTIME_DIR
@@ -154,7 +157,19 @@ function _copilot_with_permissions
     copilot $args $argv
 end
 
-# Load local config if it exists.
+# Load the optional work overlay when this machine uses the work profile.
+{{ if eq .profile "work" }}
+if test -f "$DOTFILES_WORK_CONFIG_DIR/fish/config.fish"
+    source "$DOTFILES_WORK_CONFIG_DIR/fish/config.fish"
+end
+{{ end }}
+
+# Load the machine-local overlay after the shared and work configuration.
+if test -f "$DOTFILES_LOCAL_CONFIG_DIR/fish/config.fish"
+    source "$DOTFILES_LOCAL_CONFIG_DIR/fish/config.fish"
+end
+
+# Keep the existing local hook as a compatibility layer during migration.
 if test -f "$XDG_CONFIG_HOME/fish/local.fish"
     source "$XDG_CONFIG_HOME/fish/local.fish"
 end

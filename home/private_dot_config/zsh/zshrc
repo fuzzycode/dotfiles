@@ -54,5 +54,13 @@ case "$(uname -s)" in
      ;;
 esac
 
-# Local config
+# Load the optional work overlay when this machine uses the work profile.
+{{ if eq .profile "work" -}}
+[[ -f "$DOTFILES_WORK_CONFIG_DIR/zsh/zshrc" ]] && source "$DOTFILES_WORK_CONFIG_DIR/zsh/zshrc"
+{{ end -}}
+
+# Load the machine-local overlay after the shared and work configuration.
+[[ -f "$DOTFILES_LOCAL_CONFIG_DIR/zsh/zshrc" ]] && source "$DOTFILES_LOCAL_CONFIG_DIR/zsh/zshrc"
+
+# Keep the existing local hook as a compatibility layer during migration.
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

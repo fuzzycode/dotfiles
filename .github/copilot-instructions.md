@@ -69,6 +69,16 @@ VS Code config is managed via chezmoi with a **copy script**, not directly. The 
 
 After making changes to chezmoi source files, run `chezmoi apply` to apply them to the target system.
 
+### Configuration Layers
+
+The public repository owns the common baseline and its optional loading hooks.
+When the local chezmoi profile is `work`, the baseline loads the manually
+managed private overlay at `~/.config/dotfiles-work`. It then loads the
+machine-local overlay at `~/.config/dotfiles-local`, followed by the existing
+legacy local hooks. Do not add private work or machine-local files to this
+public repository, and do not make the overlay directories competing chezmoi
+targets.
+
 ### Homebrew Packages
 
 The Brewfile at `home/private_dot_config/homebrew/Brewfile.tmpl` is a template. Packages only needed on personal machines must be wrapped in `{{ if eq .profile "personal" }}...{{ end }}`.
