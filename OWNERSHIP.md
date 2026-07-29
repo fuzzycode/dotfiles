@@ -79,7 +79,7 @@ The following remain in `~/Workspace/dotfiles` and have not been migrated or ret
 - `fish/**`
 - `git/**`
 - `globalrc` (retired; GNU Global is not used)
-- `nvim/**`
+- `nvim/**` and `nvim-vanilla/**` (retired experiment; do not migrate into chezmoi)
 - `ripgreprc`
 - `starship.toml`
 - `tmux.conf` (retired; tmux is not used)

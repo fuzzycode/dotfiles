@@ -15,7 +15,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Homebrew | Chezmoi on macOS only | `managed` | Confirm profile and platform boundaries |
 | Doom Emacs | Chezmoi external Git repositories | `managed` | Chezmoi owns checkout declarations and paths; review dirty `~/.config/doom` before apply |
 | Antigen | Legacy repository submodule only | `retire` | Removed from managed Zsh configuration and current home directory; clean up legacy submodule later |
-| Neovim | Legacy repository only | `candidate` | Decide whether to migrate or retire |
+| Neovim | Retired experiment | `retire` | Do not migrate into chezmoi; if revived, create a dedicated repository like Doom Emacs |
 | Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
 | Work configuration | No explicit owner | `blocked` | Create private work-repository or local-only policy |
 | XDG state migration | Home-directory state and tool caches | `planned` | Move safe state files first, then handle tool-specific paths with explicit migration steps |
@@ -76,8 +76,8 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `git/scripts/git-wtf` | `git wtf` | `retire` | Legacy Ruby/YAML tool with no active replacement requirement |
 | `globalrc` | `~/.globalrc` | `retire` | Never used; GNU Global is not part of the active toolchain |
 | `ignore` | `~/.ignore` | `managed` | Current chezmoi has an equivalent file |
-| `nvim/**` | Neovim config | `candidate` | Separate migration decision; legacy tree has uncommitted changes |
-| `nvim-vanilla/**` | Neovim alternate config | `candidate` | Review intended target and profile/platform scope |
+| `nvim/**` | Neovim experiment | `retire` | Do not migrate into chezmoi; if revived, move it to a dedicated repository |
+| `nvim-vanilla/**` | Neovim experiment | `retire` | Do not migrate into chezmoi; if revived, move it to a dedicated repository |
 | `ripgreprc` | Ripgrep config | `managed` | Current chezmoi has an equivalent file |
 | `starship.toml` | `~/.config/starship.toml` | `managed` | Current chezmoi has an equivalent file |
 | `tmux.conf` | `~/.tmux.conf` | `retire` | Tmux is unused and no longer managed |
@@ -189,7 +189,6 @@ These are deliberately not resolved by this inventory:
 
 1. Is native Windows a required target, or is Windows support primarily through WSL/Git Bash?
 2. Should Zsh remain supported, or is Fish the only maintained shell?
-3. Should Neovim be migrated into chezmoi now, or handled as a separate project?
-4. Is Doom Emacs configuration owned by the chezmoi repository or by its external Git repository?
-5. Where should work-specific configuration live?
-6. Which local fragments are safe to migrate and which must remain local-only?
+3. Is Doom Emacs configuration owned by the chezmoi repository or by its external Git repository?
+4. Where should work-specific configuration live?
+5. Which local fragments are safe to migrate and which must remain local-only?
