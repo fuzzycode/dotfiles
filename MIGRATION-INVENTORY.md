@@ -18,6 +18,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Neovim | Retired experiment | `retire` | Do not migrate into chezmoi; if revived, create a dedicated repository like Doom Emacs |
 | Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
 | Work configuration | Private manually managed overlay repository | `local-only` | Baseline loads `~/.config/dotfiles-work` only for the `work` profile; checkout and updates remain manual |
+| OpenCode configuration | Private work/local overlays | `local-only` | Public repo contains only profile-aware environment hooks; work content lives under `dotfiles-work/opencode` and host overrides under `dotfiles-local/opencode` |
 | XDG state migration | Home-directory state and tool caches | `planned` | Move safe state files first, then handle tool-specific paths with explicit migration steps |
 
 ## Chezmoi-Managed Targets

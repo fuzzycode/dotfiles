@@ -5,6 +5,8 @@ export XDG_BIN_HOME="${XDG_BIN_HOME:-$HOME/.local/bin}"
 export DOTFILES_PROFILE="{{ .profile }}"
 export DOTFILES_WORK_CONFIG_DIR="$XDG_CONFIG_HOME/dotfiles-work"
 export DOTFILES_LOCAL_CONFIG_DIR="$XDG_CONFIG_HOME/dotfiles-local"
+export DOTFILES_OPENCODE_WORK_DIR="$DOTFILES_WORK_CONFIG_DIR/opencode"
+export DOTFILES_OPENCODE_LOCAL_CONFIG="$DOTFILES_LOCAL_CONFIG_DIR/opencode/opencode.json"
 
 if [[ "$OSTYPE" == darwin* ]]; then
   export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/Library/Caches}"
@@ -29,6 +31,31 @@ if [[ -z "${GNUPGHOME:-}" ]]; then
   export GNUPGHOME="$XDG_DATA_HOME/gnupg"
 fi
 {{ end }}
+
+{{ if eq .profile "work" -}}
+# Load private OpenCode configuration on work machines.
+if [[ -f "$DOTFILES_OPENCODE_WORK_DIR/opencode.jsonc" ]]; then
+  export OPENCODE_CONFIG="$DOTFILES_OPENCODE_WORK_DIR/opencode.jsonc"
+elif [[ -f "$DOTFILES_OPENCODE_WORK_DIR/opencode.json" ]]; then
+  export OPENCODE_CONFIG="$DOTFILES_OPENCODE_WORK_DIR/opencode.json"
+else
+  unset OPENCODE_CONFIG
+fi
+if [[ -d "$DOTFILES_OPENCODE_WORK_DIR" ]]; then
+  export OPENCODE_CONFIG_DIR="$DOTFILES_OPENCODE_WORK_DIR"
+else
+  unset OPENCODE_CONFIG_DIR
+fi
+{{ else -}}
+unset OPENCODE_CONFIG OPENCODE_CONFIG_DIR
+{{ end -}}
+
+# Apply an optional machine-local OpenCode JSON override last.
+if [[ -f "$DOTFILES_OPENCODE_LOCAL_CONFIG" ]]; then
+  export OPENCODE_CONFIG_CONTENT="$(< "$DOTFILES_OPENCODE_LOCAL_CONFIG")"
+else
+  unset OPENCODE_CONFIG_CONTENT
+fi
 
 # Load the optional work overlay when this machine uses the work profile.
 {{ if eq .profile "work" -}}

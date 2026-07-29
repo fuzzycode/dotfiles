@@ -82,6 +82,100 @@ The work repository may exist on a personal machine, but its files are not
 loaded unless the rendered profile is `work`. The machine-local overlay is
 loaded regardless of profile.
 
+## OpenCode Configuration
+
+The public repository intentionally contains no OpenCode configuration,
+agents, commands, skills, plugins, providers, or MCP definitions. OpenCode is
+private-first because the work and personal setups are expected to diverge
+substantially.
+
+The private work repository owns this subtree:
+
+```text
+~/.config/dotfiles-work/opencode/
+├── opencode.jsonc       # preferred work configuration file
+├── agents/              # optional work agents
+├── commands/            # optional work commands
+├── plugins/             # optional work plugins
+├── skills/              # optional work skills
+├── themes/              # optional work themes
+└── tools/               # optional work tools
+```
+
+`opencode.json` is also supported. If both `opencode.jsonc` and
+`opencode.json` exist, the JSONC file is selected. Keep only one of them to
+avoid ambiguity.
+
+On a `work` profile, the shell baseline sets:
+
+- `OPENCODE_CONFIG` to the private `opencode.jsonc` or `opencode.json`
+- `OPENCODE_CONFIG_DIR` to the private OpenCode directory, which makes its
+  agents, commands, plugins, skills, themes, and tools available
+
+The machine-local override is:
+
+```text
+~/.config/dotfiles-local/opencode/opencode.json
+```
+
+When present, its complete JSON document is supplied through
+`OPENCODE_CONFIG_CONTENT` and loaded as the final user-level override. Use it
+for host-specific model selection, permissions, or temporary MCP changes. Do
+not place a second work configuration file in the local directory.
+
+OpenCode merges configuration objects, but arrays such as `plugin`,
+`instructions`, and `skills.paths` should be treated as replacement values.
+When overriding one of these arrays, specify the complete desired array.
+Use `enabled: false` or `disable: true` to turn off inherited MCP servers or
+agents where the schema supports it.
+
+OpenCode project configuration can still add project-specific behavior. Keep
+employer-specific defaults and reusable work agents in the private work
+repository, and keep project-specific instructions in the project that owns
+them. Do not use this layer for credentials: use OpenCode authentication,
+environment variables, `{env:NAME}`, or `{file:path}` references instead.
+
+### Work-Machine Setup
+
+The public repository does not clone or update the private work repository.
+Set it up manually on each work machine:
+
+1. Clone the private repository to `~/.config/dotfiles-work`.
+2. Ensure its OpenCode files are below `~/.config/dotfiles-work/opencode/`.
+3. Set `profile = "work"` in `~/.config/chezmoi/chezmoi.toml` while preserving
+   the other machine-local data.
+4. Run `chezmoi apply` to render the profile-aware shell environment.
+5. Start a new shell with `exec fish` or by opening a new terminal.
+6. Confirm `OPENCODE_CONFIG` and `OPENCODE_CONFIG_DIR` point into the private
+   repository.
+7. Run `opencode debug config` and inspect the resolved configuration locally.
+
+Do not publish the private repository URL, its contents, or the output of
+`opencode debug config` in this public repository. OpenCode loads configuration
+when it starts, so restart OpenCode after changing any config, agent, command,
+plugin, skill, theme, or tool file.
+
+### OpenCode Validation
+
+Before committing a private work-repository change:
+
+```sh
+git status --short
+opencode debug config >/dev/null
+```
+
+Also validate any changed shell or JSON files using the relevant tools. The
+OpenCode config files must retain the schema declaration:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json"
+}
+```
+
+Use the published schema at `https://opencode.ai/config.json` when adding or
+changing fields. OpenCode rejects unknown or invalid configuration fields.
+
 ## Requirements For Changes
 
 ### Ownership
