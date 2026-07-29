@@ -111,7 +111,7 @@ These should be handled first, after confirming each tool's supported environmen
 - Set `PYTHON_HISTORY` to `$XDG_STATE_HOME/python/history` and migrate `~/.python_history` if Python history retention is desired. This uses the CPython 3.13+ environment variable; a POSIX compatibility symlink keeps older Python versions on the same history file. The migration script and Python 3.14 interactive behavior have been validated; the legacy path is now a compatibility symlink. **Complete.**
 - Confirm the existing `LESSHISTFILE`, Zsh `HISTFILE`, `_Z_DATA`, and `ZDOTDIR` settings are used consistently, then remove stale legacy files such as `~/.lesshst`, `~/.zsh_history`, `~/.zcompdump*`, and `~/.z` only after verification. This cleanup is now complete; Zsh history and completion cache use XDG locations. **Complete.**
 - Retire `~/.fasd` and the Homebrew `fasd` package; fasd was not initialized by the active shell configuration and is now removed. **Complete.**
-- Set `HISTFILE` for Bash to `$XDG_STATE_HOME/bash/history` if Bash remains a supported shell, then migrate `~/.bash_history`.
+- Retire `~/.bash_history`; interactive Bash is not supported, while Bash remains available for scripts and Fish launchers. **Complete.**
 - Review `~/.cups` for relocation to `$XDG_CONFIG_HOME/cups`; macOS `lpoptions` explicitly uses `~/.cups/lpoptions`, so keep this directory in its conventional location. **Complete.**
 - Remove `~/.zsh_sessions` after confirming `SHELL_SESSIONS_DISABLE=1` is effective; the managed Zsh environment already sets this flag. **Complete.**
 - Remove unused mail tooling (`isync`, `mailutils`, and `mu`) from the Homebrew profile. `unbound` is no longer a direct Brewfile entry, but remains installed as a dependency of Emacs Plus, `gpgmepp`, and `pdf2svg`.
@@ -156,7 +156,7 @@ Do not move these as part of generic XDG cleanup:
 
 | Path | Assessment | Planned action |
 | --- | --- | --- |
-| `~/.bash_history` | Actionable | Add Bash history configuration only if Bash becomes a supported interactive shell |
+| `~/.bash_history` | Retired history | Removed; interactive Bash is not supported |
 | `~/.bashrc` | Retired | Removed because it only loaded the retired fzf Bash integration; Bash remains available for scripts |
 | `~/.cups` | macOS CUPS exception | Keep `~/.cups/lpoptions`; macOS `lpoptions` does not use the XDG config path |
 | `~/.fzf.bash` | Retired shell integration | Removed; Fish owns the active fzf integration |
