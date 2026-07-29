@@ -109,6 +109,11 @@ set -x PYTHON_HISTORY $XDG_STATE_HOME/python/history
 set -x NPM_CONFIG_CACHE $XDG_CACHE_HOME/npm
 set -x NPM_CONFIG_INIT_MODULE $XDG_CONFIG_HOME/npm/config/npm-init.js
 set -x ASPELL_CONF "home-dir $XDG_DATA_HOME/aspell; personal .aspell.en.pws; repl .aspell.en.prepl"
+{{ if not (stat (joinPath .chezmoi.homeDir ".gnupg")) }}
+if not set -q GNUPGHOME
+    set -gx GNUPGHOME "$XDG_DATA_HOME/gnupg"
+end
+{{ end }}
 set -x PLATFORMIO_CORE_DIR $XDG_DATA_HOME/platformio
 set -x CARGO_HOME $XDG_DATA_HOME/cargo
 set -x ZDOTDIR $XDG_CONFIG_HOME/zsh

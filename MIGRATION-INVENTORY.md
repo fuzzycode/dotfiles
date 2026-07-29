@@ -130,7 +130,7 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.vscode`: treat as macOS application state and coordinate with the separate VS Code configuration phase.
 - `~/.arduinoIDE`: use Arduino IDE's supported configuration settings before relocating it.
 - `~/.local/pipx`: retired; the two applications were reinstalled with `uv tool` and are now managed by uv. **Complete.**
-- `~/.gnupg`: XDG relocation is possible through `GNUPGHOME=$XDG_DATA_HOME/gnupg`, but requires socket and client validation; do not move generically.
+- `~/.gnupg`: current machine reviewed and intentionally retained in its conventional macOS location. Fresh machines use `GNUPGHOME=$XDG_DATA_HOME/gnupg` only when no legacy `~/.gnupg` exists. Active GnuPG socket paths exist, and `.authinfo.gpg` is a symmetric encrypted file; do not relocate the current machine without a future recovery and socket test. **Complete.**
 - `~/.fzf.bash`: retired with the obsolete interactive Bash setup.
 - `~/.fzf.zsh`: retired; managed Zsh configuration contains the remaining fzf behavior.
 - `~/.viminfo`: review Vim's supported state-file configuration before moving it.
@@ -161,7 +161,7 @@ Do not move these as part of generic XDG cleanup:
 | `~/.cups` | macOS CUPS exception | Keep `~/.cups/lpoptions`; macOS `lpoptions` does not use the XDG config path |
 | `~/.fzf.bash` | Retired shell integration | Removed; Fish owns the active fzf integration |
 | `~/.fzf.zsh` | Retired shell integration | Removed; managed Zsh configuration contains the remaining fzf behavior |
-| `~/.gnupg` | High-risk state directory | Keep in place until sockets and clients are tested |
+| `~/.gnupg` | Conditional path | Retain current `~/.gnupg`; fresh machines use `$XDG_DATA_HOME/gnupg` via `GNUPGHOME` |
 | `~/.jssc` | Arduino application state | Review with Arduino tooling |
 | `~/.aspell.en.pws`, `~/.aspell.en.prepl` | Personal Aspell data | Moved to `$XDG_DATA_HOME/aspell`; `ASPELL_CONF` validated; keep local-only |
 | `~/.local/pipx` | Retired pipx installation | Replaced by uv-managed tools in `~/.local/share/uv/tools` |
