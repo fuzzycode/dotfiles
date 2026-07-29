@@ -77,7 +77,14 @@ managed private overlay at `~/.config/dotfiles-work`. It then loads the
 machine-local overlay at `~/.config/dotfiles-local`, followed by the existing
 legacy local hooks. Do not add private work or machine-local files to this
 public repository, and do not make the overlay directories competing chezmoi
-targets.
+targets. `CONFIGURATION-LAYERS.md` is the authoritative guide for overlay
+ownership, supported paths, portability, security, setup, and validation.
+
+When changing an overlay, keep its hook ordinary and idempotent, use guarded
+commands and portable paths, and do not assume arbitrary files are loaded.
+Validate Fish with `fish --no-execute`, Zsh with `zsh -n`, and Git with
+`git config --file <path> --list`. Commit work changes in the private work
+repository; machine-local changes remain uncommitted.
 
 ### Homebrew Packages
 

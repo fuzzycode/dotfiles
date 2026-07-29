@@ -9,6 +9,7 @@ This repository is the active chezmoi source state for the dotfiles setup.
 - The public `fuzzycode/dotfiles` repository must not contain work-specific configuration or sensitive machine details.
 - `~/.config/chezmoi/chezmoi.toml` is machine-local configuration and must not be committed to either repository.
 - The machine profile is stored in local chezmoi data as `profile = "personal"` or `profile = "work"`.
+- `CONFIGURATION-LAYERS.md` is the authoritative contract for the private work and machine-local overlays.
 - Home-directory state migration is tracked in `MIGRATION-INVENTORY.md`; generated state and tool caches must not be moved or managed generically without tool-specific validation.
 
 ## Change Rules
@@ -18,6 +19,7 @@ This repository is the active chezmoi source state for the dotfiles setup.
 - Do not migrate uncommitted changes from the legacy repository automatically. Review them separately before migration.
 - Do not add work-specific configuration to this public repository, even if it appears harmless or is encrypted, unless its filenames and metadata are also approved for public disclosure.
 - Prefer a separate private work repository or local-only configuration for employer-specific files.
+- Do not add overlay directories to chezmoi or duplicate public baseline files in them; use the supported extension hooks documented in `CONFIGURATION-LAYERS.md`.
 
 ## Current Ownership Categories
 
