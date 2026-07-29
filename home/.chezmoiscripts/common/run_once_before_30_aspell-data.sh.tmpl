@@ -1,0 +1,14 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/sh
+
+set -eu
+
+data_dir="{{ .xdgDataDir }}/aspell"
+mkdir -p "$data_dir"
+
+for file in .aspell.en.pws .aspell.en.prepl; do
+    if [ -f "$HOME/$file" ] && [ ! -e "$data_dir/$file" ]; then
+        mv "$HOME/$file" "$data_dir/$file"
+    fi
+done
+{{- end -}}

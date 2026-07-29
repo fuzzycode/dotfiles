@@ -20,6 +20,7 @@ fi
 export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
 export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME/npm/config/npm-init.js"
+export ASPELL_CONF="home-dir $XDG_DATA_HOME/aspell; personal .aspell.en.pws; repl .aspell.en.prepl"
 
 # Local config
 [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local

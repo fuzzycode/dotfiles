@@ -123,6 +123,8 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.nvm`: stale 2022 NVM checkout with no installed Node versions; remove it. Fish `nvm.fish` already uses `$XDG_DATA_HOME/nvm`, while active Node/npm come from Homebrew.
 - `~/.npm`: npm cache migration is implemented for `$XDG_CACHE_HOME/npm`; global packages remain under the Homebrew prefix. npm temporary files continue to use the platform-standard `TMPDIR`/`TEMP` variables because npm 11 rejects `NPM_CONFIG_TMP`. The migrated cache has been validated and the legacy directory removed. **Complete.**
 - `~/.platformio`: compare with the configured `$XDG_DATA_HOME/platformio`; determine whether the home-directory copy is stale before removing it.
+- `~/.cache`: audit application-specific subdirectories; do not move the directory wholesale because macOS uses `~/Library/Caches` as the active XDG cache location.
+- `~/.cache/uv` and `~/.cache/puppeteer`: prioritize for tool-specific cache configuration and cleanup because they are the largest remaining legacy cache candidates.
 - `~/.ollama`: Ollama and its model/data directory are retired and removed.
 - `~/.nuget`: evaluate `NUGET_PACKAGES` and related NuGet settings before moving the package cache.
 - `~/.vscode`: treat as macOS application state and coordinate with the separate VS Code configuration phase.
@@ -133,6 +135,7 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.fzf.zsh`: retired; managed Zsh configuration contains the remaining fzf behavior.
 - `~/.viminfo`: review Vim's supported state-file configuration before moving it.
 - `~/.jssc`: Arduino-related application state; relocate only if Arduino tooling supports it.
+- `~/.aspell.en.pws` and `~/.aspell.en.prepl`: move to `$XDG_DATA_HOME/aspell` using `ASPELL_CONF`; keep these personal dictionaries local-only. **Complete.**
 
 ### Keep in conventional home locations
 
@@ -160,6 +163,7 @@ Do not move these as part of generic XDG cleanup:
 | `~/.fzf.zsh` | Retired shell integration | Removed; managed Zsh configuration contains the remaining fzf behavior |
 | `~/.gnupg` | High-risk state directory | Keep in place until sockets and clients are tested |
 | `~/.jssc` | Arduino application state | Review with Arduino tooling |
+| `~/.aspell.en.pws`, `~/.aspell.en.prepl` | Personal Aspell data | Moved to `$XDG_DATA_HOME/aspell`; `ASPELL_CONF` validated; keep local-only |
 | `~/.local/pipx` | Supported migration | Follow pipx's documented move procedure |
 | `~/.platformio` | Already configured for XDG data | Compare old and new locations before removing the old directory |
 | `~/.python_history` | Migrated | Compatibility symlink now points to XDG state |
@@ -174,8 +178,9 @@ Do not move these as part of generic XDG cleanup:
 2. Configure Python history and migrate its existing history if desired.
 3. Verify existing Zsh, Less, Z, and other state paths; remove only confirmed stale files.
 4. Review Bash history, CUPS, Zsh sessions, fzf shell integrations, and the root Zsh profile.
-5. Handle npm, NVM, PlatformIO, pipx, NuGet, VS Code, Arduino IDE, and GnuPG separately.
-6. Add only stable, non-sensitive configuration to chezmoi; keep machine-specific state local.
+5. Handle npm, NVM, PlatformIO, and the application-specific cache audit separately.
+6. Handle pipx, NuGet, VS Code, Arduino IDE, and GnuPG separately.
+7. Add only stable, non-sensitive configuration to chezmoi; keep machine-specific state local.
 
 ## Immediate Decisions Required
 

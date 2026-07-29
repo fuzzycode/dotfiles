@@ -1,0 +1,12 @@
+{{- if eq .chezmoi.os "windows" -}}
+$DataDir = Join-Path "{{ .xdgDataDir }}" "aspell"
+New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
+
+foreach ($Name in @(".aspell.en.pws", ".aspell.en.prepl")) {
+    $Legacy = Join-Path $env:USERPROFILE $Name
+    $Target = Join-Path $DataDir $Name
+    if ((Test-Path $Legacy -PathType Leaf) -and -not (Test-Path $Target)) {
+        Move-Item -Path $Legacy -Destination $Target
+    }
+}
+{{- end -}}
