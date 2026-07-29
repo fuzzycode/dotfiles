@@ -128,13 +128,13 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.ollama`: Ollama and its model/data directory are retired and removed.
 - `~/.nuget`: evaluate `NUGET_PACKAGES` and related NuGet settings before moving the package cache.
 - `~/.vscode`: treat as macOS application state and coordinate with the separate VS Code configuration phase.
-- `~/.arduinoIDE`: use Arduino IDE's supported configuration settings before relocating it.
+- `~/.arduinoIDE`: current Arduino IDE state retained in its conventional macOS location; no safe XDG relocation identified. **Complete.**
 - `~/.local/pipx`: retired; the two applications were reinstalled with `uv tool` and are now managed by uv. **Complete.**
 - `~/.gnupg`: current machine reviewed and intentionally retained in its conventional macOS location. Fresh machines use `GNUPGHOME=$XDG_DATA_HOME/gnupg` only when no legacy `~/.gnupg` exists. Active GnuPG socket paths exist, and `.authinfo.gpg` is a symmetric encrypted file; do not relocate the current machine without a future recovery and socket test. **Complete.**
 - `~/.fzf.bash`: retired with the obsolete interactive Bash setup.
 - `~/.fzf.zsh`: retired; managed Zsh configuration contains the remaining fzf behavior.
 - `~/.viminfo`: review Vim's supported state-file configuration before moving it.
-- `~/.jssc`: Arduino-related application state; relocate only if Arduino tooling supports it.
+- `~/.jssc`: retired; stale x86_64 JSSC library with no active reference. **Complete.**
 - `~/.aspell.en.pws` and `~/.aspell.en.prepl`: move to `$XDG_DATA_HOME/aspell` using `ASPELL_CONF`; keep these personal dictionaries local-only. **Complete.**
 
 ### Keep in conventional home locations
@@ -162,7 +162,8 @@ Do not move these as part of generic XDG cleanup:
 | `~/.fzf.bash` | Retired shell integration | Removed; Fish owns the active fzf integration |
 | `~/.fzf.zsh` | Retired shell integration | Removed; managed Zsh configuration contains the remaining fzf behavior |
 | `~/.gnupg` | Conditional path | Retain current `~/.gnupg`; fresh machines use `$XDG_DATA_HOME/gnupg` via `GNUPGHOME` |
-| `~/.jssc` | Arduino application state | Review with Arduino tooling |
+| `~/.arduinoIDE` | macOS Arduino IDE exception | Retain conventional application state; recent serial-monitor and workspace settings are active |
+| `~/.jssc` | Retired application library | Removed; no active Arduino or Java configuration references it |
 | `~/.aspell.en.pws`, `~/.aspell.en.prepl` | Personal Aspell data | Moved to `$XDG_DATA_HOME/aspell`; `ASPELL_CONF` validated; keep local-only |
 | `~/.local/pipx` | Retired pipx installation | Replaced by uv-managed tools in `~/.local/share/uv/tools` |
 | `~/.platformio` | Already configured for XDG data | Compare old and new locations before removing the old directory |
