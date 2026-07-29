@@ -11,7 +11,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Git configuration | Chezmoi for `.config/git`; legacy `~/.gitconfig` is absent | `managed` | Core config is covered; review legacy helper scripts separately |
 | Tmux configuration | Retired | `retire` | Tmux, TPM, and the Homebrew package are no longer used |
 | Starship | Chezmoi | `managed` | Check platform-specific behavior |
-| VS Code | Chezmoi source-only plus platform scripts | `source-only` | Validate ignored-source and copy workflow |
+| VS Code | Chezmoi source-only plus platform scripts | `managed` | Source-only copy workflow renders directly from chezmoi source; macOS validated, Windows remains to be tested |
 | Homebrew | Chezmoi on macOS only | `managed` | Confirm profile and platform boundaries |
 | Doom Emacs | Chezmoi external Git repositories | `managed` | Chezmoi owns checkout declarations and paths; review dirty `~/.config/doom` before apply |
 | Antigen | Legacy repository submodule only | `retire` | Removed from managed Zsh configuration and current home directory; clean up legacy submodule later |
@@ -47,12 +47,12 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Source | Status | Notes |
 | --- | --- | --- |
 | `home/.chezmoi.toml.tmpl` | `managed` | Active local config has been regenerated from this template |
-| `home/.chezmoiignore` | `blocked` | Globally ignores VS Code target files, Homebrew on Windows, and Zsh on native Windows |
+| `home/.chezmoiignore` | `managed` | Keeps VS Code source files out of the intermediate target tree; platform scripts render/copy them directly |
 | `home/.chezmoiexternal.toml` | `managed` | Declares the Doom Emacs and `doom.d` repositories; external contents are owned by their own Git repositories |
 | `home/.chezmoiscripts/common/**` | `managed` | Fisher update script is conditional on `fisher` being available |
 | `home/.chezmoiscripts/darwin/**` | `blocked` | Brew and VS Code scripts are macOS-specific; macOS defaults script is empty |
 | `home/.chezmoiscripts/windows/**` | `blocked` | Only VS Code script exists and has not been tested on native Windows |
-| `home/private_dot_config/vscode/**` | `source-only` | Used by platform copy scripts; verify source access despite `.chezmoiignore` |
+| `home/private_dot_config/vscode/**` | `source-only` | Rendered or copied directly by platform scripts; never installed under `~/.config/vscode` |
 | `home/workspace/.keep` | `source-only` | Creates or preserves a workspace directory; ownership purpose is unclear |
 
 ## Legacy Dotbot Inventory

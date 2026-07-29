@@ -18,7 +18,7 @@
 {{ if eq .chezmoi.os "darwin" }}
     "terminal.integrated.profiles.osx": {
         "fish": {
-            "path": "/opt/homebrew/bin/fish"
+            "path": {{ lookPath "fish" | quote }}
         }
     },
     "terminal.integrated.defaultProfile.osx": "fish",

@@ -1,22 +1,25 @@
-{{- if lookPath "code" -}}
+{{- if or (lookPath "code") (stat "/Applications/Visual Studio Code.app") -}}
 #!/bin/bash
 
 # Ensure this script runs on VS Code config changes by including hashes:
-# settings.json: {{ include (joinPath .xdgConfigDir "vscode" "settings.json") | sha256sum }}
+# platform: {{ .chezmoi.os }}
+# profile: {{ .profile }}
+# settings.json.tmpl: {{ include (joinPath .chezmoi.sourceDir "private_dot_config" "vscode" "settings.json.tmpl") | sha256sum }}
 # keybindings.jsonc: {{ include (joinPath .chezmoi.sourceDir "private_dot_config" "vscode" "keybindings.jsonc") | sha256sum }}
-# mcp.json: {{ include (joinPath .xdgConfigDir "vscode" "mcp.json") | sha256sum }}
+# mcp.json: {{ include (joinPath .chezmoi.sourceDir "private_dot_config" "vscode" "mcp.json") | sha256sum }}
 
 set -eufo pipefail
 
 VSCODE_USER_DIR="$HOME/Library/Application Support/Code/User"
-SOURCE_DIR="{{ .xdgConfigDir }}/vscode"
 SOURCE_KEYBINDINGS="{{ joinPath .chezmoi.sourceDir "private_dot_config" "vscode" "keybindings.jsonc" }}"
+SOURCE_SETTINGS="{{ joinPath .chezmoi.sourceDir "private_dot_config" "vscode" "settings.json.tmpl" }}"
+SOURCE_MCP="{{ joinPath .chezmoi.sourceDir "private_dot_config" "vscode" "mcp.json" }}"
 
 mkdir -p "$VSCODE_USER_DIR"
 
-cp "$SOURCE_DIR/settings.json" "$VSCODE_USER_DIR/settings.json"
+chezmoi execute-template --file "$SOURCE_SETTINGS" > "$VSCODE_USER_DIR/settings.json"
 cp "$SOURCE_KEYBINDINGS" "$VSCODE_USER_DIR/keybindings.json"
-cp "$SOURCE_DIR/mcp.json" "$VSCODE_USER_DIR/mcp.json"
+cp "$SOURCE_MCP" "$VSCODE_USER_DIR/mcp.json"
 
 echo "VS Code config updated."
 
