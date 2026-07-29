@@ -123,8 +123,8 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.nvm`: stale 2022 NVM checkout with no installed Node versions; remove it. Fish `nvm.fish` already uses `$XDG_DATA_HOME/nvm`, while active Node/npm come from Homebrew.
 - `~/.npm`: npm cache migration is implemented for `$XDG_CACHE_HOME/npm`; global packages remain under the Homebrew prefix. npm temporary files continue to use the platform-standard `TMPDIR`/`TEMP` variables because npm 11 rejects `NPM_CONFIG_TMP`. The migrated cache has been validated and the legacy directory removed. **Complete.**
 - `~/.platformio`: stale duplicate PlatformIO core removed; active PlatformIO uses `$XDG_DATA_HOME/platformio`. **Complete.**
-- `~/.cache`: audit application-specific subdirectories; do not move the directory wholesale because macOS uses `~/Library/Caches` as the active XDG cache location.
-- `~/.cache/uv` and `~/.cache/puppeteer`: prioritize for tool-specific cache configuration and cleanup because they are the largest remaining legacy cache candidates.
+- `~/.cache`: audit application-specific subdirectories; do not move the directory wholesale because macOS uses `~/Library/Caches` as the active XDG cache location. Stale duplicate shell/tool caches have been removed; active or uncertain caches remain for later review.
+- `~/.cache/uv` and `~/.cache/puppeteer`: removed as stale caches; `uv` already uses `~/Library/Caches/uv`, and Puppeteer is not installed or referenced by the current setup. **Complete.**
 - `~/.ollama`: Ollama and its model/data directory are retired and removed.
 - `~/.nuget`: evaluate `NUGET_PACKAGES` and related NuGet settings before moving the package cache.
 - `~/.vscode`: treat as macOS application state and coordinate with the separate VS Code configuration phase.
