@@ -10,7 +10,7 @@ This repository is the active chezmoi source state for the dotfiles setup.
 - `~/.config/chezmoi/chezmoi.toml` is machine-local configuration and must not be committed to either repository.
 - The machine profile is stored in local chezmoi data as `profile = "personal"` or `profile = "work"`.
 - `CONFIGURATION-LAYERS.md` is the authoritative contract for the private work and machine-local overlays.
-- OpenCode content is private-first: this public repository owns only the shell environment hooks, not OpenCode configs, agents, commands, skills, plugins, providers, or MCP definitions.
+- OpenCode content is currently local-only under `~/.config/opencode`; this public repository owns no OpenCode configs, agents, commands, skills, plugins, providers, or MCP definitions.
 - Home-directory state migration is tracked in `MIGRATION-INVENTORY.md`; generated state and tool caches must not be moved or managed generically without tool-specific validation.
 
 ## Change Rules

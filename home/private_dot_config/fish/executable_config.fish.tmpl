@@ -8,8 +8,6 @@ set -q XDG_BIN_HOME; or set -gx XDG_BIN_HOME ~/.local/bin
 set -gx DOTFILES_PROFILE "{{ .profile }}"
 set -gx DOTFILES_WORK_CONFIG_DIR "$XDG_CONFIG_HOME/dotfiles-work"
 set -gx DOTFILES_LOCAL_CONFIG_DIR "$XDG_CONFIG_HOME/dotfiles-local"
-set -gx DOTFILES_OPENCODE_WORK_DIR "$DOTFILES_WORK_CONFIG_DIR/opencode"
-set -gx DOTFILES_OPENCODE_LOCAL_CONFIG "$DOTFILES_LOCAL_CONFIG_DIR/opencode/opencode.json"
 {{ if eq .chezmoi.os "darwin" }}
 set -q XDG_CACHE_HOME; or set -gx XDG_CACHE_HOME ~/Library/Caches
 if not set -q XDG_RUNTIME_DIR
@@ -129,32 +127,6 @@ set -x RUSTUP_HOME $XDG_DATA_HOME/rustup
 # Load fzf configuration when installed.
 if test -f "$XDG_CONFIG_HOME/fish/fzf.fish"
     source "$XDG_CONFIG_HOME/fish/fzf.fish"
-end
-
-{{ if eq .profile "work" }}
-# Load private OpenCode configuration on work machines.
-if test -f "$DOTFILES_OPENCODE_WORK_DIR/opencode.jsonc"
-    set -gx OPENCODE_CONFIG "$DOTFILES_OPENCODE_WORK_DIR/opencode.jsonc"
-else if test -f "$DOTFILES_OPENCODE_WORK_DIR/opencode.json"
-    set -gx OPENCODE_CONFIG "$DOTFILES_OPENCODE_WORK_DIR/opencode.json"
-else
-    set -e OPENCODE_CONFIG
-end
-if test -d "$DOTFILES_OPENCODE_WORK_DIR"
-    set -gx OPENCODE_CONFIG_DIR "$DOTFILES_OPENCODE_WORK_DIR"
-else
-    set -e OPENCODE_CONFIG_DIR
-end
-{{ else }}
-set -e OPENCODE_CONFIG
-set -e OPENCODE_CONFIG_DIR
-{{ end }}
-
-# Apply an optional machine-local OpenCode JSON override last.
-if test -f "$DOTFILES_OPENCODE_LOCAL_CONFIG"
-    set -gx OPENCODE_CONFIG_CONTENT (string collect < "$DOTFILES_OPENCODE_LOCAL_CONFIG")
-else
-    set -e OPENCODE_CONFIG_CONTENT
 end
 
 function _copilot_with_permissions

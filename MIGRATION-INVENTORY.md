@@ -18,8 +18,8 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Neovim | Retired experiment | `retire` | Do not migrate into chezmoi; if revived, create a dedicated repository like Doom Emacs |
 | Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
 | Work configuration | Private manually managed overlay repository | `local-only` | Baseline loads `~/.config/dotfiles-work` only for the `work` profile; checkout and updates remain manual |
-| OpenCode configuration | Private work/local overlays | `local-only` | Public repo contains only profile-aware environment hooks; work content lives under `dotfiles-work/opencode` and host overrides under `dotfiles-local/opencode` |
-| Personal AI configuration | Current `~/.config/opencode` directory | `planned` | Create a separate private personal AI repository, migrate portable OpenCode content selectively, and leave state, dependencies, and host-specific data local |
+| OpenCode configuration | Local `~/.config/opencode` directory | `local-only` | Explicitly ignored by chezmoi while personal and work patterns evolve; revisit ownership later |
+| Personal AI configuration | Current `~/.config/opencode` directory | `planned` | Revisit a private repository only after common patterns emerge; migrate portable content selectively and leave state, dependencies, and host-specific data local |
 | XDG state migration | Home-directory state and tool caches | `planned` | Move safe state files first, then handle tool-specific paths with explicit migration steps |
 
 ## Chezmoi-Managed Targets
@@ -199,12 +199,10 @@ These are deliberately not resolved by this inventory:
 
 ### Private Personal AI Repository
 
-Create a separate private repository for personal AI configuration, with
-OpenCode content kept outside the public dotfiles baseline. The repository
-should provide the personal OpenCode configuration, skills, themes, commands,
-agents, and plugins that are portable across personal machines.
-
-Migration from the current `~/.config/opencode` directory must be selective:
+This is deferred. Keep the current OpenCode configuration in
+`~/.config/opencode` until common personal and work patterns emerge. If a
+separate private repository becomes useful, migrate from the current directory
+selectively:
 
 - Migrate portable configuration and reusable content after removing absolute
   host paths and personal machine assumptions.
@@ -213,8 +211,28 @@ Migration from the current `~/.config/opencode` directory must be selective:
 - Review personal Obsidian skills separately; they may belong in the private AI
   repository but must not expose vault contents or sensitive paths publicly.
 - Keep credentials and provider authentication outside the repository.
-- Add a future loader for the private personal repository without making it
-  compete with the public chezmoi targets or the private work overlay.
+- Add any future loader without making it compete with the public chezmoi
+  targets or the private work overlay.
 
 The repository name and remote location are intentionally undecided. Do not
 create or reference a public repository until its privacy boundary is clear.
+
+## Remaining Roadmap
+
+The following order reflects the current machine and timing. Work-repository
+setup and native Windows validation are deferred until the separate work
+machine is available after vacation.
+
+1. Create the private personal AI repository and selectively migrate portable
+   OpenCode configuration.
+2. Resolve remaining Fish ownership questions, including legacy changes and
+   `fish_plugins`.
+3. Decide whether Zsh remains actively supported and review the local Zsh
+   fragments.
+4. Finish the remaining XDG and application-state audit, including NuGet,
+   caches, and Vim state.
+5. Clean up the legacy Dotbot repository after clean-machine migration is
+   confirmed.
+6. Set up and populate the private work repository on the work machine.
+7. Validate the chezmoi and VS Code workflows on native Windows and resolve
+   the final Windows support decision.

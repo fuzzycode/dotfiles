@@ -85,9 +85,10 @@ commands and portable paths, and do not assume arbitrary files are loaded.
 Validate Fish with `fish --no-execute`, Zsh with `zsh -n`, and Git with
 `git config --file <path> --list`. Commit work changes in the private work
 repository; machine-local changes remain uncommitted. OpenCode content is
-private-first and belongs below the overlay's `opencode/` directory, never in
-this public repository; follow the OpenCode section of
-`CONFIGURATION-LAYERS.md` and validate with `opencode debug config`.
+currently local-only under `~/.config/opencode` and explicitly ignored by
+chezmoi. Do not migrate or add OpenCode content here until common patterns
+emerge; follow the OpenCode section of `CONFIGURATION-LAYERS.md` and validate
+local changes with `opencode debug config`.
 
 ### Homebrew Packages
 

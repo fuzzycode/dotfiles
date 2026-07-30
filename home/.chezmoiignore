@@ -3,3 +3,5 @@
 .config/zsh/**
 {{ end }}
 .config/vscode/**
+# OpenCode remains local until common configuration patterns emerge.
+.config/opencode/**
