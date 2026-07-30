@@ -35,6 +35,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/gh-dash/config.yml` | `home/private_dot_config/gh-dash/config.yml` | `managed` | No obvious sensitive data found during initial review |
 | `~/.config/ghostty/config` | `home/private_dot_config/ghostty/config.tmpl` | `managed` | Fish command and macOS-only settings are rendered conditionally |
 | `~/.config/git/config` | `home/private_dot_config/git/config.tmpl` | `managed` | Generated config intentionally adds identity and XDG paths; local include remains unmanaged |
+| `~/.npmrc` | `home/dot_npmrc.tmpl` | `managed` | Shell-independent npm fallback keeps cache and init-module under XDG paths |
 | `~/.config/git/commit-template` | `home/private_dot_config/git/commit-template` | `managed` | Validate generated path |
 | `~/.config/git/ignore` | `home/private_dot_config/git/ignore` | `managed` | Validate generated path |
 | `~/.config/glow/glow.yml` | `home/private_dot_config/glow/glow.yml` | `managed` | Platform-neutral at initial review |
@@ -134,7 +135,7 @@ These should be handled first, after confirming each tool's supported environmen
 These require tool-specific migration and should not be moved by a generic cleanup:
 
 - `~/.nvm`: stale 2022 NVM checkout with no installed Node versions; remove it. Fish `nvm.fish` already uses `$XDG_DATA_HOME/nvm`, while active Node/npm come from Homebrew.
-- `~/.npm`: npm cache migration is implemented for `$XDG_CACHE_HOME/npm`; global packages remain under the Homebrew prefix. npm temporary files continue to use the platform-standard `TMPDIR`/`TEMP` variables because npm 11 rejects `NPM_CONFIG_TMP`. The migrated cache has been validated and the legacy directory removed. **Complete.**
+- `~/.npm`: npm cache migration is implemented for `$XDG_CACHE_HOME/npm`; a managed `~/.npmrc` now enforces the XDG cache and init-module paths even when npm is launched outside Fish or Zsh. Global packages remain under the Homebrew prefix. npm temporary files continue to use the platform-standard `TMPDIR`/`TEMP` variables because npm 11 rejects `NPM_CONFIG_TMP`. The recreated legacy cache is being retired. **Complete.**
 - `~/.platformio`: stale duplicate PlatformIO core removed; active PlatformIO uses `$XDG_DATA_HOME/platformio`. **Complete.**
 - `~/.cache`: audit application-specific subdirectories; do not move the directory wholesale because macOS uses `~/Library/Caches` as the active XDG cache location. Retired Neovim, Oh My Fish, and empty Starship caches were removed; active AI, package, and Homebrew caches remain tool-managed. **Complete.**
 - `~/.cache/uv` and `~/.cache/puppeteer`: removed as stale caches; `uv` already uses `~/Library/Caches/uv`, and Puppeteer is not installed or referenced by the current setup. **Complete.**

@@ -38,6 +38,7 @@ These are currently authoritative in the active chezmoi repository:
 - `.config/git/commit-template`
 - `.config/git/config`
 - `.config/git/ignore`
+- `.npmrc`
 - `.config/glow/glow.yml`
 - `.config/homebrew/Brewfile`
 - `.config/ripgrep/ripgreprc`
