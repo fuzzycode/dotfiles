@@ -20,7 +20,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Work configuration | Private manually managed overlay repository | `local-only` | Baseline loads `~/.config/dotfiles-work` only for the `work` profile; checkout and updates remain manual |
 | OpenCode configuration | Local `~/.config/opencode` directory | `local-only` | Explicitly ignored by chezmoi while personal and work patterns evolve; revisit ownership later |
 | Personal AI configuration | Current `~/.config/opencode` directory | `planned` | Revisit a private repository only after common patterns emerge; migrate portable content selectively and leave state, dependencies, and host-specific data local |
-| XDG state migration | Home-directory state and tool caches | `planned` | Move safe state files first, then handle tool-specific paths with explicit migration steps |
+| XDG state migration | Home-directory state and tool caches | `managed` | Safe migrations are complete; remaining tool-specific state has explicit local-only retention or cleanup decisions |
 
 ## Chezmoi-Managed Targets
 
@@ -136,17 +136,17 @@ These require tool-specific migration and should not be moved by a generic clean
 - `~/.nvm`: stale 2022 NVM checkout with no installed Node versions; remove it. Fish `nvm.fish` already uses `$XDG_DATA_HOME/nvm`, while active Node/npm come from Homebrew.
 - `~/.npm`: npm cache migration is implemented for `$XDG_CACHE_HOME/npm`; global packages remain under the Homebrew prefix. npm temporary files continue to use the platform-standard `TMPDIR`/`TEMP` variables because npm 11 rejects `NPM_CONFIG_TMP`. The migrated cache has been validated and the legacy directory removed. **Complete.**
 - `~/.platformio`: stale duplicate PlatformIO core removed; active PlatformIO uses `$XDG_DATA_HOME/platformio`. **Complete.**
-- `~/.cache`: audit application-specific subdirectories; do not move the directory wholesale because macOS uses `~/Library/Caches` as the active XDG cache location. Stale duplicate shell/tool caches have been removed; active or uncertain caches remain for later review.
+- `~/.cache`: audit application-specific subdirectories; do not move the directory wholesale because macOS uses `~/Library/Caches` as the active XDG cache location. Retired Neovim, Oh My Fish, and empty Starship caches were removed; active AI, package, and Homebrew caches remain tool-managed. **Complete.**
 - `~/.cache/uv` and `~/.cache/puppeteer`: removed as stale caches; `uv` already uses `~/Library/Caches/uv`, and Puppeteer is not installed or referenced by the current setup. **Complete.**
 - `~/.ollama`: Ollama and its model/data directory are retired and removed.
-- `~/.nuget`: evaluate `NUGET_PACKAGES` and related NuGet settings before moving the package cache.
+- `~/.nuget`: no active NuGet package cache or `NUGET_PACKAGES` override was found; retain the small conventional config locally. **Complete.**
 - `~/.vscode`: treat as macOS application state and coordinate with the separate VS Code configuration phase.
 - `~/.arduinoIDE`: current Arduino IDE state retained in its conventional macOS location; no safe XDG relocation identified. **Complete.**
 - `~/.local/pipx`: retired; the two applications were reinstalled with `uv tool` and are now managed by uv. **Complete.**
 - `~/.gnupg`: current machine reviewed and intentionally retained in its conventional macOS location. Fresh machines use `GNUPGHOME=$XDG_DATA_HOME/gnupg` only when no legacy `~/.gnupg` exists. Active GnuPG socket paths exist, and `.authinfo.gpg` is a symmetric encrypted file; do not relocate the current machine without a future recovery and socket test. **Complete.**
 - `~/.fzf.bash`: retired with the obsolete interactive Bash setup.
 - `~/.fzf.zsh`: retired; managed Zsh configuration contains the remaining fzf behavior.
-- `~/.viminfo`: review Vim's supported state-file configuration before moving it.
+- `~/.viminfo`: Vim is installed but no Vim configuration or supported alternate state path is present; retain the conventional local file. **Complete.**
 - `~/.jssc`: retired; stale x86_64 JSSC library with no active reference. **Complete.**
 - `~/.aspell.en.pws` and `~/.aspell.en.prepl`: move to `$XDG_DATA_HOME/aspell` using `ASPELL_CONF`; keep these personal dictionaries local-only. **Complete.**
 
@@ -232,16 +232,10 @@ The following order reflects the current machine and timing. Work-repository
 setup and native Windows validation are deferred until the separate work
 machine is available after vacation.
 
-1. Create the private personal AI repository and selectively migrate portable
-   OpenCode configuration.
-2. Resolve remaining Fish ownership questions, including legacy changes and
-   `fish_plugins`.
-3. Decide whether Zsh remains actively supported and review the local Zsh
-   fragments.
-4. Finish the remaining XDG and application-state audit, including NuGet,
-   caches, and Vim state.
-5. Clean up the legacy Dotbot repository after clean-machine migration is
+1. Revisit the private personal AI repository only after common OpenCode
+   patterns emerge.
+2. Clean up the legacy Dotbot repository after clean-machine migration is
    confirmed.
-6. Set up and populate the private work repository on the work machine.
-7. Validate the chezmoi and VS Code workflows on native Windows and resolve
+3. Set up and populate the private work repository on the work machine.
+4. Validate the chezmoi and VS Code workflows on native Windows and resolve
    the final Windows support decision.
