@@ -6,7 +6,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 
 | Area | Current owner | Status | Next action |
 | --- | --- | --- | --- |
-| Fish configuration | Chezmoi, with legacy changes still present | `blocked` | Core configuration and portable legacy aliases are covered; review remaining local paths |
+| Fish configuration | Chezmoi | `managed` | Legacy configuration and plugin changes reviewed; generated Fish state remains local-only and stale helpers are retired |
 | Zsh configuration | Chezmoi for base files; local files remain unmanaged | `blocked` | Base files are covered; review local fragments; plugin manager intentionally retired |
 | Git configuration | Chezmoi for `.config/git`; legacy `~/.gitconfig` is absent | `managed` | Core config is covered; review legacy helper scripts separately |
 | Tmux configuration | Retired | `retire` | Tmux, TPM, and the Homebrew package are no longer used |
@@ -28,8 +28,8 @@ This inventory records the initial ownership review. It is deliberately conserva
 | --- | --- | --- | --- |
 | `~/.config/enchant/**` | `home/private_dot_config/enchant/**` | `managed` | Dictionary files are tracked as configuration data |
 | `~/.config/fish/conf.d/fisher_path.fish` | `home/private_dot_config/fish/conf.d/fisher_path.fish` | `managed` | Common Fish support file |
-| `~/.config/fish/config.fish` | `home/private_dot_config/fish/executable_config.fish.tmpl` | `blocked` | Platform-aware paths and optional-tool guards are rendered; legacy aliases and local paths remain separate |
-| `~/.config/fish/fish_plugins` | `home/private_dot_config/fish/fish_plugins` | `blocked` | Legacy file has uncommitted changes |
+| `~/.config/fish/config.fish` | `home/private_dot_config/fish/executable_config.fish.tmpl` | `managed` | Platform-aware paths and optional-tool guards are rendered; legacy configuration deltas were reviewed |
+| `~/.config/fish/fish_plugins` | `home/private_dot_config/fish/fish_plugins` | `managed` | Active plugin manifest matches chezmoi, including `catppuccin/fish` |
 | `~/.config/fish/fzf.fish` | `home/private_dot_config/fish/executable_fzf.fish` | `managed` | Verify generated target and platform dependencies |
 | `~/.config/gh/config.yml` | `home/private_dot_config/gh/config.yml` | `managed` | No obvious sensitive data found during initial review |
 | `~/.config/gh-dash/config.yml` | `home/private_dot_config/gh-dash/config.yml` | `managed` | No obvious sensitive data found during initial review |
@@ -66,7 +66,12 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `antigenrc` | `~/.antigenrc` | `retire` | Already absent from the current home directory and no longer supported |
 | `ctags` | `~/.ctags` | `retire` | Never used; LSP tooling is preferred |
 | `doom.d` | `~/.config/doom` | `retire` | Legacy Dotbot submodule representation replaced by the external checkout; active uncommitted work belongs to that external repository |
-| `fish/**` | `~/.config/fish/**` | `blocked` | Legacy files have uncommitted changes; compare individually |
+| `fish/config.fish` | `~/.config/fish/config.fish` | `retire` | Replaced by the managed chezmoi template; `FORGIT_NO_ALIASES` was retained and the stale pipx PATH line was not migrated |
+| `fish/fish_plugins` | `~/.config/fish/fish_plugins` | `retire` | Replaced by the managed plugin manifest; the Catppuccin addition is already present in chezmoi |
+| `fish/fzf.fish` | `~/.config/fish/fzf.fish` | `retire` | Replaced by the managed XDG-aware Fish fzf configuration |
+| `fish/conf.d/fisher_path.fish` | `~/.config/fish/conf.d/fisher_path.fish` | `retire` | Replaced by the managed Fisher path file |
+| `fish/fish_variables` | Fish generated state | `retire` | Do not migrate or manage generated Fish state; keep the active state local-only |
+| `fish/functions/{take,backup}.fish` | Fish functions | `retire` | Not installed or loaded by the active Fish setup; do not migrate unused helpers |
 | `git/commit-template` | Git commit template | `managed` | Current chezmoi has an equivalent file |
 | `git/gitconfig` | `~/.gitconfig` | `candidate` | Current chezmoi uses `~/.config/git/config`; decide whether to retain or replace |
 | `git/gitignore` | Git global excludes | `managed` | Current chezmoi has an equivalent file |
@@ -93,6 +98,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Path | Current state | Status | Next action |
 | --- | --- | --- | --- |
 | `~/.config/fish/local.fish` | Local Fish fragment | `local-only` | Contains guarded macOS-only application paths; keep local-only |
+| `~/.config/fish/fish_variables` | Generated Fish state | `local-only` | Plugin paths, colors, and Fish initialization state; do not manage or migrate |
 | `~/.config/dotfiles-work/**` | Private work overlay | `local-only` | Optional manually managed private repository; loaded only when the chezmoi profile is `work` |
 | `~/.config/dotfiles-local/**` | Machine-local overlay | `local-only` | Optional untracked machine-specific layer loaded after the work overlay |
 | `~/.zprofile.local` | Local Zsh fragment | `local-only` | Contains Homebrew shell initialization; keep local or make platform-aware |

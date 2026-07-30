@@ -73,15 +73,19 @@ The `~/.config/doom` checkout currently contains intentional uncommitted work. D
 
 Before running `chezmoi apply` or refreshing externals, inspect both external repositories with `git status`. Do not refresh or overwrite a dirty external checkout without reviewing its changes first.
 
-### Legacy reference material
+### Legacy reference material and retired copies
 
-The following remain in `~/Workspace/dotfiles` and have not been migrated or retired:
+The following remain in `~/Workspace/dotfiles` as reference material. Entries
+marked retired are no longer active and must not be migrated back into the
+managed setup:
 
 - `aliases`
 - `antigen` and `antigenrc` (retired from the active setup; legacy submodule remains for later cleanup)
 - `ctags` (retired; LSP tooling is preferred)
 - `doom.d` (legacy submodule representation; active checkout is managed externally at `~/.config/doom`)
-- `fish/**`
+- `fish/config.fish`, `fish/fish_plugins`, `fish/fzf.fish`, and `fish/conf.d/fisher_path.fish` (retired legacy copies replaced by chezmoi)
+- `fish/fish_variables` (retired generated state; not managed)
+- `fish/functions/{take,backup}.fish` (retired unused helpers; not managed)
 - `git/**`
 - `globalrc` (retired; GNU Global is not used)
 - `nvim/**` and `nvim-vanilla/**` (retired experiment; do not migrate into chezmoi)
