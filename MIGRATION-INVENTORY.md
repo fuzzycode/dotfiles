@@ -7,7 +7,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Area | Current owner | Status | Next action |
 | --- | --- | --- | --- |
 | Fish configuration | Chezmoi | `managed` | Legacy configuration and plugin changes reviewed; generated Fish state remains local-only and stale helpers are retired |
-| Zsh configuration | Chezmoi for base files; local files remain unmanaged | `blocked` | Base files are covered; review local fragments; plugin manager intentionally retired |
+| Zsh configuration | Chezmoi baseline with local fragments | `managed` | Zsh remains a maintained fallback; legacy plugin-manager configuration is retired and local fragments stay unmanaged |
 | Git configuration | Chezmoi for `.config/git`; legacy `~/.gitconfig` is absent | `managed` | Core config is covered; review legacy helper scripts separately |
 | Tmux configuration | Retired | `retire` | Tmux, TPM, and the Homebrew package are no longer used |
 | Starship | Chezmoi | `managed` | Check platform-specific behavior |
@@ -41,7 +41,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/homebrew/Brewfile` | `home/private_dot_config/homebrew/Brewfile.tmpl` | `managed` | Ignored on Windows; profile-dependent contents |
 | `~/.config/ripgrep/ripgreprc` | `home/private_dot_config/ripgrep/ripgreprc` | `managed` | Validate environment variable setup |
 | `~/.config/starship.toml` | `home/private_dot_config/starship.toml` | `managed` | Contains Windows-related timeout comment only |
-| `~/.config/zsh/**` | `home/private_dot_config/zsh/**` | `blocked` | Base files are covered and omitted on native Windows; local fragments remain separate |
+| `~/.config/zsh/**` | `home/private_dot_config/zsh/**` | `managed` | Base files are platform-aware and omitted on native Windows; local fragments remain separate |
 | `~/.ignore` | `home/dot_ignore` | `managed` | Validate target ownership |
 
 ## Chezmoi Source-Only Items
@@ -88,7 +88,9 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `ripgreprc` | Ripgrep config | `managed` | Current chezmoi has an equivalent file |
 | `starship.toml` | `~/.config/starship.toml` | `managed` | Current chezmoi has an equivalent file |
 | `tmux.conf` | `~/.tmux.conf` | `retire` | Tmux is unused and no longer managed |
-| `zsh/**` | `~/.zprofile`, `~/.zshenv`, `~/.zshrc` | `blocked` | Current chezmoi covers the base files; local fragments remain |
+| `zsh/zprofile` | `~/.config/zsh/zprofile` | `retire` | Replaced by the managed chezmoi file; local Homebrew initialization remains in `~/.zprofile.local` |
+| `zsh/zshenv` | `~/.config/zsh/zshenv` | `retire` | Replaced by the managed XDG-aware file; legacy PATH setup and pipx handling were not migrated |
+| `zsh/zshrc` | `~/.config/zsh/zshrc` | `retire` | Replaced by the managed file; Antigen and NVM initialization are retired |
 | `bootstrap.sh` | Package installation | `retire` candidate | Replaced conceptually by the chezmoi Brewfile workflow |
 | `install`, `install.conf.yaml`, `dotbot/**` | Dotbot bootstrap | `retire` candidate | Retain until clean-machine migration is complete |
 | `.gitmodules` | Legacy submodules | `retire` candidate | Replace only after external repository ownership is confirmed |
@@ -99,6 +101,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | --- | --- | --- | --- |
 | `~/.config/fish/local.fish` | Local Fish fragment | `local-only` | Contains guarded macOS-only application paths; keep local-only |
 | `~/.config/fish/fish_variables` | Generated Fish state | `local-only` | Plugin paths, colors, and Fish initialization state; do not manage or migrate |
+| `~/.config/zsh/.zsh_history` | Generated Zsh state | `local-only` | Not managed; active Zsh history uses `$XDG_STATE_HOME/zsh/history` |
 | `~/.config/dotfiles-work/**` | Private work overlay | `local-only` | Optional manually managed private repository; loaded only when the chezmoi profile is `work` |
 | `~/.config/dotfiles-local/**` | Machine-local overlay | `local-only` | Optional untracked machine-specific layer loaded after the work overlay |
 | `~/.zprofile.local` | Local Zsh fragment | `local-only` | Contains Homebrew shell initialization; keep local or make platform-aware |

@@ -86,13 +86,13 @@ managed setup:
 - `fish/config.fish`, `fish/fish_plugins`, `fish/fzf.fish`, and `fish/conf.d/fisher_path.fish` (retired legacy copies replaced by chezmoi)
 - `fish/fish_variables` (retired generated state; not managed)
 - `fish/functions/{take,backup}.fish` (retired unused helpers; not managed)
+- `zsh/zprofile`, `zsh/zshenv`, and `zsh/zshrc` (retired legacy copies replaced by chezmoi; Antigen and NVM are retired)
 - `git/**`
 - `globalrc` (retired; GNU Global is not used)
 - `nvim/**` and `nvim-vanilla/**` (retired experiment; do not migrate into chezmoi)
 - `ripgreprc`
 - `starship.toml`
 - `tmux.conf` (retired; tmux is not used)
-- `zsh/**`
 - Dotbot bootstrap files and metadata
 
 The legacy repository currently has uncommitted changes. Its working tree must be reviewed before any of these files are migrated.
