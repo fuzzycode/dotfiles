@@ -14,9 +14,9 @@ This inventory records the initial ownership review. It is deliberately conserva
 | VS Code | Chezmoi source-only plus platform scripts | `managed` | Source-only copy workflow renders directly from chezmoi source; macOS validated, Windows remains to be tested |
 | Homebrew | Chezmoi on macOS only | `managed` | Confirm profile and platform boundaries |
 | Doom Emacs | External Git repositories | `managed` | Chezmoi owns checkout declarations and paths; `~/.config/doom` owns its contents and currently contains intentional uncommitted work |
-| Antigen | Legacy repository submodule only | `retire` | Removed from managed Zsh configuration and current home directory; clean up legacy submodule later |
+| Antigen | Retired | `retire` | Removed from managed Zsh configuration, current home directory, and legacy repository |
 | Neovim | Retired experiment | `retire` | Do not migrate into chezmoi; if revived, create a dedicated repository like Doom Emacs |
-| Git helper scripts | Legacy repository only | `retire` | `git-amend` replaced by a native Git alias; remaining helpers are obsolete, destructive, or redundant |
+| Git helper scripts | Retired | `retire` | Removed from the legacy repository; `git-amend` was replaced by a native Git alias and remaining helpers were obsolete, destructive, or redundant |
 | Work configuration | Private manually managed overlay repository | `local-only` | Baseline loads `~/.config/dotfiles-work` only for the `work` profile; checkout and updates remain manual |
 | OpenCode configuration | Local `~/.config/opencode` directory | `local-only` | Explicitly ignored by chezmoi while personal and work patterns evolve; revisit ownership later |
 | Personal AI configuration | Current `~/.config/opencode` directory | `planned` | Revisit a private repository only after common patterns emerge; migrate portable content selectively and leave state, dependencies, and host-specific data local |
@@ -62,9 +62,9 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Legacy path | Likely destination | Status | Next action |
 | --- | --- | --- | --- |
 | `aliases` | `~/.aliases` | `candidate` | Portable Fish aliases and helpers migrated; review remaining process helper and Zsh-only entries |
-| `antigen` | `~/.antigen` | `retire` | Active symlink removed; legacy submodule remains pending repository cleanup |
-| `antigenrc` | `~/.antigenrc` | `retire` | Already absent from the current home directory and no longer supported |
-| `ctags` | `~/.ctags` | `retire` | Never used; LSP tooling is preferred |
+| `antigen` | `~/.antigen` | `retire` | Removed from the legacy repository and active setup |
+| `antigenrc` | `~/.antigenrc` | `retire` | Removed from the legacy repository and active setup |
+| `ctags` | `~/.ctags` | `retire` | Removed from the legacy repository; LSP tooling is preferred |
 | `doom.d` | `~/.config/doom` | `retire` | Legacy Dotbot submodule representation replaced by the external checkout; active uncommitted work belongs to that external repository |
 | `fish/config.fish` | `~/.config/fish/config.fish` | `retire` | Replaced by the managed chezmoi template; `FORGIT_NO_ALIASES` was retained and the stale pipx PATH line was not migrated |
 | `fish/fish_plugins` | `~/.config/fish/fish_plugins` | `retire` | Replaced by the managed plugin manifest; the Catppuccin addition is already present in chezmoi |
@@ -75,13 +75,13 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `git/commit-template` | Git commit template | `managed` | Current chezmoi has an equivalent file |
 | `git/gitconfig` | `~/.gitconfig` | `candidate` | Current chezmoi uses `~/.config/git/config`; decide whether to retain or replace |
 | `git/gitignore` | Git global excludes | `managed` | Current chezmoi has an equivalent file |
-| `git/scripts/git-amend` | `git amend` | `retire` | Replaced by the managed `alias.amend` Git alias |
-| `git/scripts/git-ctags` | `git ctags` | `retire` | Depends on retired GNU Global/Ctags tooling |
-| `git/scripts/git-full-reset` | `git full-reset` | `retire` | Destructive wrapper; use explicit `git reset` and `git clean` commands when needed |
-| `git/scripts/git-rename` | `git rename` | `retire` | Obsolete wrapper; use native `git mv` |
-| `git/scripts/git-up` | `git up` / `git reup` | `retire` | Redundant with configured `pull.rebase` and standard Git log/diff commands |
-| `git/scripts/git-wtf` | `git wtf` | `retire` | Legacy Ruby/YAML tool with no active replacement requirement |
-| `globalrc` | `~/.globalrc` | `retire` | Never used; GNU Global is not part of the active toolchain |
+| `git/scripts/git-amend` | `git amend` | `retire` | Removed from the legacy repository; replaced by the managed `alias.amend` Git alias |
+| `git/scripts/git-ctags` | `git ctags` | `retire` | Removed from the legacy repository; depended on retired GNU Global/Ctags tooling |
+| `git/scripts/git-full-reset` | `git full-reset` | `retire` | Removed from the legacy repository; destructive wrapper replaced by explicit `git reset` and `git clean` commands |
+| `git/scripts/git-rename` | `git rename` | `retire` | Removed from the legacy repository; native `git mv` is preferred |
+| `git/scripts/git-up` | `git up` / `git reup` | `retire` | Removed from the legacy repository; redundant with configured `pull.rebase` and standard Git commands |
+| `git/scripts/git-wtf` | `git wtf` | `retire` | Removed from the legacy repository; no active replacement requirement |
+| `globalrc` | `~/.globalrc` | `retire` | Removed from the legacy repository; GNU Global is not part of the active toolchain |
 | `ignore` | `~/.ignore` | `managed` | Current chezmoi has an equivalent file |
 | `nvim/**` | Neovim experiment | `retire` | Do not migrate into chezmoi; if revived, move it to a dedicated repository |
 | `nvim-vanilla/**` | Neovim experiment | `retire` | Do not migrate into chezmoi; if revived, move it to a dedicated repository |
@@ -92,8 +92,8 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `zsh/zshenv` | `~/.config/zsh/zshenv` | `retire` | Replaced by the managed XDG-aware file; legacy PATH setup and pipx handling were not migrated |
 | `zsh/zshrc` | `~/.config/zsh/zshrc` | `retire` | Replaced by the managed file; Antigen and NVM initialization are retired |
 | `bootstrap.sh` | Package installation | `retire` candidate | Replaced conceptually by the chezmoi Brewfile workflow |
-| `install`, `install.conf.yaml`, `dotbot/**` | Dotbot bootstrap | `retire` candidate | Retain until clean-machine migration is complete |
-| `.gitmodules` | Legacy submodules | `retire` candidate | Replace only after external repository ownership is confirmed |
+| `install`, `install.conf.yaml`, `dotbot/**` | Dotbot bootstrap | `retire` | Removed after chezmoi became the active installation method |
+| `.gitmodules` | Doom Emacs submodule only | `retire` | Antigen and Dotbot entries removed; Doom Emacs remains an independent checkout |
 
 ## Current Local-Only or Unmanaged Items
 
@@ -234,8 +234,6 @@ machine is available after vacation.
 
 1. Revisit the private personal AI repository only after common OpenCode
    patterns emerge.
-2. Clean up the legacy Dotbot repository after clean-machine migration is
-   confirmed.
-3. Set up and populate the private work repository on the work machine.
-4. Validate the chezmoi and VS Code workflows on native Windows and resolve
+2. Set up and populate the private work repository on the work machine.
+3. Validate the chezmoi and VS Code workflows on native Windows and resolve
    the final Windows support decision.
