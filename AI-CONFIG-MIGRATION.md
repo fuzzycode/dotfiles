@@ -103,6 +103,7 @@ The actual execution order is:
 6. Remove the migrated Copilot skill sources and mark the three Italian
    capability bundles complete after the smoke tests pass.
 7. Migrate the global Copilot instruction as a global OpenCode instruction.
+   **Implemented; source cleanup deferred.**
 8. Migrate the Obsidian skills plugin with `npx skills` and decide whether it
    needs an Obsidian-specific agent or command.
 9. Leave Copilot settings unmigrated, as decided.
@@ -309,7 +310,7 @@ real commit only after reviewing the staged file list.
 
 ### 7. Global Copilot Instructions
 
-Status: `decided: global instruction`
+Status: `implemented: source cleanup deferred`
 
 Source:
 
@@ -367,6 +368,11 @@ small instruction file referenced by the global OpenCode configuration so it
 applies consistently to all current and future agents. Keep permissions and
 path restrictions in agent configuration; the instruction only governs
 decision-quality behavior.
+
+Implementation complete: the instruction is installed at
+`~/.config/opencode/instructions/decision-quality.md` and referenced by the
+local OpenCode configuration. The original Copilot instruction remains until
+the deferred combined smoke-test and cleanup pass.
 
 ### 8. Copilot Settings Preferences
 
