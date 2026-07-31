@@ -95,19 +95,25 @@ The detailed sections retain their original source-item numbers for traceability
 The actual execution order is:
 
 1. Migrate `git-commits` as a skill-only capability bundle. **Complete.**
-2. Migrate `grammatik-ovning` as a capability bundle.
-3. Migrate `italienska-ord` as a capability bundle.
-4. Migrate `recept` as a capability bundle.
-5. Migrate the global Copilot instruction as a global OpenCode instruction.
-6. Migrate the Obsidian skills plugin with `npx skills` and decide whether it
+2. Finish implementing `grammatik-ovning` as a capability bundle. **Implemented; smoke test pending.**
+3. Implement `italienska-ord` as a capability bundle.
+4. Implement `recept` as a capability bundle.
+5. Restart OpenCode and smoke-test `grammatik-ovning`, `italienska-ord`, and
+   `recept` together.
+6. Remove the migrated Copilot skill sources and mark the three Italian
+   capability bundles complete after the smoke tests pass.
+7. Migrate the global Copilot instruction as a global OpenCode instruction.
+8. Migrate the Obsidian skills plugin with `npx skills` and decide whether it
    needs an Obsidian-specific agent or command.
-7. Leave Copilot settings unmigrated, as decided.
-8. Review Copilot permission approvals and transform only deliberate policies.
-9. Confirm MCP remains unnecessary.
-10. Remove migrated configuration-bearing Copilot files after the removal
-    gate passes; leave runtime data until Copilot is retired.
+9. Leave Copilot settings unmigrated, as decided.
+10. Review Copilot permission approvals and transform only deliberate policies.
+11. Confirm MCP remains unnecessary.
+12. Remove remaining migrated configuration-bearing Copilot files after the removal
+   gate passes; leave runtime data until Copilot is retired.
 
-Complete and validate one execution-order item before moving to the next.
+Complete the implementation items before the shared restart/smoke-test pass.
+Do not remove any Copilot source until its corresponding capability has passed
+the per-bundle completion gate.
 
 ### 1. Inventory And Baseline
 
@@ -150,7 +156,7 @@ no other tool uses them.
 
 ### 3. `grammatik-ovning` Capability Bundle
 
-Status: `planned`
+Status: `implemented: smoke test pending`
 
 Target:
 
@@ -180,6 +186,10 @@ Bundle design to decide before implementation:
 
 Validation: load the skill in OpenCode and run a short exercise session without
 writing results, then test one complete session with explicit user approval.
+
+Implementation complete for the initial bundle: the skill, restricted agent,
+and `/grammatik-ovning` command are installed under `~/.config/opencode`.
+The original Copilot skill remains until a real OpenCode smoke test succeeds.
 
 ### 4. `italienska-ord` Capability Bundle
 
