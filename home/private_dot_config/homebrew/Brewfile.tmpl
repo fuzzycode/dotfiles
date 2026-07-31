@@ -2,10 +2,9 @@ tap "1password/tap"
 tap "d12frosted/emacs-plus"
 tap "homebrew/services"
 
-{{ if eq .profile "personal" }}
-brew "arduino-cli"
-{{ end }}
-
+# Keep formulas that were explicitly installed on request. Some may also be
+# dependencies of other installed formulas; Homebrew will resolve those
+# dependencies without listing them here.
 brew "abseil"
 brew "ast-grep"
 brew "libunistring"
@@ -15,7 +14,6 @@ brew "bat"
 brew "c-ares"
 brew "protobuf"
 brew "grpc"
-brew "bear"
 brew "berkeley-db", link: true
 brew "freetype"
 brew "fontconfig"
@@ -46,8 +44,6 @@ brew "ghostscript"
 brew "git"
 brew "git-delta"
 brew "git-extras"
-brew "git-flow"
-brew "python@3.10"
 brew "git-imerge"
 brew "gnutls"
 brew "gnupg"
@@ -57,16 +53,10 @@ brew "gnuplot"
 brew "pkgconf"
 brew "gobject-introspection"
 brew "netpbm"
-brew "librsvg"
 brew "graphviz"
 brew "htop"
-brew "libheif"
-brew "libraw"
 brew "imagemagick"
 brew "isort"
-brew "libgccjit"
-brew "libuv"
-brew "libvterm"
 brew "llvm"
 brew "luarocks"
 brew "markdown"
@@ -80,7 +70,6 @@ brew "node"
 brew "pandoc"
 brew "pdf2svg"
 brew "plantuml"
-brew "platformio"
 brew "pre-commit"
 brew "prettier"
 brew "qt@5"
@@ -99,11 +88,6 @@ brew "wget"
 brew "zsh"
 brew "d12frosted/emacs-plus/emacs-plus@30", args: ["with-savchenkovaleriy-big-sur-curvy-3d-icon", "with-xwidgets"]
 
-{{ if eq .profile "personal" }}
-cask "graphql-playground"
-cask "mactex"
-{{ end }}
-
 cask "1password-cli"
 cask "font-ibm-plex"
 cask "font-inconsolata"
@@ -113,3 +97,9 @@ cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-juliamono"
 cask "font-overpass"
+
+{{ if eq .profile "personal" }}
+cask "mactex"
+brew "platformio"
+brew "arduino-cli"
+{{ end }}
