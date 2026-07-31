@@ -233,7 +233,7 @@ vault, then process one explicitly approved inbox item.
 
 ### 6. `git-commits` Capability Bundle
 
-Status: `planned`
+Status: `decided: skill only`
 
 Target:
 
@@ -258,12 +258,16 @@ Bundle design to decide before implementation:
   message workflow is desired.
 - **Prompt**: likely unnecessary unless multiple agents share commit behavior.
 
+Decision: start with the skill only. Keep its name and content independent of
+any future agent or command so a dedicated commit agent or `/commit` command
+can be added later without redesigning the skill.
+
 Validation: ask OpenCode for a commit message without committing, then test a
 real commit only after reviewing the staged file list.
 
 ### 7. Global Copilot Instructions
 
-Status: `planned`
+Status: `decided: global instruction`
 
 Source:
 
@@ -290,9 +294,41 @@ This item is a shared prompt/instruction migration, not a skill migration.
 Decide whether it belongs in global `instructions` or in the prompts of the
 specific agents that should push back on risky requests.
 
+Proposed OpenCode instruction:
+
+```markdown
+# Decision Quality
+
+When a request appears technically unsafe, destructive, redundant, or likely
+to create future maintenance problems:
+
+1. Explain the concern clearly and briefly.
+2. Suggest a safer or simpler alternative.
+3. Ask whether the user still wants to proceed.
+
+If the user confirms after hearing the concern, proceed without repeating the
+objection. This instruction does not replace tool permissions or safety rules.
+```
+
+Placement choices:
+
+- **Global `instructions`**: applies to every OpenCode agent, including future
+  specialized agents. Best for a universal interaction principle.
+- **Build-agent prompt**: applies to normal implementation work but not
+  necessarily to focused agents such as tutors or reviewers.
+- **Shared prompt file**: lets selected agents opt in while keeping the text in
+  one place.
+- **Do not migrate**: retain the behavior only in Copilot.
+
+Decision: migrate this as a global OpenCode instruction. Implement it as a
+small instruction file referenced by the global OpenCode configuration so it
+applies consistently to all current and future agents. Keep permissions and
+path restrictions in agent configuration; the instruction only governs
+decision-quality behavior.
+
 ### 8. Copilot Settings Preferences
 
-Status: `planned`
+Status: `decided: do not migrate`
 
 Source:
 
@@ -300,7 +336,7 @@ Source:
 ~/.copilot/settings.json
 ```
 
-Candidate migrations:
+Candidate migrations considered:
 
 - `theme`: map only if the OpenCode TUI theme model is compatible.
 - `model`: convert to a valid OpenCode `provider/model` identifier after
@@ -310,8 +346,9 @@ Candidate migrations:
 - `allowedUrls`: convert deliberately to `webfetch` permission patterns if
   still needed; this is not a direct settings-file copy.
 
-Do not migrate `enabledPlugins` or `extraKnownMarketplaces` as OpenCode
-configuration. They belong to the separate skill/plugin migration decisions.
+Decision: do not migrate any Copilot settings from this file. Handle Obsidian
+and other plugin/skill migrations as separate capability decisions. Keep
+OpenCode's existing configuration and defaults unchanged for now.
 
 ### 9. Copilot Permission Approvals
 
