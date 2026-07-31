@@ -91,6 +91,24 @@ applicable checks:
 
 ## Checklist
 
+The detailed sections retain their original source-item numbers for traceability.
+The actual execution order is:
+
+1. Migrate `git-commits` as a skill-only capability bundle.
+2. Migrate `grammatik-ovning` as a capability bundle.
+3. Migrate `italienska-ord` as a capability bundle.
+4. Migrate `recept` as a capability bundle.
+5. Migrate the global Copilot instruction as a global OpenCode instruction.
+6. Migrate the Obsidian skills plugin with `npx skills` and decide whether it
+   needs an Obsidian-specific agent or command.
+7. Leave Copilot settings unmigrated, as decided.
+8. Review Copilot permission approvals and transform only deliberate policies.
+9. Confirm MCP remains unnecessary.
+10. Remove migrated configuration-bearing Copilot files after the removal
+    gate passes; leave runtime data until Copilot is retired.
+
+Complete and validate one execution-order item before moving to the next.
+
 ### 1. Inventory And Baseline
 
 Status: `complete`
