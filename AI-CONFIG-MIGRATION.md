@@ -96,8 +96,8 @@ The actual execution order is:
 
 1. Migrate `git-commits` as a skill-only capability bundle. **Complete.**
 2. Finish implementing `grammatik-ovning` as a capability bundle. **Implemented; smoke test pending.**
-3. Implement `italienska-ord` as a capability bundle.
-4. Implement `recept` as a capability bundle.
+3. Implement `italienska-ord` as a capability bundle. **Implemented; smoke test pending.**
+4. Implement `recept` as a capability bundle. **Implemented; smoke test pending.**
 5. Restart OpenCode and smoke-test `grammatik-ovning`, `italienska-ord`, and
    `recept` together.
 6. Remove the migrated Copilot skill sources and mark the three Italian
@@ -193,7 +193,7 @@ The original Copilot skill remains until a real OpenCode smoke test succeeds.
 
 ### 4. `italienska-ord` Capability Bundle
 
-Status: `planned`
+Status: `implemented: smoke test pending`
 
 Target:
 
@@ -224,9 +224,13 @@ Bundle design to decide before implementation:
 Validation: process one noun, one regular verb, and one irregular verb in a
 test or explicitly approved location; verify the generated Markdown.
 
+Implementation complete for the initial bundle: the skill, restricted agent,
+and `/italienska-ord` command are installed under `~/.config/opencode`. The
+original Copilot skill remains until the combined smoke test succeeds.
+
 ### 5. `recept` Capability Bundle
 
-Status: `planned`
+Status: `implemented: smoke test pending`
 
 Target:
 
@@ -258,6 +262,11 @@ Bundle design to decide before implementation:
 
 Validation: process a non-sensitive test recipe URL without modifying the
 vault, then process one explicitly approved inbox item.
+
+Implementation complete for the initial bundle: the skill, `källor.md`,
+restricted agent, and `/recept` command are installed under
+`~/.config/opencode`. The original Copilot skill remains until the combined
+smoke test succeeds.
 
 ### 6. `git-commits` Capability Bundle
 
