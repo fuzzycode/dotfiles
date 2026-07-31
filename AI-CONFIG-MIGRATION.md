@@ -94,7 +94,7 @@ applicable checks:
 The detailed sections retain their original source-item numbers for traceability.
 The actual execution order is:
 
-1. Migrate `git-commits` as a skill-only capability bundle.
+1. Migrate `git-commits` as a skill-only capability bundle. **Complete.**
 2. Migrate `grammatik-ovning` as a capability bundle.
 3. Migrate `italienska-ord` as a capability bundle.
 4. Migrate `recept` as a capability bundle.
@@ -251,7 +251,7 @@ vault, then process one explicitly approved inbox item.
 
 ### 6. `git-commits` Capability Bundle
 
-Status: `decided: skill only`
+Status: `complete: skill only`
 
 Target:
 
@@ -279,6 +279,11 @@ Bundle design to decide before implementation:
 Decision: start with the skill only. Keep its name and content independent of
 any future agent or command so a dedicated commit agent or `/commit` command
 can be added later without redesigning the skill.
+
+Implementation complete: the skill is installed at
+`~/.config/opencode/skills/git-commits/SKILL.md`, OpenCode discovers it, the
+obsolete `~/.copilot/skills` path was removed from OpenCode configuration, and
+the Copilot source skill was removed after validation.
 
 Validation: ask OpenCode for a commit message without committing, then test a
 real commit only after reviewing the staged file list.
