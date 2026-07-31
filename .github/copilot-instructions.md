@@ -90,6 +90,11 @@ chezmoi. Do not migrate or add OpenCode content here until common patterns
 emerge; follow the OpenCode section of `CONFIGURATION-LAYERS.md` and validate
 local changes with `opencode debug config`.
 
+Migration of user-owned GitHub Copilot configuration is tracked in
+`AI-CONFIG-MIGRATION.md`. Migrate one item at a time from `~/.copilot`; do not
+copy runtime databases, logs, caches, installation packages, credentials, or
+managed Copilot state into OpenCode.
+
 ### Homebrew Packages
 
 The Brewfile at `home/private_dot_config/homebrew/Brewfile.tmpl` is a template. Packages only needed on personal machines must be wrapped in `{{ if eq .profile "personal" }}...{{ end }}`.

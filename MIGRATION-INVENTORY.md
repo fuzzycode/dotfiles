@@ -20,6 +20,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Work configuration | Private manually managed overlay repository | `local-only` | Baseline loads `~/.config/dotfiles-work` only for the `work` profile; checkout and updates remain manual |
 | OpenCode configuration | Local `~/.config/opencode` directory | `local-only` | Explicitly ignored by chezmoi while personal and work patterns evolve; revisit ownership later |
 | Personal AI configuration | Current `~/.config/opencode` directory | `planned` | Revisit a private repository only after common patterns emerge; migrate portable content selectively and leave state, dependencies, and host-specific data local |
+| Copilot to OpenCode migration | `~/.copilot` user configuration | `planned` | Migrate skills, instructions, settings, and permissions one item at a time; leave runtime data until Copilot is retired |
 | XDG state migration | Home-directory state and tool caches | `managed` | Safe migrations are complete; remaining tool-specific state has explicit local-only retention or cleanup decisions |
 
 ## Chezmoi-Managed Targets
@@ -226,6 +227,10 @@ selectively:
 
 The repository name and remote location are intentionally undecided. Do not
 create or reference a public repository until its privacy boundary is clear.
+
+The separate Copilot-to-OpenCode migration is tracked in
+`AI-CONFIG-MIGRATION.md`. It must be completed selectively before any future
+private AI repository is designed.
 
 ## Remaining Roadmap
 
