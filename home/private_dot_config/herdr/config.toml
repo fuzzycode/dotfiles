@@ -134,7 +134,7 @@ command = "herdr.command-palette.open"
 description = "Open command palette"
 
 [[keys.command]]
-key = "ctrl+o"
+key = "prefix+o"
 type = "plugin_action"
 command = "sessionizer.open"
 description = "Open project picker"
