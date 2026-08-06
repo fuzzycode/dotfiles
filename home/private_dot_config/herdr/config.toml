@@ -274,7 +274,7 @@ rows = [
 # delivery = "off"
 # delay_seconds = 1
 
-delivery = "system"
+delivery = "off"
 [ui.toast.herdr]
 # position = "bottom-right"
 
