@@ -1,0 +1,78 @@
+[projects]
+# Parent folders searched by the interactive pickers
+roots = ["~/workspace"]
+# true: only git repos; false: all immediate child folders
+git_only = true
+# Only used when git_only = true; 1 means immediate children
+depth = 1
+
+[ui]
+# How Sessionizer / Worktree pickers open in Herdr: overlay | split | popup
+# popup requires Herdr >= 0.7.4 (width/height only apply to popup)
+placement = "popup"
+width = "85%"
+height = "70%"
+
+[layout]
+# Which pane or tab to focus after layout creation
+focus = "opencode"
+
+[tabs.opencode]
+label = "OpenCode"
+
+[[tabs.opencode.panes]]
+id = "opencode"
+title = "OpenCode"
+command = "opencode"
+
+[tabs.lazygit]
+label = "Lazy Git"
+
+[[tabs.lazygit.panes]]
+id = "lazygit"
+title = "Lazy Git"
+command = "lazygit"
+
+[tabs.dash]
+label = "GH Dash"
+
+[[tabs.dash.panes]]
+id = "dash"
+title = "GH Dash"
+command = "gh dash"
+
+[tabs.ghostty]
+label = "Ghostty"
+
+[[tabs.ghostty.panes]]
+id = "ghostty"
+title = "Shell"
+command = ""
+
+# [tabs.dev]
+# label = "dev"
+
+# [[tabs.dev.panes]]
+# id = "editor"
+# title = "nvim"
+# command = "nvim"
+
+# [[tabs.dev.panes]]
+# id = "agent"
+# # Split this pane from the earlier pane with id = "editor"
+# from = "editor"
+# title = "agent"
+# # Split direction for the new pane: right or down
+# split = "right"
+# # Optional: ratio controls the new pane's share of the split axis (0 < ratio < 1)
+# ratio = 0.3
+# command = "opencode"
+
+# [[tabs.dev.panes]]
+# id = "git"
+# # Split this pane from the earlier pane with id = "editor"
+# from = "editor"
+# title = "lazygit"
+# # Split direction for the new pane: right or down
+# split = "down"
+# command = "lazygit"
