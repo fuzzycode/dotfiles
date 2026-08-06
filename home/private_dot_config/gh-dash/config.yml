@@ -77,7 +77,7 @@ keybindings:
   - key: alt+l
     builtin: nextSidebarTab
   - key: T
-    name: open in gh-enhance
+    name: view pipelines
     command: >
       test "$HERDR_ENV" = 1;
       and set tab_json (herdr tab create --workspace "$HERDR_WORKSPACE_ID" --label "Pipeline #{{.PrNumber}}" --focus);
@@ -92,7 +92,7 @@ keybindings:
   - key: X
     builtin: close
   - key: V
-    name: review in tuicr
+    name: review
     command: >
       test "$HERDR_ENV" = 1;
       and set tab_json (herdr tab create --workspace "$HERDR_WORKSPACE_ID" --label "Review #{{.PrNumber}}" --focus);
@@ -108,6 +108,6 @@ theme:
       compact: false
 pager:
   diff: diffnav
-confirmQuit: false
+confirmQuit: true
 showAuthorIcons: true
 smartFilteringAtLaunch: true
