@@ -46,7 +46,7 @@ defaults:
         width: 15
         hidden: true
       lines:
-        width: 10
+        width: 15
     issues:
       updatedAt:
         width: 5
