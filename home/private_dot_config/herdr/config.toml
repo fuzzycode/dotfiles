@@ -128,7 +128,7 @@ focus_pane_right = "ctrl+l"
 # height = "80%"
 
 [[keys.command]]
-key = "ctrl+p"
+key = "prefix+p"
 type = "plugin_action"
 command = "herdr.command-palette.open"
 description = "Open command palette"
