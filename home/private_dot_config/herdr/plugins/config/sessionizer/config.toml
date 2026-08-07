@@ -25,13 +25,13 @@ id = "opencode"
 title = "OpenCode"
 command = "opencode"
 
-[tabs.lazygit]
-label = "Lazy Git"
+[tabs.git]
+label = "Git"
 
-[[tabs.lazygit.panes]]
-id = "lazygit"
-title = "Lazy Git"
-command = "lazygit"
+[[tabs.git.panes]]
+id = "git"
+title = "Git"
+command = "gitui"
 
 [tabs.dash]
 label = "GH Dash"
