@@ -6,7 +6,8 @@
     use_selection_fg: Some(true),
     cmdbar_bg: Some("#2a273f"),
     disabled_fg: Some("#6e6a86"),
-    diff_line_add: Some("#9ccfd8"),
+    // Custom green outside the Rosé Pine palette for stronger added-line contrast.
+    diff_line_add: Some("#a6da95"),
     diff_line_delete: Some("#eb6f92"),
     diff_file_added: Some("#9ccfd8"),
     diff_file_removed: Some("#eb6f92"),
