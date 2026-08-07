@@ -49,6 +49,14 @@ id = "helix"
 title = "Helix"
 command = "hx"
 
+[tabs.files]
+label = "Files"
+
+[[tabs.files.panes]]
+id = "files"
+title = "Files"
+command = "yazi"
+
 [tabs.ghostty]
 label = "Ghostty"
 

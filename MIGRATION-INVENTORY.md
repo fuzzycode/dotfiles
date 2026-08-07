@@ -51,6 +51,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/zsh/.zshenv`, `~/.config/zsh/.zprofile`, `~/.config/zsh/.zshrc` | `home/private_dot_config/zsh/dot_zsh*.tmpl` | `managed` | Base files are platform-aware and omitted on native Windows; local fragments remain separate |
 | `~/.config/opencode/opencode.json` | `home/private_dot_config/opencode/dot_opencode.json` | `managed` | Portable formatter and LSP defaults only; local workflow settings remain unmanaged |
 | `~/.config/opencode/tui.json` | `home/private_dot_config/opencode/dot_tui.json` | `managed` | Shared Rose Pine theme and hidden scrollbar preference |
+| `~/.config/yazi/theme.toml` | `home/private_dot_config/yazi/theme.toml` | `managed` | Rose Pine Moon UI theme; no generated Yazi state is managed |
 | `~/.ignore` | `home/dot_ignore` | `managed` | Validate target ownership |
 
 ## Chezmoi Source-Only Items
