@@ -10,6 +10,6 @@ if ((Test-Path $LegacyCache -PathType Container) -and -not (Test-Path (Join-Path
 }
 
 if ((Test-Path $LegacyCache -PathType Container) -and (Test-Path (Join-Path $CacheDir "_cacache"))) {
-    Remove-Item -Path $LegacyCache -Recurse -Force
+    Write-Host "Notice: leaving legacy npm cache at $LegacyCache; remove it after verifying the migration."
 }
 {{- end -}}

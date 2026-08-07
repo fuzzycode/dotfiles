@@ -1,0 +1,31 @@
+{{- if eq .chezmoi.os "windows" -}}
+# Plugin manifest: {{ include (joinPath .chezmoi.sourceDir ".chezmoidata" "plugins.yaml") | sha256sum }}
+
+$ErrorActionPreference = "Stop"
+
+{{- range .plugins.herdr }}
+if (Get-Command herdr -ErrorAction SilentlyContinue) {
+    $installed = @()
+    try {
+        $plugins = (herdr plugin list --json | ConvertFrom-Json).result.plugins
+        $installed = @($plugins | Where-Object { "$($_.source.owner)/$($_.source.repo)" -eq "{{ .repository }}" })
+    } catch {
+        $installed = @()
+    }
+
+    if ($installed.Count -eq 0) {
+        herdr plugin install "{{ .repository }}" --ref "{{ .ref }}" --yes
+    }
+}
+{{- end }}
+
+{{- range .plugins.gh }}
+if (Get-Command gh -ErrorAction SilentlyContinue) {
+    & gh {{ .command }} --version *> $null
+    if ($LASTEXITCODE -ne 0) {
+        & gh extension install "{{ .repository }}" --pin "{{ .version }}"
+    }
+}
+{{- end }}
+
+{{- end -}}

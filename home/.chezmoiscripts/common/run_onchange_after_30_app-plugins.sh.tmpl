@@ -1,0 +1,26 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/sh
+
+set -eu
+
+# Plugin manifest: {{ include (joinPath .chezmoi.sourceDir ".chezmoidata" "plugins.yaml") | sha256sum }}
+
+# Plugin installers are intentionally install-only: upgrades and removals stay explicit.
+
+{{- range .plugins.herdr }}
+if command -v herdr >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
+    if ! herdr plugin list --json | jq -e --arg id "{{ .repository }}" '.result.plugins[]? | select(.source.owner + "/" + .source.repo == $id)' >/dev/null 2>&1; then
+        herdr plugin install "{{ .repository }}" --ref "{{ .ref }}" --yes
+    fi
+fi
+{{- end }}
+
+{{- range .plugins.gh }}
+if command -v gh >/dev/null 2>&1; then
+    if ! gh {{ .command }} --version >/dev/null 2>&1; then
+        gh extension install "{{ .repository }}" --pin "{{ .version }}"
+    fi
+fi
+{{- end }}
+
+{{- end -}}

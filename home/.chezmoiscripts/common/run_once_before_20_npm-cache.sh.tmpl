@@ -13,7 +13,7 @@ if [ -d "$legacy_cache" ] && [ ! -e "$cache_dir/_cacache" ]; then
 fi
 
 if [ -d "$legacy_cache" ] && [ -d "$cache_dir/_cacache" ]; then
-    rm -rf "$legacy_cache"
+    printf '%s\n' "notice: leaving legacy npm cache at $legacy_cache; remove it after verifying the migration" >&2
 fi
 
 mkdir -p "{{ .xdgConfigDir }}/npm/config"
