@@ -18,7 +18,7 @@ Chezmoi encodes file attributes through naming prefixes and suffixes:
 - `empty_` → ensures the file exists, even if empty
 - `.tmpl` suffix → Go template, rendered by chezmoi before applying
 
-Scripts use the pattern `run_onchange_after_NN_<name>.sh.tmpl` where `NN` controls execution order.
+Scripts use `run_once_before`, `run_onchange_after`, or `run_after` prefixes; the numeric component controls execution order.
 
 ### Template Variables
 
@@ -39,7 +39,7 @@ Scripts in `home/.chezmoiscripts/` are organized by platform:
 
 - `common/` — runs on all platforms
 - `darwin/` — macOS only
-- `windows/` — Windows only (currently empty)
+- `windows/` — Windows-only PowerShell scripts
 
 ## Conventions
 

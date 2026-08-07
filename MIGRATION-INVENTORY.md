@@ -36,14 +36,19 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/gh-dash/config.yml` | `home/private_dot_config/gh-dash/config.yml` | `managed` | No obvious sensitive data found during initial review |
 | `~/.config/ghostty/config` | `home/private_dot_config/ghostty/config.tmpl` | `managed` | Fish command and macOS-only settings are rendered conditionally |
 | `~/.config/git/config` | `home/private_dot_config/git/config.tmpl` | `managed` | Generated config intentionally adds identity and XDG paths; local include remains unmanaged |
+| `~/.config/gitui/**` | `home/private_dot_config/gitui/**` | `managed` | GitUI bindings and theme are shared configuration |
+| `~/.config/helix/config.toml` | `home/private_dot_config/helix/config.toml` | `managed` | Helix editor configuration is shared configuration |
+| `~/.config/herdr/**` | `home/private_dot_config/herdr/**` | `managed` | Herdr configuration and plugin configuration are shared; shell paths are rendered conditionally |
 | `~/.npmrc` | `home/dot_npmrc.tmpl` | `managed` | Shell-independent npm fallback keeps cache and init-module under XDG paths |
 | `~/.config/git/commit-template` | `home/private_dot_config/git/commit-template` | `managed` | Validate generated path |
 | `~/.config/git/ignore` | `home/private_dot_config/git/ignore` | `managed` | Validate generated path |
 | `~/.config/glow/glow.yml` | `home/private_dot_config/glow/glow.yml` | `managed` | Platform-neutral at initial review |
-| `~/.config/homebrew/Brewfile` | `home/private_dot_config/homebrew/Brewfile.tmpl` | `managed` | Ignored on Windows; profile-dependent contents |
+| `~/.config/homebrew/Brewfile` | `home/private_dot_config/homebrew/Brewfile.tmpl` | `managed` | Ignored on non-Darwin systems; profile-dependent contents |
 | `~/.config/ripgrep/ripgreprc` | `home/private_dot_config/ripgrep/ripgreprc` | `managed` | Validate environment variable setup |
 | `~/.config/starship.toml` | `home/private_dot_config/starship.toml` | `managed` | Contains Windows-related timeout comment only |
-| `~/.config/zsh/**` | `home/private_dot_config/zsh/**` | `managed` | Base files are platform-aware and omitted on native Windows; local fragments remain separate |
+| `~/.config/tuicr/**` | `home/private_dot_config/tuicr/**` | `managed` | Tuicr configuration and Rose Pine theme are shared configuration |
+| `~/.zshenv` | `home/dot_zshenv.tmpl` | `managed` | Bootstrap sets `ZDOTDIR` and loads the XDG Zsh environment file |
+| `~/.config/zsh/.zshenv`, `~/.config/zsh/.zprofile`, `~/.config/zsh/.zshrc` | `home/private_dot_config/zsh/dot_zsh*.tmpl` | `managed` | Base files are platform-aware and omitted on native Windows; local fragments remain separate |
 | `~/.ignore` | `home/dot_ignore` | `managed` | Validate target ownership |
 
 ## Chezmoi Source-Only Items
@@ -53,9 +58,9 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `home/.chezmoi.toml.tmpl` | `managed` | Active local config has been regenerated from this template |
 | `home/.chezmoiignore` | `managed` | Keeps VS Code source files out of the intermediate target tree; platform scripts render/copy them directly |
 | `home/.chezmoiexternal.toml` | `managed` | Declares the Doom Emacs and personal configuration repositories; external contents are owned by their own Git repositories |
-| `home/.chezmoiscripts/common/**` | `managed` | Fisher update script is conditional on `fisher` being available |
+| `home/.chezmoiscripts/common/**` | `managed` | Fisher update and change-triggered plugin scripts are conditional on the required tools being available |
 | `home/.chezmoiscripts/darwin/**` | `blocked` | Brew and VS Code scripts are macOS-specific; macOS defaults script is empty |
-| `home/.chezmoiscripts/windows/**` | `blocked` | Only VS Code script exists and has not been tested on native Windows |
+| `home/.chezmoiscripts/windows/**` | `blocked` | VS Code, migration, and plugin scripts exist but native Windows behavior remains untested |
 | `home/private_dot_config/vscode/**` | `source-only` | Rendered or copied directly by platform scripts; never installed under `~/.config/vscode` |
 | `home/workspace/.keep` | `source-only` | Creates or preserves a workspace directory; ownership purpose is unclear |
 
@@ -90,9 +95,9 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `ripgreprc` | Ripgrep config | `managed` | Current chezmoi has an equivalent file |
 | `starship.toml` | `~/.config/starship.toml` | `managed` | Current chezmoi has an equivalent file |
 | `tmux.conf` | `~/.tmux.conf` | `retire` | Tmux is unused and no longer managed |
-| `zsh/zprofile` | `~/.config/zsh/zprofile` | `retire` | Replaced by the managed chezmoi file; local Homebrew initialization remains in `~/.zprofile.local` |
-| `zsh/zshenv` | `~/.config/zsh/zshenv` | `retire` | Replaced by the managed XDG-aware file; legacy PATH setup and pipx handling were not migrated |
-| `zsh/zshrc` | `~/.config/zsh/zshrc` | `retire` | Replaced by the managed file; Antigen and NVM initialization are retired |
+| `zsh/zprofile` | `~/.config/zsh/zprofile` | `retire` | Replaced by `~/.config/zsh/.zprofile`; local Homebrew initialization remains in `~/.zprofile.local` |
+| `zsh/zshenv` | `~/.config/zsh/zshenv` | `retire` | Replaced by `~/.config/zsh/.zshenv`; legacy PATH setup and pipx handling were not migrated |
+| `zsh/zshrc` | `~/.config/zsh/zshrc` | `retire` | Replaced by `~/.config/zsh/.zshrc`; Antigen and NVM initialization are retired |
 | `bootstrap.sh` | Package installation | `retire` candidate | Replaced conceptually by the chezmoi Brewfile workflow |
 | `install`, `install.conf.yaml`, `dotbot/**` | Dotbot bootstrap | `retire` | Removed after chezmoi became the active installation method |
 | `.gitmodules` | Doom Emacs submodule only | `retire` | Antigen and Dotbot entries removed; Doom Emacs remains an independent checkout |
@@ -136,7 +141,7 @@ These should be handled first, after confirming each tool's supported environmen
 These require tool-specific migration and should not be moved by a generic cleanup:
 
 - `~/.nvm`: stale 2022 NVM checkout with no installed Node versions; remove it. Fish `nvm.fish` already uses `$XDG_DATA_HOME/nvm`, while active Node/npm come from Homebrew.
-- `~/.npm`: npm cache migration is implemented for `$XDG_CACHE_HOME/npm`; a managed `~/.npmrc` now enforces the XDG cache and init-module paths even when npm is launched outside Fish or Zsh. Global packages remain under the Homebrew prefix. npm temporary files continue to use the platform-standard `TMPDIR`/`TEMP` variables because npm 11 rejects `NPM_CONFIG_TMP`. The recreated legacy cache is being retired. **Complete.**
+- `~/.npm`: npm cache migration is implemented for `$XDG_CACHE_HOME/npm`; a managed `~/.npmrc` now enforces the XDG cache and init-module paths even when npm is launched outside Fish or Zsh. Global packages remain under the Homebrew prefix. npm temporary files continue to use the platform-standard `TMPDIR`/`TEMP` variables because npm 11 rejects `NPM_CONFIG_TMP`. Legacy cache data is copied when needed and retained for manual removal after verification. **Migration implemented; legacy cleanup pending manual verification.**
 - `~/.platformio`: stale duplicate PlatformIO core removed; active PlatformIO uses `$XDG_DATA_HOME/platformio`. **Complete.**
 - `~/.cache`: audit application-specific subdirectories; do not move the directory wholesale because macOS uses `~/Library/Caches` as the active XDG cache location. Retired Neovim, Oh My Fish, and empty Starship caches were removed; active AI, package, and Homebrew caches remain tool-managed. **Complete.**
 - `~/.cache/uv` and `~/.cache/puppeteer`: removed as stale caches; `uv` already uses `~/Library/Caches/uv`, and Puppeteer is not installed or referenced by the current setup. **Complete.**

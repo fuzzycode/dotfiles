@@ -39,11 +39,16 @@ These are currently authoritative in the active chezmoi repository:
 - `.config/git/commit-template`
 - `.config/git/config`
 - `.config/git/ignore`
+- `.config/gitui/**`
+- `.config/helix/config.toml`
+- `.config/herdr/**`
+- `.config/tuicr/**`
 - `.npmrc`
 - `.config/glow/glow.yml`
 - `.config/homebrew/Brewfile`
 - `.config/ripgrep/ripgreprc`
 - `.config/starship.toml`
+- `.zshenv`
 - `.config/zsh/**`
 - `.ignore`
 
@@ -57,6 +62,8 @@ These files are tracked by chezmoi but are not ordinary destination files:
 - `home/.chezmoiignore`
 - `home/.chezmoiexternal.toml`
 - `home/.chezmoiscripts/**`
+- `home/.chezmoidata/plugins.yaml`
+- `home/.chezmoitemplates/**`
 - `home/private_dot_config/vscode/**`
 - `home/workspace/.keep`
 
