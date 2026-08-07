@@ -18,8 +18,8 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Neovim | Retired experiment | `retire` | Do not migrate into chezmoi; if revived, create a dedicated repository like Doom Emacs |
 | Git helper scripts | Retired | `retire` | Removed from the legacy repository; `git-amend` was replaced by a native Git alias and remaining helpers were obsolete, destructive, or redundant |
 | Work configuration | Private manually managed overlay repository | `local-only` | Baseline loads `~/.config/dotfiles-work` only for the `work` profile; checkout and updates remain manual |
-| OpenCode configuration | Local `~/.config/opencode` directory | `local-only` | Explicitly ignored by chezmoi while personal and work patterns evolve; revisit ownership later |
-| Personal AI configuration | Current `~/.config/opencode` directory | `planned` | Revisit a private repository only after common patterns emerge; migrate portable content selectively and leave state, dependencies, and host-specific data local |
+| OpenCode configuration | Chezmoi baseline plus local `~/.config/opencode` content | `managed` | Portable runtime and TUI defaults are managed; instructions, permissions, extensions, and generated state remain local-only |
+| Personal AI configuration | Managed OpenCode baseline plus local `~/.config/opencode` content | `planned` | Revisit a private repository for reusable skills and workflows; leave state, dependencies, and host-specific data local |
 | Copilot to OpenCode migration | `~/.copilot` user configuration | `planned` | Migrate skills, instructions, settings, and permissions one item at a time; leave runtime data until Copilot is retired |
 | XDG state migration | Home-directory state and tool caches | `managed` | Safe migrations are complete; remaining tool-specific state has explicit local-only retention or cleanup decisions |
 
@@ -49,6 +49,8 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/tuicr/**` | `home/private_dot_config/tuicr/**` | `managed` | Tuicr configuration and Rose Pine theme are shared configuration |
 | `~/.zshenv` | `home/dot_zshenv.tmpl` | `managed` | Bootstrap sets `ZDOTDIR` and loads the XDG Zsh environment file |
 | `~/.config/zsh/.zshenv`, `~/.config/zsh/.zprofile`, `~/.config/zsh/.zshrc` | `home/private_dot_config/zsh/dot_zsh*.tmpl` | `managed` | Base files are platform-aware and omitted on native Windows; local fragments remain separate |
+| `~/.config/opencode/opencode.json` | `home/private_dot_config/opencode/dot_opencode.json` | `managed` | Portable formatter and LSP defaults only; local workflow settings remain unmanaged |
+| `~/.config/opencode/tui.json` | `home/private_dot_config/opencode/dot_tui.json` | `managed` | Shared Rose Pine theme and hidden scrollbar preference |
 | `~/.ignore` | `home/dot_ignore` | `managed` | Validate target ownership |
 
 ## Chezmoi Source-Only Items
@@ -56,7 +58,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Source | Status | Notes |
 | --- | --- | --- |
 | `home/.chezmoi.toml.tmpl` | `managed` | Active local config has been regenerated from this template |
-| `home/.chezmoiignore` | `managed` | Keeps VS Code source files out of the intermediate target tree; platform scripts render/copy them directly |
+| `home/.chezmoiignore` | `managed` | Keeps VS Code source files out of the intermediate target tree; OpenCode baseline files are managed directly |
 | `home/.chezmoiexternal.toml` | `managed` | Declares the Doom Emacs and personal configuration repositories; external contents are owned by their own Git repositories |
 | `home/.chezmoiscripts/common/**` | `managed` | Fisher update and change-triggered plugin scripts are conditional on the required tools being available |
 | `home/.chezmoiscripts/darwin/**` | `blocked` | Brew and VS Code scripts are macOS-specific; macOS defaults script is empty |
@@ -215,10 +217,10 @@ These are deliberately not resolved by this inventory:
 
 ### Private Personal AI Repository
 
-This is deferred. Keep the current OpenCode configuration in
+This is deferred. Keep the remaining local OpenCode configuration in
 `~/.config/opencode` until common personal and work patterns emerge. If a
 separate private repository becomes useful, migrate from the current directory
-selectively:
+selectively; the portable baseline is already managed by chezmoi:
 
 - Migrate portable configuration and reusable content after removing absolute
   host paths and personal machine assumptions.

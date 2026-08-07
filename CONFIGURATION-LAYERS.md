@@ -84,19 +84,19 @@ loaded regardless of profile.
 
 ## OpenCode Configuration
 
-OpenCode is currently kept entirely in the standard local directory:
+OpenCode uses the standard local directory, with only a small portable baseline
+managed by chezmoi:
 
 ```text
 ~/.config/opencode/
 ```
 
-Chezmoi explicitly ignores `.config/opencode/**`, and the public repository
-does not load, manage, or override it. This is intentional while the personal
-and work configurations are still evolving independently.
+The public repository manages only `opencode.json` and `tui.json`, containing
+portable formatter/LSP defaults, the shared theme, and the hidden scrollbar
+preference. Chezmoi does not manage the remaining OpenCode files.
 
-Do not move the current OpenCode directory into `dotfiles-work` or the public
-repository yet. Revisit ownership later when common patterns have emerged.
-At that point, migrate selectively rather than copying the directory wholesale:
+Do not move the remaining OpenCode directory into `dotfiles-work` or the public
+repository. Migrate selectively rather than copying the directory wholesale:
 keep generated state, dependencies, package metadata, absolute host paths, and
 credentials local.
 

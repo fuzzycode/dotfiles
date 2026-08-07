@@ -11,7 +11,7 @@ This repository is the active chezmoi source state for the dotfiles setup.
 - The machine profile is stored in local chezmoi data as `profile = "personal"` or `profile = "work"`.
 - `CONFIGURATION-LAYERS.md` is the authoritative contract for the private work and machine-local overlays.
 - `AI-CONFIG-MIGRATION.md` is the authoritative checklist for moving user-owned AI configuration from `~/.copilot` to local OpenCode configuration.
-- OpenCode content is currently local-only under `~/.config/opencode`; this public repository owns no OpenCode configs, agents, commands, skills, plugins, providers, or MCP definitions.
+- The public baseline owns only portable OpenCode defaults under `~/.config/opencode/opencode.json` and `~/.config/opencode/tui.json`; local OpenCode instructions, permissions, agents, commands, skills, plugins, providers, and MCP definitions remain unmanaged.
 - Home-directory state migration is tracked in `MIGRATION-INVENTORY.md`; generated state and tool caches must not be moved or managed generically without tool-specific validation.
 
 ## Change Rules
@@ -39,6 +39,8 @@ These are currently authoritative in the active chezmoi repository:
 - `.config/git/commit-template`
 - `.config/git/config`
 - `.config/git/ignore`
+- `.config/opencode/opencode.json`
+- `.config/opencode/tui.json`
 - `.config/gitui/**`
 - `.config/helix/config.toml`
 - `.config/herdr/**`

@@ -84,11 +84,11 @@ When changing an overlay, keep its hook ordinary and idempotent, use guarded
 commands and portable paths, and do not assume arbitrary files are loaded.
 Validate Fish with `fish --no-execute`, Zsh with `zsh -n`, and Git with
 `git config --file <path> --list`. Commit work changes in the private work
-repository; machine-local changes remain uncommitted. OpenCode content is
-currently local-only under `~/.config/opencode` and explicitly ignored by
-chezmoi. Do not migrate or add OpenCode content here until common patterns
-emerge; follow the OpenCode section of `CONFIGURATION-LAYERS.md` and validate
-local changes with `opencode debug config`.
+repository; machine-local changes remain uncommitted. The public baseline owns
+only portable OpenCode defaults under `~/.config/opencode`; keep local paths,
+permissions, instructions, agents, commands, skills, plugins, and runtime state
+outside chezmoi. Follow the OpenCode section of `CONFIGURATION-LAYERS.md` and
+validate local changes with `opencode debug config`.
 
 Migration of user-owned GitHub Copilot configuration is tracked in
 `AI-CONFIG-MIGRATION.md`. Migrate one item at a time from `~/.copilot`; do not

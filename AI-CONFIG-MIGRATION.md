@@ -5,9 +5,9 @@ This checklist tracks the migration of user-owned configuration from
 It is intentionally incremental: complete and validate one item before moving
 to the next.
 
-The public chezmoi repository does not manage either AI configuration tree.
-The OpenCode tree remains local and is ignored by chezmoi until a stable
-private repository model is chosen.
+The public chezmoi repository manages only portable OpenCode baseline defaults.
+The remaining OpenCode tree stays local until a stable private repository model
+is chosen.
 
 ## End State
 
