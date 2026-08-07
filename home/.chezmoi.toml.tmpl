@@ -18,7 +18,11 @@
     git_email = {{ $git_email | quote }}
     github_user = {{ $github_user | quote }}
 
-    xdgCacheDir  = "{{ env "XDG_CACHE_HOME" | default "{{ .chezmoi.homeDir }}/.cache" }}"
+{{ if eq .chezmoi.os "darwin" -}}
+    xdgCacheDir  = "{{ env "XDG_CACHE_HOME" | default (joinPath .chezmoi.homeDir "Library" "Caches") }}"
+{{ else -}}
+    xdgCacheDir  = "{{ env "XDG_CACHE_HOME" | default (joinPath .chezmoi.homeDir ".cache") }}"
+{{ end -}}
     xdgConfigDir = "{{ env "XDG_CONFIG_HOME" | default "{{ .chezmoi.homeDir }}/.config" }}"
     xdgDataDir   = "{{ env "XDG_DATA_HOME" | default "{{ .chezmoi.homeDir }}/.local/share" }}"
     xdgStateDir  = "{{ env "XDG_STATE_HOME" | default "{{ .chezmoi.homeDir }}/.local/state" }}"
