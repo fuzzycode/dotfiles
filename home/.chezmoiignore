@@ -1,6 +1,9 @@
-{{ if eq .chezmoi.os "windows" }}
+{{ if ne .chezmoi.os "darwin" }}
 .config/homebrew/**
+{{ end }}
+{{ if eq .chezmoi.os "windows" }}
 .config/zsh/**
+.zshenv
 {{ end }}
 .config/vscode/**
 # OpenCode remains local until common configuration patterns emerge.

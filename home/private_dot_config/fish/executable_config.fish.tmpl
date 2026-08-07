@@ -103,7 +103,7 @@ end
 
 # Portable interactive helpers from the legacy shell configuration.
 function path
-    string split : -- $PATH
+    printf '%s\n' $PATH
 end
 
 function cpwd

@@ -15,7 +15,7 @@
     "editor.scrollbar.vertical": "visible",
     "editor.scrollbar.horizontal": "visible",
 
-{{ if eq .chezmoi.os "darwin" }}
+{{ if and (eq .chezmoi.os "darwin") (lookPath "fish") }}
     "terminal.integrated.profiles.osx": {
         "fish": {
             "path": {{ lookPath "fish" | quote }}

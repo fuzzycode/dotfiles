@@ -5,6 +5,6 @@
 # Brewfile: {{ include (joinPath .xdgConfigDir "homebrew" "Brewfile") | sha256sum }}
 
 eval "$(brew shellenv)"
-brew bundle --file {{ (joinPath .xdgConfigDir "homebrew" "Brewfile") }}
+brew bundle --file "{{ (joinPath .xdgConfigDir "homebrew" "Brewfile") }}"
 
 {{ end -}}

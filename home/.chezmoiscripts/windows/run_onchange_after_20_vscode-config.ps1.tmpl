@@ -14,7 +14,7 @@ $SourceMcp = Join-Path $SourceDir "mcp.json"
 
 New-Item -ItemType Directory -Force -Path $VscodeUserDir | Out-Null
 
-chezmoi execute-template --file $SourceSettings | Set-Content -Path (Join-Path $VscodeUserDir "settings.json") -Encoding utf8NoBOM
+chezmoi execute-template --file $SourceSettings | Set-Content -Path (Join-Path $VscodeUserDir "settings.json") -Encoding utf8
 Copy-Item -Path $SourceKeybindings -Destination "$VscodeUserDir/keybindings.json" -Force
 Copy-Item -Path $SourceMcp -Destination "$VscodeUserDir/mcp.json" -Force
 

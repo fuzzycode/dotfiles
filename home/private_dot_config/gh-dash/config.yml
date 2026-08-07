@@ -79,10 +79,11 @@ keybindings:
   - key: T
     name: view pipelines
     command: >
-      test "$HERDR_ENV" = 1;
-      and set tab_json (herdr tab create --workspace "$HERDR_WORKSPACE_ID" --label "Pipeline #{{.PrNumber}}" --focus);
-      and set pane_id (printf '%s' "$tab_json" | jq -r '.result.root_pane.pane_id');
-      and herdr pane run "$pane_id" "gh enhance -R '{{.RepoName}}' {{.PrNumber}}"
+      if [ "${HERDR_ENV:-}" = 1 ]; then
+      tab_json=$(herdr tab create --workspace "$HERDR_WORKSPACE_ID" --label "Pipeline #{{.PrNumber}}" --focus) &&
+      pane_id=$(printf '%s' "$tab_json" | jq -r '.result.root_pane.pane_id') &&
+      herdr pane run "$pane_id" "gh enhance -R '{{.RepoName}}' {{.PrNumber}}";
+      fi
   - key: U
     builtin: unassign
   - key: A
@@ -94,10 +95,11 @@ keybindings:
   - key: V
     name: review
     command: >
-      test "$HERDR_ENV" = 1;
-      and set tab_json (herdr tab create --workspace "$HERDR_WORKSPACE_ID" --label "Review #{{.PrNumber}}" --focus);
-      and set pane_id (printf '%s' "$tab_json" | jq -r '.result.root_pane.pane_id');
-      and herdr pane run "$pane_id" "tuicr pr '{{.RepoName}}#{{.PrNumber}}'"
+      if [ "${HERDR_ENV:-}" = 1 ]; then
+      tab_json=$(herdr tab create --workspace "$HERDR_WORKSPACE_ID" --label "Review #{{.PrNumber}}" --focus) &&
+      pane_id=$(printf '%s' "$tab_json" | jq -r '.result.root_pane.pane_id') &&
+      herdr pane run "$pane_id" "tuicr pr '{{.RepoName}}#{{.PrNumber}}'";
+      fi
   branches: []
 repoPaths: {}
 theme:
