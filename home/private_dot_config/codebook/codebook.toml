@@ -1,0 +1,15 @@
+# Shared Codebook spelling defaults for code and documentation.
+dictionaries = ["en_us", "en_gb", "sv"]
+words = [
+  "codebook",
+  "chezmoi",
+  "difftastic",
+  "fish",
+  "gitui",
+  "herdr",
+  "Helix",
+  "Homebrew",
+  "OpenCode",
+  "Rosé",
+  "Yazi",
+]

@@ -41,6 +41,7 @@ These are currently authoritative in the active chezmoi repository:
 - `.config/git/ignore`
 - `.config/opencode/opencode.json`
 - `.config/opencode/tui.json`
+- `.config/codebook/codebook.toml`
 - `.config/yazi/theme.toml`
 - `.config/gitui/**`
 - `.config/helix/config.toml`

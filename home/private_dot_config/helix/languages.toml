@@ -5,6 +5,10 @@ args = ["start"]
 [language-server.cmake-language-server]
 command = "cmake-language-server"
 
+[language-server.codebook]
+command = "codebook-lsp"
+args = ["serve"]
+
 [language-server.clangd]
 command = "clangd"
 
@@ -49,73 +53,73 @@ args = ["--stdio"]
 
 [[language]]
 name = "toml"
-language-servers = ["taplo"]
+language-servers = ["taplo", "codebook"]
 formatter = { command = "taplo", args = ["fmt", "-"] }
 auto-format = true
 
 [[language]]
 name = "json"
-language-servers = ["vscode-json-language-server"]
+language-servers = ["vscode-json-language-server", "codebook"]
 formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
 
 [[language]]
 name = "jsonc"
-language-servers = ["vscode-json-language-server"]
+language-servers = ["vscode-json-language-server", "codebook"]
 formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
 
 [[language]]
 name = "javascript"
-language-servers = ["typescript-language-server"]
+language-servers = ["typescript-language-server", "codebook"]
 formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
 
 [[language]]
 name = "jsx"
-language-servers = ["typescript-language-server"]
+language-servers = ["typescript-language-server", "codebook"]
 formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
 
 [[language]]
 name = "typescript"
-language-servers = ["typescript-language-server"]
+language-servers = ["typescript-language-server", "codebook"]
 formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
 
 [[language]]
 name = "tsx"
-language-servers = ["typescript-language-server"]
+language-servers = ["typescript-language-server", "codebook"]
 formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
 
 [[language]]
 name = "python"
-language-servers = ["pyright", "ruff"]
+language-servers = ["pyright", "ruff", "codebook"]
 formatter = { command = "ruff", args = ["format", "--stdin-filename", "%{buffer_name}", "-"] }
 auto-format = true
 
 [[language]]
 name = "bash"
-language-servers = ["bash-language-server"]
+language-servers = ["bash-language-server", "codebook"]
 formatter = { command = "shfmt", args = ["-filename", "%{buffer_name}"] }
 auto-format = true
 
 [[language]]
 name = "fish"
-language-servers = ["fish-lsp"]
+language-servers = ["fish-lsp", "codebook"]
 formatter = { command = "fish_indent" }
 auto-format = true
 
 [[language]]
 name = "markdown"
-language-servers = ["marksman"]
+language-servers = ["marksman", "codebook"]
 formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
 
 [[language]]
 name = "yaml"
-language-servers = ["yaml-language-server"]
+language-servers = ["yaml-language-server", "codebook"]
 formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
 
@@ -132,12 +136,12 @@ auto-format = true
 
 [[language]]
 name = "c"
-language-servers = ["clangd"]
+language-servers = ["clangd", "codebook"]
 formatter = { command = "clang-format", args = ["--assume-filename", "%{buffer_name}"] }
 auto-format = true
 
 [[language]]
 name = "cpp"
-language-servers = ["clangd"]
+language-servers = ["clangd", "codebook"]
 formatter = { command = "clang-format", args = ["--assume-filename", "%{buffer_name}"] }
 auto-format = true
