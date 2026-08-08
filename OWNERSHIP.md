@@ -44,6 +44,7 @@ These are currently authoritative in the active chezmoi repository:
 - `.config/yazi/theme.toml`
 - `.config/gitui/**`
 - `.config/helix/config.toml`
+- `.config/helix/languages.toml`
 - `.config/herdr/**`
 - `.config/tuicr/**`
 - `.npmrc`

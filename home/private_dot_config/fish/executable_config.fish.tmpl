@@ -21,6 +21,14 @@ if test -d "$XDG_BIN_HOME"
     fish_add_path "$XDG_BIN_HOME"
 end
 
+# Add Go-installed user tools such as make-ls when available.
+if type -q go
+    set -l go_bin (go env GOPATH)/bin
+    if test -d "$go_bin"
+        fish_add_path "$go_bin"
+    end
+end
+
 set -Ux fisher_path $XDG_DATA_HOME/fish
 
 {{ if eq .chezmoi.os "darwin" }}

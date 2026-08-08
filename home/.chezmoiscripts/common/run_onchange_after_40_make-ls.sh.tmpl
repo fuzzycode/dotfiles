@@ -1,0 +1,13 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/sh
+
+set -eu
+
+# make-ls: {{ "github.com/owenrumney/make-ls/cmd/make-ls@v0.1.19" | sha256sum }}
+
+if command -v go >/dev/null 2>&1; then
+    bin_dir="${XDG_BIN_HOME:-$HOME/.local/bin}"
+    mkdir -p "$bin_dir"
+    GOBIN="$bin_dir" go install github.com/owenrumney/make-ls/cmd/make-ls@v0.1.19
+fi
+{{- end -}}

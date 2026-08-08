@@ -38,6 +38,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/git/config` | `home/private_dot_config/git/config.tmpl` | `managed` | Generated config intentionally adds identity and XDG paths; local include remains unmanaged |
 | `~/.config/gitui/**` | `home/private_dot_config/gitui/**` | `managed` | GitUI bindings and theme are shared configuration |
 | `~/.config/helix/config.toml` | `home/private_dot_config/helix/config.toml` | `managed` | Helix editor configuration is shared configuration |
+| `~/.config/helix/languages.toml` | `home/private_dot_config/helix/languages.toml` | `managed` | Requested language servers and formatters are configured; binaries come from Homebrew where available |
 | `~/.config/herdr/**` | `home/private_dot_config/herdr/**` | `managed` | Herdr configuration and plugin configuration are shared; shell paths are rendered conditionally |
 | `~/.npmrc` | `home/dot_npmrc.tmpl` | `managed` | Shell-independent npm fallback keeps cache and init-module under XDG paths |
 | `~/.config/git/commit-template` | `home/private_dot_config/git/commit-template` | `managed` | Validate generated path |
@@ -61,7 +62,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `home/.chezmoi.toml.tmpl` | `managed` | Active local config has been regenerated from this template |
 | `home/.chezmoiignore` | `managed` | Keeps VS Code source files out of the intermediate target tree; OpenCode baseline files are managed directly |
 | `home/.chezmoiexternal.toml` | `managed` | Declares the Doom Emacs and personal configuration repositories; external contents are owned by their own Git repositories |
-| `home/.chezmoiscripts/common/**` | `managed` | Fisher update and change-triggered plugin scripts are conditional on the required tools being available |
+| `home/.chezmoiscripts/common/**` | `managed` | Fisher, plugin, and make-ls bootstrap scripts are conditional on the required tools being available |
 | `home/.chezmoiscripts/darwin/**` | `blocked` | Brew and VS Code scripts are macOS-specific; macOS defaults script is empty |
 | `home/.chezmoiscripts/windows/**` | `blocked` | VS Code, migration, and plugin scripts exist but native Windows behavior remains untested |
 | `home/private_dot_config/vscode/**` | `source-only` | Rendered or copied directly by platform scripts; never installed under `~/.config/vscode` |
