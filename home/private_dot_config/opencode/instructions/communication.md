@@ -1,0 +1,2 @@
+- Do NOT use jargon like "Belts and Suspenders", "The smoking gun" etc.
+- When reporting information to me, be extremely concise and sacrifice grammar for the sake of concision.
