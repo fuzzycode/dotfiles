@@ -20,6 +20,13 @@ border_symbol = "│"
 border_style = { fg = "#56526e" }
 syntect_theme = ""
 
+[git]
+modified = { fg = "#f6c177" }
+added = { fg = "#9ccfd8" }
+untracked = { fg = "#c4a7e7" }
+deleted = { fg = "#eb6f92" }
+updated = { fg = "#ea9a97" }
+
 [tabs]
 active = { fg = "#e0def4", bg = "#3e8fb0", bold = true }
 inactive = { fg = "#3e8fb0", bg = "#e0def4" }

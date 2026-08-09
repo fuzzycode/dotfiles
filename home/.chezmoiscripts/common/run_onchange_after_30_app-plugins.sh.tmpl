@@ -4,6 +4,7 @@
 set -eu
 
 # Plugin manifest: {{ include (joinPath .chezmoi.sourceDir ".chezmoidata" "plugins.yaml") | sha256sum }}
+# Yazi package manifest: {{ include (joinPath .chezmoi.sourceDir "private_dot_config" "yazi" "package.toml") | sha256sum }}
 
 # Plugin installers are intentionally install-only: upgrades and removals stay explicit.
 
@@ -20,6 +21,12 @@ if command -v gh >/dev/null 2>&1; then
     if ! gh {{ .command }} --version >/dev/null 2>&1; then
         gh extension install "{{ .repository }}" --pin "{{ .version }}"
     fi
+fi
+{{- end }}
+
+{{- if .plugins.yazi }}
+if command -v ya >/dev/null 2>&1; then
+    ya pkg install
 fi
 {{- end }}
 

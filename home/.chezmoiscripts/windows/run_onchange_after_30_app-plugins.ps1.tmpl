@@ -1,5 +1,6 @@
 {{- if eq .chezmoi.os "windows" -}}
 # Plugin manifest: {{ include (joinPath .chezmoi.sourceDir ".chezmoidata" "plugins.yaml") | sha256sum }}
+# Yazi package manifest: {{ include (joinPath .chezmoi.sourceDir "private_dot_config" "yazi" "package.toml") | sha256sum }}
 
 $ErrorActionPreference = "Stop"
 
@@ -25,6 +26,12 @@ if (Get-Command gh -ErrorAction SilentlyContinue) {
     if ($LASTEXITCODE -ne 0) {
         & gh extension install "{{ .repository }}" --pin "{{ .version }}"
     }
+}
+{{- end }}
+
+{{- if .plugins.yazi }}
+if (Get-Command ya -ErrorAction SilentlyContinue) {
+    ya pkg install
 }
 {{- end }}
 

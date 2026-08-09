@@ -17,3 +17,5 @@ plugins:
     - command: enhance
       repository: dlvhdr/gh-enhance
       version: v0.7.0
+  yazi:
+    - package: yazi-rs/plugins:git
