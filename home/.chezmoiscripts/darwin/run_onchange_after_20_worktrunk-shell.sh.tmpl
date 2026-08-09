@@ -1,0 +1,11 @@
+#!/bin/bash
+
+set -eufo pipefail
+
+if command -v brew >/dev/null 2>&1; then
+    eval "$(brew shellenv)"
+fi
+
+if command -v wt >/dev/null 2>&1; then
+    wt config shell install --yes
+fi
