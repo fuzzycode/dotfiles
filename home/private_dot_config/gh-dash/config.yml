@@ -108,6 +108,20 @@ theme:
     table:
       showSeparator: true
       compact: false
+  colors:
+    text:
+      primary: "#e0def4"
+      secondary: "#908caa"
+      inverted: "#232136"
+      faint: "#6e6a86"
+      warning: "#eb6f92"
+      success: "#9ccfd8"
+    background:
+      selected: "#2a273f"
+    border:
+      primary: "#c4a7e7"
+      secondary: "#393552"
+      faint: "#2a273f"
 pager:
   diff: diffnav
 confirmQuit: true
