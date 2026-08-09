@@ -1,7 +1,5 @@
 plugins:
   herdr:
-    - repository: cloudmanic/herdr-plus
-      ref: a9aca9da3ca6d7406f3d878a1df1c1b9775e2723
     - repository: ezcorp-org/herdr-git-status
       ref: d0c765c881a79ce0a0155480bf2ade039b133ee0
     - repository: sendhil/herdr-command-palette
