@@ -20,6 +20,14 @@ if [[ -d "$XDG_BIN_HOME" ]]; then
   export PATH="$XDG_BIN_HOME:$PATH"
 fi
 
+if [[ "$OSTYPE" == darwin* ]]; then
+  for brew_bin in /opt/homebrew/bin /usr/local/bin /opt/homebrew/opt/llvm/bin /usr/local/opt/llvm/bin; do
+    if [[ -d "$brew_bin" ]]; then
+      export PATH="$brew_bin:$PATH"
+    fi
+  done
+fi
+
 export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
 export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME/npm/config/npm-init.js"

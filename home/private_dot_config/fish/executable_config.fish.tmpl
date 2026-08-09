@@ -33,7 +33,7 @@ set -Ux fisher_path $XDG_DATA_HOME/fish
 
 {{ if eq .chezmoi.os "darwin" }}
 # Add Homebrew directories to PATH when available.
-for brew_bin in /opt/homebrew/bin /usr/local/bin
+for brew_bin in /opt/homebrew/bin /usr/local/bin /opt/homebrew/opt/llvm/bin /usr/local/opt/llvm/bin
     if test -d "$brew_bin"
         fish_add_path "$brew_bin"
     end
