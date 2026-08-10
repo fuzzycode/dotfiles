@@ -149,6 +149,14 @@ type = "plugin_action"
 command = "sessionizer.open"
 description = "Open project picker"
 
+{{ if ne .chezmoi.os "windows" -}}
+[[keys.command]]
+key = "prefix+shift+g"
+type = "plugin_action"
+command = "worktrunk.open"
+description = "Switch or create a Worktrunk worktree"
+{{ end }}
+
 # Legacy indexed shortcut config is still parsed for compatibility.
 # Prefer switch_tab, switch_workspace, and focus_agent for new configs.
 # [keys.indexed]

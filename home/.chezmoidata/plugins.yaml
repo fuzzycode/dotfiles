@@ -8,6 +8,9 @@ plugins:
       ref: 003785258f516b100370b3dd97688cf96c8679b5
     - repository: dot/herdr-terminal-notifier
       ref: 90f9a2cd9732884c665ef0e64a4aef669a59b789
+  herdr_unix:
+    - repository: devashish2203/herdr-worktrunk
+      ref: a3107ca566bafcd463bc138007a0c01051970784
   gh:
     - command: dash
       repository: dlvhdr/gh-dash
