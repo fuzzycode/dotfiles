@@ -4,6 +4,10 @@
     "clang-format": {
       "command": ["clang-format", "--assume-filename", "$FILE"],
       "extensions": [".c", ".cpp", ".h", ".hpp", ".ino"]
+    },
+    "prettier": {
+      "command": ["prettier", "--stdin-filepath", "$FILE"],
+      "extensions": [".css", ".html", ".js", ".jsx", ".json", ".jsonc", ".md", ".mdx", ".scss", ".ts", ".tsx", ".yaml", ".yml"]
     }
   },
   "lsp": true,
