@@ -5,9 +5,10 @@ This checklist tracks the migration of user-owned configuration from
 It is intentionally incremental: complete and validate one item before moving
 to the next.
 
-The public chezmoi repository manages only portable OpenCode baseline defaults.
-The remaining OpenCode tree stays local until a stable private repository model
-is chosen.
+The public chezmoi repository manages portable OpenCode baseline defaults and
+the install policy for repository-backed skills. `npx skills` owns those
+installed skill contents. The remaining OpenCode tree stays local until a
+stable private repository model is chosen.
 
 ## End State
 

@@ -1,0 +1,13 @@
+{{- if eq .chezmoi.os "windows" -}}
+# Skill manifest: {{ include (joinPath .chezmoi.sourceDir ".chezmoidata" "skills.yaml") | sha256sum }}
+
+$ErrorActionPreference = "Stop"
+
+# Skill installation is intentionally install-only: updates and removals stay explicit.
+if (Get-Command npx -ErrorAction SilentlyContinue) {
+{{- range .skills.npx }}
+    npx --yes skills add "{{ .source }}" --skill "{{ .skill }}" --global --agent opencode --yes
+{{- end }}
+}
+
+{{- end -}}

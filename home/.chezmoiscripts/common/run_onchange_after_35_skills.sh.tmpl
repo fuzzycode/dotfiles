@@ -1,0 +1,15 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/sh
+
+set -eu
+
+# Skill manifest: {{ include (joinPath .chezmoi.sourceDir ".chezmoidata" "skills.yaml") | sha256sum }}
+
+# Skill installation is intentionally install-only: updates and removals stay explicit.
+if command -v npx >/dev/null 2>&1; then
+{{- range .skills.npx }}
+    npx --yes skills add "{{ .source }}" --skill "{{ .skill }}" --global --agent opencode --yes
+{{- end }}
+fi
+
+{{- end -}}

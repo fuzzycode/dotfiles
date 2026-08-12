@@ -91,9 +91,18 @@ managed by chezmoi:
 ~/.config/opencode/
 ```
 
-The public repository manages only `opencode.json` and `tui.json`, containing
+The public repository manages `opencode.json` and `tui.json`, containing
 portable formatter/LSP defaults, the shared theme, and the hidden scrollbar
-preference. Chezmoi does not manage the remaining OpenCode files.
+preference. It also manages the install policy for repository-backed skills via
+`home/.chezmoidata/skills.yaml`; `npx skills` owns the installed skill contents.
+Chezmoi does not manage the remaining OpenCode files or local/work-specific
+skill installations.
+
+The managed skill hook installs the listed skills globally for OpenCode with
+`npx skills`. It is install-only: update or remove skills explicitly with the
+`npx skills` CLI. Add public personal skills to the manifest once their
+repository exists; install machine-local or work-specific skills manually
+instead.
 
 Do not move the remaining OpenCode directory into `dotfiles-work` or the public
 repository. Migrate selectively rather than copying the directory wholesale:

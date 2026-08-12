@@ -19,7 +19,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | Git helper scripts | Retired | `retire` | Removed from the legacy repository; `git-amend` was replaced by a native Git alias and remaining helpers were obsolete, destructive, or redundant |
 | Work configuration | Private manually managed overlay repository | `local-only` | Baseline loads `~/.config/dotfiles-work` only for the `work` profile; checkout and updates remain manual |
 | OpenCode configuration | Chezmoi baseline plus local `~/.config/opencode` content | `managed` | Portable runtime and TUI defaults are managed; instructions, permissions, extensions, and generated state remain local-only |
-| Personal AI configuration | Managed OpenCode baseline plus local `~/.config/opencode` content | `planned` | Revisit a private repository for reusable skills and workflows; leave state, dependencies, and host-specific data local |
+| Personal AI configuration | Managed OpenCode baseline plus npx-managed repository-backed skills and local `~/.config/opencode` content | `planned` | Add reusable public skills to the manifest; leave machine-local and work-specific skills, state, dependencies, and host-specific data local |
 | Copilot to OpenCode migration | `~/.copilot` user configuration | `planned` | Migrate skills, instructions, settings, and permissions one item at a time; leave runtime data until Copilot is retired |
 | XDG state migration | Home-directory state and tool caches | `managed` | Safe migrations are complete; remaining tool-specific state has explicit local-only retention or cleanup decisions |
 

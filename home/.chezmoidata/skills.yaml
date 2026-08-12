@@ -1,0 +1,16 @@
+# Repository-backed skills installed globally by npx skills.
+# Local and work-specific skills are intentionally installed manually.
+skills:
+  npx:
+    - source: ast-grep/agent-skill
+      skill: ast-grep
+    - source: ast-grep/agent-skill
+      skill: ast-grep-outline
+    - source: github/awesome-copilot
+      skill: conventional-commit
+    - source: herdrdev/herdr
+      skill: herdr
+    - source: andrewchng/herdr-sessionizer
+      skill: sessionizer-layout-editor
+    - source: kepano/obsidian-skills
+      skill: "*"

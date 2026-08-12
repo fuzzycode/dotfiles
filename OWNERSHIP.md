@@ -11,7 +11,7 @@ This repository is the active chezmoi source state for the dotfiles setup.
 - The machine profile is stored in local chezmoi data as `profile = "personal"` or `profile = "work"`.
 - `CONFIGURATION-LAYERS.md` is the authoritative contract for the private work and machine-local overlays.
 - `AI-CONFIG-MIGRATION.md` is the authoritative checklist for moving user-owned AI configuration from `~/.copilot` to local OpenCode configuration.
-- The public baseline owns only portable OpenCode defaults under `~/.config/opencode/opencode.json` and `~/.config/opencode/tui.json`; local OpenCode instructions, permissions, agents, commands, skills, plugins, providers, and MCP definitions remain unmanaged.
+- The public baseline owns portable OpenCode defaults under `~/.config/opencode/opencode.json` and `~/.config/opencode/tui.json`, plus the install policy for repository-backed skills in `home/.chezmoidata/skills.yaml`; `npx skills` owns the installed skill contents, while local/work-specific skills remain unmanaged.
 - Home-directory state migration is tracked in `MIGRATION-INVENTORY.md`; generated state and tool caches must not be moved or managed generically without tool-specific validation.
 
 ## Change Rules
@@ -68,6 +68,7 @@ These files are tracked by chezmoi but are not ordinary destination files:
 - `home/.chezmoiexternal.toml`
 - `home/.chezmoiscripts/**`
 - `home/.chezmoidata/plugins.yaml`
+- `home/.chezmoidata/skills.yaml`
 - `home/.chezmoitemplates/**`
 - `home/private_dot_config/vscode/**`
 - `home/workspace/.keep`
