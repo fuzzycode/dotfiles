@@ -7,3 +7,7 @@ group = "git"
 url = "*/"
 run = "git"
 group = "git"
+
+[preview]
+max_width = 1200
+max_height = 900
