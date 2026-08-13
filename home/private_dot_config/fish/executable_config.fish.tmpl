@@ -134,9 +134,13 @@ end
 set -x PLATFORMIO_CORE_DIR $XDG_DATA_HOME/platformio
 set -x CARGO_HOME $XDG_DATA_HOME/cargo
 set -x ZDOTDIR $XDG_CONFIG_HOME/zsh
-set -x _Z_DATA $XDG_DATA_HOME/z
+set -x _ZO_DATA_DIR $XDG_DATA_HOME/zoxide
 set -x RUSTUP_HOME $XDG_DATA_HOME/rustup
 
+# Initialize zoxide's Fish integration when installed.
+if type -q zoxide
+    zoxide init fish | source
+end
 
 # Load fzf configuration when installed.
 if test -f "$XDG_CONFIG_HOME/fish/fzf.fish"
