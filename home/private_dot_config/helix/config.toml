@@ -28,6 +28,7 @@ right = [
   "spacer",
   "diagnostics",
   "position",
+  "position-percentage",
   "file-encoding",
   "file-line-ending",
   "file-type"
