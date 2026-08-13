@@ -1,0 +1,27 @@
+#!/bin/sh
+
+set -eu
+
+# Update every npm-installed OpenCode plugin declared in opencode.json.
+#
+# OpenCode does not provide an "update all plugins" command. Keep the plugin
+# list in opencode.json as the single source of truth and update each registry
+# plugin here. Local file:// plugins are managed by chezmoi and are skipped.
+
+config_file="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/opencode.json"
+
+if ! command -v jq >/dev/null 2>&1; then
+    printf '%s\n' "update-opencode-plugins: jq is required" >&2
+    exit 1
+fi
+
+if [ ! -f "$config_file" ]; then
+    printf '%s\n' "update-opencode-plugins: config not found: $config_file" >&2
+    exit 1
+fi
+
+jq -r '.plugin[]? | select(startswith("file://") | not) | sub("@[^@/]+$"; "")' "$config_file" |
+while IFS= read -r plugin; do
+    [ -n "$plugin" ] || continue
+    opencode plugin "$plugin@latest" --global --force
+done

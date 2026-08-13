@@ -16,7 +16,7 @@
 # Run `sudo -v` to cache credentials at the start of the run
 # This avoids a blocking password prompt in the middle of an unattended run
 # (default: false)
-# pre_sudo = false
+pre_sudo = true
 
 # Periodically runs `sudo -n -v` or `please -w` to avoid password re-prompts during updates (default: false)
 # WARNING: This is a potential security risk; if you walk away from the computer while topgrade is running,
@@ -28,10 +28,10 @@
 # sudo_command = "sudo"
 
 # Disable specific steps - same options as the command line flag
-# disable = ["system", "emacs"]
+disable = ["emacs", "firmware"]
 
 # Run these steps before all others
-# first = ["chezmoi"]
+first = ["chezmoi"]
 
 # Run these steps after all others
 # last = ["system"]
@@ -90,7 +90,7 @@
 
 # When to send a notification at the end of a run
 # (default: "always", allowed values: "always", "never", "on_failure")
-# notify_end = "on_failure"
+notify_end = "on_failure"
 
 # Deprecated: use `notify_end = "never"` instead (default: false)
 # skip_notify = true
@@ -139,6 +139,9 @@
 [commands]
 # "Python Environment" = "~/dev/.env/bin/pip install -i https://pypi.python.org/simple -U --upgrade-strategy eager jupyter"
 # "Custom command using interactive shell (unix)" = "-i vim_upgrade"
+"Herdr plugins" = "herdr update"
+"OpenCode plugins" = "update-opencode-plugins"
+"CodeGraph" = "codegraph upgrade"
 
 
 [python]
