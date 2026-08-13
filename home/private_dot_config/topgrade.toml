@@ -142,6 +142,9 @@ notify_end = "on_failure"
 "Herdr plugins" = "herdr update"
 "OpenCode plugins" = "update-opencode-plugins"
 "CodeGraph" = "codegraph upgrade"
+"uv tools" = "command -v uv >/dev/null 2>&1 && uv tool upgrade --all || true"
+"PlatformIO packages" = "command -v platformio >/dev/null 2>&1 && platformio pkg update --global || true"
+"Arduino CLI packages" = "command -v arduino-cli >/dev/null 2>&1 && arduino-cli update-index && arduino-cli upgrade || true"
 
 
 [python]
