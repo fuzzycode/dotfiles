@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -eu
+
+# Upgrade regular tools, then remove exact-version pins from all pinned tools.
+uv tool upgrade --all
+
+uv tool list --show-version-specifiers |
+    awk '$3 == "[required:" && $4 ~ /^==/ { print $1 "@latest" }' |
+    while IFS= read -r package; do
+        [ -n "$package" ] || continue
+        uv tool install --force "$package"
+    done

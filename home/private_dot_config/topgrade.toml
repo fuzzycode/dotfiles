@@ -28,7 +28,7 @@ pre_sudo = true
 # sudo_command = "sudo"
 
 # Disable specific steps - same options as the command line flag
-disable = ["emacs", "firmware", "raco"]
+disable = ["emacs", "firmware", "raco", "system", "helix", "yazi"]
 
 # Run these steps before all others
 first = ["chezmoi"]
@@ -140,11 +140,10 @@ notify_end = "on_failure"
 # "Python Environment" = "~/dev/.env/bin/pip install -i https://pypi.python.org/simple -U --upgrade-strategy eager jupyter"
 # "Custom command using interactive shell (unix)" = "-i vim_upgrade"
 "Herdr plugins" = "command -v herdr >/dev/null 2>&1 && herdr update || true"
-"OpenCode plugins" = "command -v update-opencode-plugins >/dev/null 2>&1 && update-opencode-plugins || true"
 "CodeGraph" = "command -v codegraph >/dev/null 2>&1 && codegraph upgrade || true"
-"uv tools" = "command -v uv >/dev/null 2>&1 && uv tool upgrade --all || true"
+"uv tools" = "command -v update-uv-tools >/dev/null 2>&1 && update-uv-tools || true"
 "PlatformIO packages" = "command -v platformio >/dev/null 2>&1 && platformio pkg update --global || true"
-"Arduino CLI packages" = "command -v arduino-cli >/dev/null 2>&1 && arduino-cli update-index && arduino-cli upgrade || true"
+"Arduino CLI packages" = "command -v arduino-cli >/dev/null 2>&1 && arduino-cli update && arduino-cli upgrade || true"
 
 
 [python]
