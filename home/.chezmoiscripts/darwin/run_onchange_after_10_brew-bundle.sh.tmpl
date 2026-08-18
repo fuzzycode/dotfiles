@@ -1,8 +1,9 @@
 {{- if lookPath "brew" -}}
 #!/bin/bash
 
-# Ensure this script runs on Brewfile changes by including a hash of its file contents:
-# Brewfile: {{ include (joinPath .xdgConfigDir "homebrew" "Brewfile") | sha256sum }}
+# Ensure this script runs when the rendered Brewfile can change.
+# profile: {{ .profile }}
+# Brewfile.tmpl: {{ include (joinPath .chezmoi.sourceDir "private_dot_config" "homebrew" "Brewfile.tmpl") | sha256sum }}
 
 eval "$(brew shellenv)"
 brew bundle --file "{{ (joinPath .xdgConfigDir "homebrew" "Brewfile") }}"
