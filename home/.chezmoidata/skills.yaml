@@ -10,7 +10,5 @@ skills:
       skill: conventional-commit
     - source: herdrdev/herdr
       skill: herdr
-    - source: andrewchng/herdr-sessionizer
-      skill: sessionizer-layout-editor
     - source: kepano/obsidian-skills
       skill: "*"

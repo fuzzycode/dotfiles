@@ -4,8 +4,6 @@ plugins:
       ref: d0c765c881a79ce0a0155480bf2ade039b133ee0
     - repository: sendhil/herdr-command-palette
       ref: cf5321804ca1653a1d96443b093da6af6a30275c
-    - repository: andrewchng/herdr-sessionizer
-      ref: 003785258f516b100370b3dd97688cf96c8679b5
     - repository: dot/herdr-terminal-notifier
       ref: 90f9a2cd9732884c665ef0e64a4aef669a59b789
   herdr_unix:
