@@ -6,3 +6,4 @@
 .zshenv
 {{ end }}
 .config/vscode/**
+.config/tmux/sesh-project-roots.txt

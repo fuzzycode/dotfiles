@@ -1,0 +1,54 @@
+set-option -g default-terminal 'screen-256color'
+set-option -g terminal-overrides ',xterm-256color:RGB'
+
+set -g prefix ^S
+set -g base-index 1
+{{ if lookPath "fish" -}}
+set -g default-shell {{ lookPath "fish" | quote }}
+{{ end -}}
+set -g renumber-windows on
+set -g set-clipboard on
+set -g status-position top
+set -g status-interval 3
+set -g mouse on
+set -g detach-on-destroy off
+set -g pane-border-status off
+set -g allow-set-title off
+set -g pane-border-format "#{?@pane_title_explicit,#{pane_title},}"
+set-hook -g window-layout-changed 'run-shell "~/.config/tmux/scripts/update-pane-border-status.sh #{hook_window}"'
+run-shell 'tmux list-windows -a -F "#{window_id}" | while read -r window_id; do ~/.config/tmux/scripts/update-pane-border-status.sh "$window_id"; done'
+set -g history-limit 1000000
+
+bind r source-file ~/.config/tmux/tmux.conf \; display-message "tmux.conf reloaded"
+
+bind -n C-Left previous-window
+bind -n C-Right next-window
+bind t new-window -c "#{pane_current_path}"
+bind x if-shell -F '#{==:#{window_panes},1}' 'kill-window' 'kill-pane'
+bind X kill-window
+bind - split-window -v -c "#{pane_current_path}"
+bind v split-window -h -c "#{pane_current_path}"
+bind s run-shell "~/.config/tmux/scripts/sesh-picker.sh"
+bind L run-shell "sesh last"
+bind P command-prompt -p "Pane title (blank clears)" "select-pane -T '%%' \; if-shell -F '#{==:%%,}' 'set -up -t #{pane_id} @pane_title_explicit' 'set -p -t #{pane_id} @pane_title_explicit 1' \; run-shell '~/.config/tmux/scripts/update-pane-border-status.sh #{window_id}'"
+
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/tmux-sensible'
+set -g @plugin 'tmux-plugins/tmux-resurrect'
+set -g @plugin 'tmux-plugins/tmux-continuum'
+set -g @plugin 'christoomey/vim-tmux-navigator'
+set -g @plugin 'tmux-plugins/tmux-yank'
+set -g @plugin 'tmux-plugins/tmux-prefix-highlight'
+set -g @plugin 'fcsonline/tmux-thumbs'
+
+set -g @plugin 'rose-pine/tmux'
+set -g @rose_pine_variant 'moon'
+set -g @rose_pine_status_right_append_section '#{prefix_highlight}'
+set -g @prefix_highlight_fg '#232136'
+set -g @prefix_highlight_bg '#f6c177'
+
+run '~/.config/tmux/plugins/tpm/tpm'
+
+setw -g window-status-format "#I:#W"
+setw -g window-status-current-format "#I:#W"
+setw -g window-status-current-style "fg=#f6c177,bg=#232136,underscore"
