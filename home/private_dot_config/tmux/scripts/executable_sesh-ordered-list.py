@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from collections.abc import Iterable
@@ -86,12 +87,18 @@ def load_project_roots() -> list[Path]:
     return roots
 
 
+def is_git_repo(path: Path) -> bool:
+    return (path / ".git").is_dir() or (path / ".git").is_file()
+
+
 def find_projects_under(root: Path) -> list[str]:
     projects: list[str] = []
-    for current in sorted(root.rglob(".git"), key=lambda path: str(path).lower()):
-        project = current.parent
-        if project.is_dir():
-            projects.append(tilde(project))
+    for current, dirs, _files in os.walk(root, topdown=True, followlinks=False):
+        current_path = Path(current)
+        dirs.sort(key=str.lower)
+        if is_git_repo(current_path):
+            projects.append(tilde(current_path))
+            dirs[:] = []
     return projects
 
 
