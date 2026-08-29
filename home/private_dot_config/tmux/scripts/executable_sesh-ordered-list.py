@@ -16,11 +16,13 @@ PROJECT_ROOTS_FILE = TMUX_DIR / "sesh-project-roots.txt"
 RESET = "\033[0m"
 COLORS = {
     "session": "\033[38;2;196;167;231m",  # iris
+    "window": "\033[38;2;196;167;231m",   # iris
     "zoxide": "\033[38;2;156;207;216m",   # foam
     "project": "\033[38;2;246;193;119m",  # gold
 }
 ICONS = {
     "session": "",
+    "window": "",
     "zoxide": "",
     "project": "",
 }
@@ -53,7 +55,15 @@ def format_display(kind: str, value: str) -> str:
     return f"{COLORS[kind]}{ICONS[kind]}{RESET} {value}"
 
 
-def add(target: str, kind: str, seen: set[str], items: list[tuple[str, str, str]]) -> None:
+def add(
+    target: str,
+    kind: str,
+    seen: set[str],
+    items: list[tuple[str, str, str, str]],
+    *,
+    display: str | None = None,
+    preview: str | None = None,
+) -> None:
     target = target.strip()
     if not target:
         return
@@ -61,7 +71,9 @@ def add(target: str, kind: str, seen: set[str], items: list[tuple[str, str, str]
     if key in seen:
         return
     seen.add(key)
-    items.append((format_display(kind, target), target, kind))
+    shown = display or target
+    preview_target = (preview or target).strip() or target
+    items.append((format_display(kind, shown), target, kind, preview_target))
 
 
 def project_root_candidates() -> list[str]:
@@ -109,24 +121,53 @@ def project_dirs() -> list[str]:
     return projects
 
 
+def tmux_windows() -> list[tuple[str, str, str]]:
+    windows: list[tuple[str, str, str]] = []
+    lines = run(
+        "tmux",
+        "list-windows",
+        "-F",
+        "#{window_id}\t#{window_index}\t#{window_name}\t#{pane_current_path}\t#{window_active}",
+    )
+    for line in lines:
+        parts = line.split("\t")
+        if len(parts) != 5:
+            continue
+        window_id, index, name, path, active = parts
+        path_display = tilde(path) if path else ""
+        label = f"{index}:{name}"
+        if active == "1":
+            label += " •"
+        if path_display:
+            label += f"  {path_display}"
+        windows.append((window_id, label, path_display or "~"))
+    return windows
+
+
 def zoxide_dirs() -> list[str]:
     return [tilde(path) for path in run("zoxide", "query", "-l")]
 
 
-def print_items(rows: Iterable[tuple[str, str, str]]) -> None:
-    for display, target, kind in rows:
-        print(f"{display}\t{target}\t{kind}")
+def print_items(rows: Iterable[tuple[str, str, str, str]]) -> None:
+    for display, target, kind, preview in rows:
+        print(f"{display}\t{target}\t{kind}\t{preview}")
 
 
 if MODE == "has-projects":
     raise SystemExit(0 if load_project_roots() else 1)
 
+if MODE == "has-windows":
+    raise SystemExit(0 if tmux_windows() else 1)
+
 seen: set[str] = set()
-items: list[tuple[str, str, str]] = []
+items: list[tuple[str, str, str, str]] = []
 
 if MODE == "sessions":
     for session in run("sesh", "list", "-t"):
         add(session, "session", seen, items)
+elif MODE == "windows":
+    for window_id, label, preview in tmux_windows():
+        add(window_id, "window", seen, items, display=label, preview=preview)
 elif MODE == "zoxide":
     for path in zoxide_dirs():
         add(path, "zoxide", seen, items)

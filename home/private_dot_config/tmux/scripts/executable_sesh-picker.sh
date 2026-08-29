@@ -5,15 +5,23 @@ script_dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 picker_data="$script_dir/sesh-ordered-list.py"
 
 prompt_sessions='  '
+prompt_windows='  '
 prompt_zoxide='  '
 prompt_projects='  '
 
-header='  ^s sessions   ^f zoxide'
+header='  ^s sessions'
 binds=(
   --bind 'tab:down,btab:up'
   --bind "ctrl-s:change-prompt($prompt_sessions)+reload($picker_data sessions)"
-  --bind "ctrl-f:change-prompt($prompt_zoxide)+reload($picker_data zoxide)"
 )
+
+if "$picker_data" has-windows >/dev/null 2>&1; then
+  header+="   ^w windows"
+  binds+=(--bind "ctrl-w:change-prompt($prompt_windows)+reload($picker_data windows)")
+fi
+
+header+="   ^f zoxide"
+binds+=(--bind "ctrl-f:change-prompt($prompt_zoxide)+reload($picker_data zoxide)")
 
 if "$picker_data" has-projects >/dev/null 2>&1; then
   header+="   ^p projects"
@@ -38,7 +46,7 @@ selection="$("$picker_data" sessions | fzf-tmux -p 80%,70% --no-sort --ansi \
   --color 'header:#6e6a86,border:#393552,label:#c4a7e7,query:#e0def4' \
   "${binds[@]}" \
   --preview-window 'right:55%' \
-  --preview 'sesh preview {2}'
+  --preview 'sesh preview {4}'
 )"
 status=$?
 set -e
@@ -51,4 +59,13 @@ esac
 
 [ -n "$selection" ] || exit 0
 target="$(printf '%s\n' "$selection" | cut -f2)"
-exec sesh connect "$target"
+kind="$(printf '%s\n' "$selection" | cut -f3)"
+
+case "$kind" in
+  window)
+    tmux select-window -t "$target"
+    ;;
+  *)
+    exec sesh connect "$target"
+    ;;
+esac
