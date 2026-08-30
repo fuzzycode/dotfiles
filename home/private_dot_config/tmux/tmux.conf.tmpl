@@ -50,6 +50,7 @@ set -g @plugin 'fcsonline/tmux-thumbs'
 
 set -g @plugin 'rose-pine/tmux'
 set -g @rose_pine_variant 'moon'
+set -g @rose_pine_status_right_prepend_section '#(~/.config/tmux/scripts/gitmux-status.sh "#{pane_current_path}")'
 set -g @rose_pine_status_right_append_section '#{prefix_highlight}'
 set -g @prefix_highlight_fg '#232136'
 set -g @prefix_highlight_bg '#f6c177'

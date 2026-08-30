@@ -1,0 +1,37 @@
+tmux:
+  symbols:
+    branch: " "
+    hashprefix: "@"
+    ahead: "⇡"
+    behind: "⇣"
+    staged: "● "
+    conflict: "✕ "
+    modified: "✚ "
+    untracked: "… "
+    stashed: "⚑ "
+    clean: "✔"
+    insertions: " "
+    deletions: " "
+  styles:
+    clear: '#[fg=default]'
+    state: '#[fg=#eb6f92,bold]'
+    branch: '#[fg=#9ccfd8,bold]'
+    remote: '#[fg=#6e6a86]'
+    divergence: '#[fg=#f6c177,bold]'
+    staged: '#[fg=#3e8fb0,bold]'
+    conflict: '#[fg=#eb6f92,bold]'
+    modified: '#[fg=#ea9a97,bold]'
+    untracked: '#[fg=#c4a7e7,bold]'
+    stashed: '#[fg=#9ccfd8,bold]'
+    clean: '#[fg=#9ccfd8,bold]'
+    insertions: '#[fg=#9ccfd8]'
+    deletions: '#[fg=#ea9a97]'
+  layout: [branch, " ", flags]
+  options:
+    branch_max_len: 32
+    branch_trim: center
+    ellipsis: "…"
+    hide_clean: true
+    swap_divergence: false
+    divergence_space: true
+    flags_without_count: false
