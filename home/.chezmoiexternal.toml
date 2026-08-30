@@ -4,3 +4,7 @@
 [".config/doom"]
     type = "git-repo"
     url = "https://github.com/fuzzycode/doom.d.git"
+
+[".config/tmux/plugins/tpm"]
+    type = "git-repo"
+    url = "https://github.com/tmux-plugins/tpm.git"
