@@ -147,6 +147,13 @@ if test -f "$XDG_CONFIG_HOME/fish/fzf.fish"
     source "$XDG_CONFIG_HOME/fish/fzf.fish"
 end
 
+# Initialize Atuin after other interactive bindings are loaded.
+if status is-interactive
+    if type -q atuin
+        atuin init fish --disable-ctrl-r | source
+    end
+end
+
 function _copilot_with_permissions
     set -l args \
         --allow-tool 'shell(mkdir)' \

@@ -14,6 +14,11 @@ if [[ -o interactive ]]; then
       eval "$(starship init zsh)"
     fi
 
+    # Initialize Atuin history search when installed.
+    if (( $+commands[atuin] )); then
+      eval "$(atuin init zsh)"
+    fi
+
     # Initialize zoxide so `cd` and `ci` use zoxide jumping.
     if (( $+commands[zoxide] )); then
       eval "$(zoxide init zsh --cmd cd)"
