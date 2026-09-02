@@ -13,6 +13,12 @@ if [[ -o interactive ]]; then
     if (( $+commands[starship] )); then
       eval "$(starship init zsh)"
     fi
+
+    # Initialize zoxide so `cd` and `ci` use zoxide jumping.
+    if (( $+commands[zoxide] )); then
+      eval "$(zoxide init zsh --cmd cd)"
+      alias ci='cdi'
+    fi
 fi
 
 # You may need to manually set your language environment

@@ -32,6 +32,7 @@ export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
 export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME/npm/config/npm-init.js"
 export ASPELL_CONF="home-dir $XDG_DATA_HOME/aspell; personal .aspell.en.pws; repl .aspell.en.prepl"
+export _ZO_DATA_DIR="$XDG_DATA_HOME/zoxide"
 {{ if not (stat (joinPath .chezmoi.homeDir ".gnupg")) }}
 if [[ -z "${GNUPGHOME:-}" ]]; then
   export GNUPGHOME="$XDG_DATA_HOME/gnupg"

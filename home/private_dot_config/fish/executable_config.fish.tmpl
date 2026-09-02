@@ -96,7 +96,6 @@ if status is-interactive
     alias cc 'clear; copilot'
     alias cop '_copilot_with_permissions'
     alias ca 'chezmoi apply '
-    alias ci 'chezmoi diff '
 
     if type -q opencode
         alias oo 'opencode '
@@ -139,7 +138,8 @@ set -x RUSTUP_HOME $XDG_DATA_HOME/rustup
 
 # Initialize zoxide's Fish integration when installed.
 if type -q zoxide
-    zoxide init fish | source
+    zoxide init fish --cmd cd | source
+    alias ci 'cdi '
 end
 
 # Load fzf configuration when installed.
