@@ -150,7 +150,7 @@ end
 # Initialize Atuin after other interactive bindings are loaded.
 if status is-interactive
     if type -q atuin
-        atuin init fish --disable-ctrl-r | source
+        atuin init fish | source
     end
 end
 

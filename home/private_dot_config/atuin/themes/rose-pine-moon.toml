@@ -1,0 +1,11 @@
+[theme]
+name = "rose-pine-moon"
+
+[colors]
+Base = "thistle"
+Guidance = "mediumturquoise"
+Important = "mediumpurple"
+Annotation = "lightslategray"
+AlertInfo = "steelblue"
+AlertWarn = "sandybrown"
+AlertError = "palevioletred"
