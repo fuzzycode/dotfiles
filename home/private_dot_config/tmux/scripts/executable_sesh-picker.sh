@@ -9,23 +9,58 @@ prompt_windows='  '
 prompt_zoxide='  '
 prompt_projects='  '
 
-header='  ^s sessions'
+active_style=$'\033[1;38;2;246;193;119m'
+inactive_style=$'\033[38;2;110;106;134m'
+reset_style=$'\033[0m'
+
+has_windows=false
+has_projects=false
+"$picker_data" has-windows >/dev/null 2>&1 && has_windows=true
+"$picker_data" has-projects >/dev/null 2>&1 && has_projects=true
+
+filter_header() {
+  local active="$1"
+  local filter key label style
+  local header=''
+
+  for filter in sessions windows zoxide projects; do
+    case "$filter" in
+      windows) $has_windows || continue ;;
+      projects) $has_projects || continue ;;
+    esac
+
+    case "$filter" in
+      sessions) key='^s'; label='sessions' ;;
+      windows) key='^w'; label='windows' ;;
+      zoxide) key='^f'; label='zoxide' ;;
+      projects) key='^p'; label='projects' ;;
+    esac
+
+    style="$inactive_style"
+    [ "$filter" = "$active" ] && style="$active_style"
+    header+="  ${style}${key} ${label}${reset_style} "
+  done
+
+  printf '%s' "$header"
+}
+
+header_sessions="$(filter_header sessions)"
+header_windows="$(filter_header windows)"
+header_zoxide="$(filter_header zoxide)"
+header_projects="$(filter_header projects)"
+
 binds=(
   --bind 'tab:down,btab:up'
-  --bind "ctrl-s:change-prompt($prompt_sessions)+reload($picker_data sessions)"
+  --bind "ctrl-s:change-prompt($prompt_sessions)+change-header($header_sessions)+reload($picker_data sessions)"
+  --bind "ctrl-f:change-prompt($prompt_zoxide)+change-header($header_zoxide)+reload($picker_data zoxide)"
 )
 
-if "$picker_data" has-windows >/dev/null 2>&1; then
-  header+="   ^w windows"
-  binds+=(--bind "ctrl-w:change-prompt($prompt_windows)+reload($picker_data windows)")
+if $has_windows; then
+  binds+=(--bind "ctrl-w:change-prompt($prompt_windows)+change-header($header_windows)+reload($picker_data windows)")
 fi
 
-header+="   ^f zoxide"
-binds+=(--bind "ctrl-f:change-prompt($prompt_zoxide)+reload($picker_data zoxide)")
-
-if "$picker_data" has-projects >/dev/null 2>&1; then
-  header+="   ^p projects"
-  binds+=(--bind "ctrl-p:change-prompt($prompt_projects)+reload($picker_data projects)")
+if $has_projects; then
+  binds+=(--bind "ctrl-p:change-prompt($prompt_projects)+change-header($header_projects)+reload($picker_data projects)")
 fi
 
 old_stty="$(stty -g < /dev/tty 2>/dev/null || true)"
@@ -40,7 +75,7 @@ selection="$("$picker_data" sessions | fzf-tmux -p 80%,70% --no-sort --ansi \
   --with-nth 1 \
   --border-label ' sesh ' \
   --prompt "$prompt_sessions" \
-  --header "$header" \
+  --header "$header_sessions" \
   --color 'fg:#e0def4,bg:#232136,hl:#ea9a97,fg+:#e0def4,bg+:#2a273f,hl+:#eb6f92' \
   --color 'info:#9ccfd8,prompt:#c4a7e7,pointer:#f6c177,marker:#f6c177,spinner:#9ccfd8' \
   --color 'header:#6e6a86,border:#393552,label:#c4a7e7,query:#e0def4' \
