@@ -55,11 +55,10 @@ set -g @plugin 'tmux-plugins/tmux-prefix-highlight'
 
 set -g @plugin 'rose-pine/tmux'
 set -g @rose_pine_variant 'moon'
-set -g @rose_pine_status_right_append_section '#{prefix_highlight}'
-set -g @prefix_highlight_fg '#232136'
-set -g @prefix_highlight_bg '#f6c177'
 
 run '~/.config/tmux/plugins/tpm/tpm'
 
 # Keep theme-specific statusline styling in its own file so it is easy to tweak.
 source-file ~/.config/tmux/conf.d/rose-pine-status.conf
+# Prefix highlight must process the final statusline, after theme overrides.
+source-file ~/.config/tmux/conf.d/prefix-highlight.conf
