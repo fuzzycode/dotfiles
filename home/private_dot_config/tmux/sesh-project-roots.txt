@@ -1,0 +1,4 @@
+# One project root per line.
+# Comments and blank lines are ignored.
+~/workspace
+~/.local/share/chezmoi
