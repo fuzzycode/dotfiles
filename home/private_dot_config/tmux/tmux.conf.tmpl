@@ -1,7 +1,6 @@
 set-option -g default-terminal 'screen-256color'
 set-option -g terminal-overrides ',xterm-256color:RGB'
 
-set -g prefix ^S
 set -g base-index 1
 {{ if lookPath "fish" -}}
 set -g default-shell {{ lookPath "fish" | quote }}
@@ -19,8 +18,11 @@ set-hook -g window-layout-changed 'run-shell "~/.config/tmux/scripts/update-pane
 run-shell 'tmux list-windows -a -F "#{window_id}" | while read -r window_id; do ~/.config/tmux/scripts/update-pane-border-status.sh "$window_id"; done'
 set -g history-limit 1000000
 
+#######
+# Key Bindings
+#######
+set -g prefix ^S
 bind r source-file ~/.config/tmux/tmux.conf \; display-message "tmux.conf reloaded"
-
 bind -n C-Left previous-window
 bind -n C-Right next-window
 bind t new-window -c "#{pane_current_path}"
@@ -39,6 +41,9 @@ bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-selection-and-cancel
 bind L run-shell "sesh last"
 bind P command-prompt -p "Pane title (blank clears)" "select-pane -T '%%' \; if-shell -F '#{==:%%,}' 'set -up -t #{pane_id} @pane_title_explicit' 'set -p -t #{pane_id} @pane_title_explicit 1' \; run-shell '~/.config/tmux/scripts/update-pane-border-status.sh #{window_id}'"
 
+#######
+# Plugins
+#######
 set -g @plugin 'tmux-plugins/tpm'
 set -g @plugin 'tmux-plugins/tmux-sensible'
 set -g @plugin 'tmux-plugins/tmux-resurrect'
