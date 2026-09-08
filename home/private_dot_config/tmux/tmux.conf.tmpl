@@ -13,9 +13,9 @@ set -g mouse on
 set -g detach-on-destroy off
 set -g pane-border-status off
 set -g allow-set-title off
-set -g pane-border-format "#{?@pane_title_explicit,#{pane_title},}"
-set-hook -g window-layout-changed 'run-shell "~/.config/tmux/scripts/update-pane-border-status.sh #{hook_window}"'
-run-shell 'tmux list-windows -a -F "#{window_id}" | while read -r window_id; do ~/.config/tmux/scripts/update-pane-border-status.sh "$window_id"; done'
+# set -g pane-border-format "#{?@pane_title_explicit,#{pane_title},}"
+# set-hook -g window-layout-changed 'run-shell "~/.config/tmux/scripts/update-pane-border-status.sh #{hook_window}"'
+# run-shell 'tmux list-windows -a -F "#{window_id}" | while read -r window_id; do ~/.config/tmux/scripts/update-pane-border-status.sh "$window_id"; done'
 set -g history-limit 1000000
 
 #######
@@ -39,7 +39,7 @@ bind -T copy-mode MouseDragEnd1Pane send-keys -X copy-selection-and-cancel
 bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-selection-and-cancel
 {{ end -}}
 bind L run-shell "sesh last"
-bind P command-prompt -p "Pane title (blank clears)" "select-pane -T '%%' \; if-shell -F '#{==:%%,}' 'set -up -t #{pane_id} @pane_title_explicit' 'set -p -t #{pane_id} @pane_title_explicit 1' \; run-shell '~/.config/tmux/scripts/update-pane-border-status.sh #{window_id}'"
+# bind P command-prompt -p "Pane title (blank clears)" "select-pane -T '%%' \; if-shell -F '#{==:%%,}' 'set -up -t #{pane_id} @pane_title_explicit' 'set -p -t #{pane_id} @pane_title_explicit 1' \; run-shell '~/.config/tmux/scripts/update-pane-border-status.sh #{window_id}'"
 
 #######
 # Plugins
