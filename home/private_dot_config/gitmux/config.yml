@@ -13,19 +13,19 @@ tmux:
     insertions: " "
     deletions: " "
   styles:
-    clear: '#[fg=default]'
+    clear: '#[fg=#e0def4]'
     state: '#[fg=#eb6f92,bold]'
     branch: '#[fg=#9ccfd8,bold]'
-    remote: '#[fg=#6e6a86]'
+    remote: '#[fg=#908caa]'
     divergence: '#[fg=#f6c177,bold]'
     staged: '#[fg=#3e8fb0,bold]'
     conflict: '#[fg=#eb6f92,bold]'
     modified: '#[fg=#ea9a97,bold]'
     untracked: '#[fg=#c4a7e7,bold]'
     stashed: '#[fg=#9ccfd8,bold]'
-    clean: '#[fg=#9ccfd8,bold]'
-    insertions: '#[fg=#9ccfd8]'
-    deletions: '#[fg=#ea9a97]'
+    clean: '#[fg=#3e8fb0,bold]'
+    insertions: '#[fg=#3e8fb0]'
+    deletions: '#[fg=#eb6f92]'
   layout: [branch, " ", flags]
   options:
     branch_max_len: 32
