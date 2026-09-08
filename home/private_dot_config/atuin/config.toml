@@ -18,6 +18,10 @@ strategy = "auto"
 columns = ["duration", "datetime", "command"]
 syntax_highlight = false
 
+# Native fish integration: Ctrl-R opens a popup inside tmux (3.2+),
+# and the normal Atuin UI outside tmux. No tmux key binding is needed.
+# Border/colors: tmux/conf.d/rose-pine-status.conf; contents: [theme] above.
+# Restart fish after changing popup dimensions (they are read by `atuin init`).
 [tmux]
 enabled = true
 width = "80%"
