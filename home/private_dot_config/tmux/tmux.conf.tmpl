@@ -50,13 +50,11 @@ set -g @plugin 'fcsonline/tmux-thumbs'
 
 set -g @plugin 'rose-pine/tmux'
 set -g @rose_pine_variant 'moon'
-set -g @rose_pine_status_right_prepend_section '#(~/.config/tmux/scripts/gitmux-status.sh "#{pane_current_path}")'
 set -g @rose_pine_status_right_append_section '#{prefix_highlight}'
 set -g @prefix_highlight_fg '#232136'
 set -g @prefix_highlight_bg '#f6c177'
 
 run '~/.config/tmux/plugins/tpm/tpm'
 
-setw -g window-status-format "#I:#W"
-setw -g window-status-current-format "#I:#W"
-setw -g window-status-current-style "fg=#f6c177,bg=#232136,underscore"
+# Keep theme-specific statusline styling in its own file so it is easy to tweak.
+source-file ~/.config/tmux/conf.d/rose-pine-status.conf

@@ -1,37 +1,38 @@
+# Foreground-only styling for gitmux payload.
+# The rounded capsule background is added by tmux/scripts/gitmux-status.sh.
 tmux:
   symbols:
-    branch: " "
-    hashprefix: "@"
-    ahead: "⇡"
-    behind: "⇣"
-    staged: "● "
-    conflict: "✕ "
-    modified: "✚ "
-    untracked: "… "
-    stashed: "⚑ "
-    clean: "✔"
-    insertions: " "
-    deletions: " "
+    branch: ''
+    hashprefix: ':'
+    ahead: '⇡'
+    behind: '⇣'
+    staged: '● '
+    conflict: '✕ '
+    modified: '✚ '
+    untracked: '… '
+    stashed: '⚑ '
+    clean: '✔'
+    insertions: 'Σ'
+    deletions: 'Δ'
   styles:
-    clear: '#[fg=#e0def4]'
-    state: '#[fg=#eb6f92,bold]'
-    branch: '#[fg=#9ccfd8,bold]'
-    remote: '#[fg=#908caa]'
-    divergence: '#[fg=#f6c177,bold]'
-    staged: '#[fg=#3e8fb0,bold]'
-    conflict: '#[fg=#eb6f92,bold]'
-    modified: '#[fg=#ea9a97,bold]'
-    untracked: '#[fg=#c4a7e7,bold]'
-    stashed: '#[fg=#9ccfd8,bold]'
-    clean: '#[fg=#3e8fb0,bold]'
-    insertions: '#[fg=#3e8fb0]'
-    deletions: '#[fg=#eb6f92]'
-  layout: [branch, " ", flags]
+    clear: '#[fg=#e0def4,bg=#393552,nobold,noitalics,nounderscore]'
+    state: '#[fg=#eb6f92,bg=#393552,bold]'
+    branch: '#[fg=#e0def4,bg=#393552,bold]'
+    remote: '#[fg=#908caa,bg=#393552]'
+    divergence: '#[fg=#f6c177,bg=#393552,bold]'
+    staged: '#[fg=#9ccfd8,bg=#393552,bold]'
+    conflict: '#[fg=#eb6f92,bg=#393552,bold]'
+    modified: '#[fg=#f6c177,bg=#393552,bold]'
+    untracked: '#[fg=#c4a7e7,bg=#393552,bold]'
+    stashed: '#[fg=#9ccfd8,bg=#393552,bold]'
+    clean: '#[fg=#6e6a86,bg=#393552]'
+    insertions: '#[fg=#9ccfd8,bg=#393552]'
+    deletions: '#[fg=#eb6f92,bg=#393552]'
+  layout: [branch, ' ', flags]
   options:
     branch_max_len: 32
-    branch_trim: center
-    ellipsis: "…"
+    branch_trim: right
+    ellipsis: '…'
     hide_clean: true
     swap_divergence: false
-    divergence_space: true
-    flags_without_count: false
+    divergence_space: false
