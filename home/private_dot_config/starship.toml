@@ -24,7 +24,7 @@ vicmd_symbol = "[❮](green)"
 
 [git_branch]
 format = "[$symbol$branch]($style)"
-symbol = " "
+symbol = " "
 style = "bold purple"
 
 [git_commit]
