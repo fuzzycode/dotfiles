@@ -32,6 +32,11 @@ bind - split-window -v -c "#{pane_current_path}"
 bind v split-window -h -c "#{pane_current_path}"
 # Pass the invoking client so palette actions never target another terminal.
 bind s run-shell "~/.config/tmux/scripts/sesh-picker.sh #{q:client_name}"
+bind L run-shell "sesh last"
+
+bind-key g new-window -n Gitui -c "#{pane_current_path}" "gitui"
+bind-key f new-window -n Files -c "#{pane_current_path}" "yazi"
+
 {{ if lookPath "pbcopy" -}}
 bind -T copy-mode MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel {{ lookPath "pbcopy" | quote }}
 bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel {{ lookPath "pbcopy" | quote }}
@@ -39,7 +44,6 @@ bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel {{ look
 bind -T copy-mode MouseDragEnd1Pane send-keys -X copy-selection-and-cancel
 bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-selection-and-cancel
 {{ end -}}
-bind L run-shell "sesh last"
 # bind P command-prompt -p "Pane title (blank clears)" "select-pane -T '%%' \; if-shell -F '#{==:%%,}' 'set -up -t #{pane_id} @pane_title_explicit' 'set -p -t #{pane_id} @pane_title_explicit 1' \; run-shell '~/.config/tmux/scripts/update-pane-border-status.sh #{window_id}'"
 
 #######
