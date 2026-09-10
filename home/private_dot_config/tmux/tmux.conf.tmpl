@@ -30,7 +30,8 @@ bind x if-shell -F '#{==:#{window_panes},1}' 'kill-window' 'kill-pane'
 bind X kill-window
 bind - split-window -v -c "#{pane_current_path}"
 bind v split-window -h -c "#{pane_current_path}"
-bind s run-shell "~/.config/tmux/scripts/sesh-picker.sh"
+# Pass the invoking client so palette actions never target another terminal.
+bind s run-shell "~/.config/tmux/scripts/sesh-picker.sh #{q:client_name}"
 {{ if lookPath "pbcopy" -}}
 bind -T copy-mode MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel {{ lookPath "pbcopy" | quote }}
 bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel {{ lookPath "pbcopy" | quote }}
