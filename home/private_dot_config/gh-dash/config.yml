@@ -76,6 +76,11 @@ keybindings:
     builtin: prevSidebarTab
   - key: alt+l
     builtin: nextSidebarTab
+  - key: B
+    name: copy branch
+    command: >
+      gh pr view {{.PrNumber}} --repo {{.RepoName}} --json headRefName --jq .headRefName |
+      fish -c fish_clipboard_copy
   - key: T
     name: view pipelines
     command: >
