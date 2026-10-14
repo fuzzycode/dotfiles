@@ -1,3 +1,4 @@
 ui:
   icons: nerd-fonts-filetype
+  fileTreeWidth: 56
   sideBySide: false
