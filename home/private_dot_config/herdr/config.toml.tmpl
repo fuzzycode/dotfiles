@@ -13,7 +13,7 @@ name = "rose-pine"
 
 # Follow host terminal light/dark appearance and switch Herdr UI themes.
 # Existing manual behavior is unchanged unless this is true.
-# auto_switch = false
+auto_switch = false
 # dark_name = "catppuccin"
 # light_name = "catppuccin-latte"
 
@@ -138,6 +138,14 @@ focus_pane_right = "ctrl+l"
 # height = "80%"
 
 [[keys.command]]
+key = "prefix+shift+l"
+type = "popup"
+command = "lazygit"
+description = "Open lazygit"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
 key = "prefix+p"
 type = "plugin_action"
 command = "herdr.command-palette.open"
@@ -259,6 +267,7 @@ hide_tab_bar_when_single_tab = false
 # Custom values reported through workspace metadata use a $name token, for example $jj_status.
 # Inline token styles accept strict #RGB/#RRGGBB foregrounds plus bold and dim booleans.
 agent_panel_sort = "spaces"
+status_indicators = "symbols"
 [ui.sidebar.spaces]
 # Blank rows between space entries. Set to 1 to restore the previous spacing.
 # row_gap = 0
