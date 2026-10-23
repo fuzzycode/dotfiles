@@ -1,0 +1,81 @@
+#!/bin/sh
+
+set -eu
+
+usage() {
+    echo "usage: pi-pr-review <owner/repo> <number>" >&2
+    exit 2
+}
+
+quote() {
+    printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
+}
+
+summary_instructions() {
+    cat <<EOF
+This session reviews GitHub pull request $repo#$number and was launched from gh-dash.
+
+The pane to the left shows the pull request in tuicr. Verified line-specific findings from the delegated reviewer are added there automatically as local draft comments.
+
+Never publish anything. Do not post, submit, approve, request changes, comment, edit, label, merge, close, or push. Do not run commands that mutate GitHub or any remote. The user reviews the drafts in tuicr and publishes them.
+
+After the delegated review finishes, reply with a general summary under these headings:
+
+## What it does
+## What it intends to solve
+## Overall quality
+Start with a one-line verdict, then the main strengths and weaknesses.
+## General observations
+Cross-cutting concerns that do not belong to a specific line. Omit this heading if there are none.
+## Findings in tuicr
+One line per finding: ID, severity, title, and file:line. Do not repeat finding bodies.
+
+Base the summary on the pull request description, the diff, and the reviewer result. Label inferences as inferences. Be concise.
+If findings could not be added to tuicr, say so and list them in full.
+EOF
+}
+
+run_pi() {
+    PI_REVIEW_TUICR_SESSION="gh:$repo/pr/$number"
+    export PI_REVIEW_TUICR_SESSION
+    exec pi \
+        --name "Pi Review #$number" \
+        --append-system-prompt "$(summary_instructions)" \
+        "/agent reviewer Summarize and review GitHub pull request https://github.com/$repo/pull/$number. The summary must state what the change does, what problem it intends to solve, and its overall quality. Do not comment on the PR."
+}
+
+mode=launch
+if [ "${1:-}" = --pi ]; then
+    mode=pi
+    shift
+fi
+
+[ "$#" -eq 2 ] || usage
+repo=$1
+number=$2
+printf '%s\n' "$repo" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' || usage
+printf '%s\n' "$number" | grep -Eq '^[1-9][0-9]*$' || usage
+
+if [ "$mode" = pi ]; then
+    run_pi
+fi
+
+if [ "${HERDR_ENV:-}" != 1 ]; then
+    echo "pi-pr-review requires Herdr" >&2
+    exit 1
+fi
+
+self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+
+tab_json=$(herdr tab create --workspace "$HERDR_WORKSPACE_ID" --label "Pi Review #$number" --cwd "$PWD" --focus)
+tab_id=$(printf '%s' "$tab_json" | jq -r '.result.tab.tab_id')
+tuicr_pane=$(printf '%s' "$tab_json" | jq -r '.result.root_pane.pane_id')
+
+if ! split_json=$(herdr pane split --pane "$tuicr_pane" --direction right --ratio 0.6 --cwd "$PWD" --no-focus); then
+    herdr tab close "$tab_id" >/dev/null
+    exit 1
+fi
+pi_pane=$(printf '%s' "$split_json" | jq -r '.result.pane.pane_id')
+
+herdr pane run "$tuicr_pane" "tuicr pr $(quote "$repo#$number")" >/dev/null
+herdr pane run "$pi_pane" "$(quote "$self") --pi $(quote "$repo") $(quote "$number")" >/dev/null
