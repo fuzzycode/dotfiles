@@ -15,7 +15,7 @@ summary_instructions() {
     cat <<EOF
 This session reviews GitHub pull request $repo#$number and was launched from gh-dash.
 
-The pane to the left shows the pull request in tuicr. Verified line-specific findings from the delegated reviewer are added there automatically as local draft comments.
+When the delegated review finishes, tuicr opens in a pane to the left of this one, and every verified line-specific finding is added there as a local draft comment. This pane is for general information about the whole pull request. tuicr is for detailed comments about specific parts of the code.
 
 Never publish anything. Do not post, submit, approve, request changes, comment, edit, label, merge, close, or push. Do not run commands that mutate GitHub or any remote. The user reviews the drafts in tuicr and publishes them.
 
@@ -26,9 +26,9 @@ After the delegated review finishes, reply with a general summary under these he
 ## Overall quality
 Start with a one-line verdict, then the main strengths and weaknesses.
 ## General observations
-Cross-cutting concerns that do not belong to a specific line. Omit this heading if there are none.
-## Findings in tuicr
-One line per finding: ID, severity, title, and file:line. Do not repeat finding bodies.
+Concerns that apply to the whole pull request rather than a specific part of the code. Omit this heading if there are none.
+## Code comments
+One sentence with the number of comments added to tuicr by severity. Do not list or repeat them.
 
 Base the summary on the pull request description, the diff, and the reviewer result. Label inferences as inferences. Be concise.
 If findings could not be added to tuicr, say so and list them in full.
@@ -36,8 +36,8 @@ EOF
 }
 
 run_pi() {
-    PI_REVIEW_TUICR_SESSION="gh:$repo/pr/$number"
-    export PI_REVIEW_TUICR_SESSION
+    PI_REVIEW_TUICR_PR="$repo#$number"
+    export PI_REVIEW_TUICR_PR
     exec pi \
         --name "Pi Review #$number" \
         --append-system-prompt "$(summary_instructions)" \
@@ -68,14 +68,5 @@ fi
 self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 
 tab_json=$(herdr tab create --workspace "$HERDR_WORKSPACE_ID" --label "Pi Review #$number" --cwd "$PWD" --focus)
-tab_id=$(printf '%s' "$tab_json" | jq -r '.result.tab.tab_id')
-tuicr_pane=$(printf '%s' "$tab_json" | jq -r '.result.root_pane.pane_id')
-
-if ! split_json=$(herdr pane split --pane "$tuicr_pane" --direction right --ratio 0.6 --cwd "$PWD" --no-focus); then
-    herdr tab close "$tab_id" >/dev/null
-    exit 1
-fi
-pi_pane=$(printf '%s' "$split_json" | jq -r '.result.pane.pane_id')
-
-herdr pane run "$tuicr_pane" "tuicr pr $(quote "$repo#$number")" >/dev/null
+pi_pane=$(printf '%s' "$tab_json" | jq -r '.result.root_pane.pane_id')
 herdr pane run "$pi_pane" "$(quote "$self") --pi $(quote "$repo") $(quote "$number")" >/dev/null
