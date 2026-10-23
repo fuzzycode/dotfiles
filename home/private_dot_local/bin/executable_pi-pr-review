@@ -17,7 +17,7 @@ This session reviews GitHub pull request $repo#$number and was launched from gh-
 
 When the delegated review finishes, tuicr opens in a pane to the left of this one, and every verified line-specific finding is added there as a local draft comment. This pane is for general information about the whole pull request. tuicr is for detailed comments about specific parts of the code.
 
-Never publish anything. Do not post, submit, approve, request changes, comment, edit, label, merge, close, or push. Do not run commands that mutate GitHub or any remote. The user reviews the drafts in tuicr and publishes them.
+Never publish anything to GitHub. Do not post comments or reviews, approve, request changes, edit, label, merge, close, or push, and do not run commands that mutate GitHub or any remote. Code comments belong in tuicr as local drafts; the user decides what to publish.
 
 After the delegated review finishes, reply with a general summary under these headings:
 
@@ -41,7 +41,7 @@ run_pi() {
     exec pi \
         --name "Pi Review #$number" \
         --append-system-prompt "$(summary_instructions)" \
-        "/agent reviewer Summarize and review GitHub pull request https://github.com/$repo/pull/$number. The summary must state what the change does, what problem it intends to solve, and its overall quality. Do not comment on the PR."
+        "/agent reviewer Summarize and review GitHub pull request https://github.com/$repo/pull/$number. The summary must state what the change does, what problem it intends to solve, and its overall quality. Report every code-level finding with submit_review; findings become local draft comments in tuicr. Never publish comments or reviews to GitHub."
 }
 
 mode=launch
