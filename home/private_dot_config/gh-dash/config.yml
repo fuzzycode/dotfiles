@@ -105,6 +105,13 @@ keybindings:
       pane_id=$(printf "%s" "$tab_json" | jq -r ".result.root_pane.pane_id") &&
       herdr pane run "$pane_id" "tuicr pr {{.RepoName}}#{{.PrNumber}}";
       fi'
+  - key: E
+    name: review in Emacs
+    command: >
+      emacsclient -s emacs-ide -e '(progn
+      (approve "https://github.com/{{.RepoName}}/pull/{{.PrNumber}}")
+      (select-frame-set-input-focus (selected-frame))
+      nil)' >/dev/null
   branches: []
 repoPaths: {}
 theme:
