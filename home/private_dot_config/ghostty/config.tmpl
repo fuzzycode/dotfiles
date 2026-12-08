@@ -1,7 +1,8 @@
 # Ghostty configuration
-font-family = JetBrainsMono Nerd Font
-font-size = 16
-theme = Rose Pine Moon
+font-family = {{ .terminal.font.family }}
+font-style = {{ .terminal.font.style }}
+font-size = {{ .terminal.font.size }}
+theme = {{ .terminal.theme }}
 term = xterm-ghostty
 {{ if lookPath "fish" }}
 command = {{ lookPath "fish" }}

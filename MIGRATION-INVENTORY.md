@@ -63,8 +63,10 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `home/.chezmoi.toml.tmpl` | `managed` | Active local config has been regenerated from this template |
 | `home/.chezmoiignore` | `managed` | Keeps VS Code source files out of the intermediate target tree; OpenCode baseline files are managed directly |
 | `home/.chezmoiexternal.toml` | `managed` | Declares the Doom Emacs and personal configuration repositories; external contents are owned by their own Git repositories |
+| `home/.chezmoidata/terminal.yaml` | `managed` | Shared terminal theme, font family, style, and size used by Ghostty and Rex |
+| `home/.chezmoitemplates/rex-custom-themes.json` | `source-only` | Rex custom themes exported from `Workspace.customThemes`; the Rex script writes them and selects `terminal.theme` as the dark theme |
 | `home/.chezmoiscripts/common/**` | `managed` | Fisher, plugin, and make-ls bootstrap scripts are conditional on the required tools being available |
-| `home/.chezmoiscripts/darwin/**` | `blocked` | Brew and VS Code scripts are macOS-specific; macOS defaults script is empty |
+| `home/.chezmoiscripts/darwin/**` | `blocked` | Brew, VS Code, and Rex scripts are macOS-specific; the Rex script writes terminal font and theme defaults because Rex `init.lua` cannot set them yet; macOS defaults script is empty |
 | `home/.chezmoiscripts/windows/**` | `blocked` | VS Code, migration, and plugin scripts exist but native Windows behavior remains untested |
 | `home/private_dot_config/vscode/**` | `source-only` | Rendered or copied directly by platform scripts; never installed under `~/.config/vscode` |
 | `home/workspace/.keep` | `source-only` | Creates or preserves a workspace directory; ownership purpose is unclear |

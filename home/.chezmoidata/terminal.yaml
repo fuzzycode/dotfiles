@@ -1,0 +1,6 @@
+terminal:
+  theme: Rose Pine Moon
+  font:
+    family: JetBrainsMono Nerd Font
+    style: Bold
+    size: 20

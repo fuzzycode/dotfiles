@@ -1,0 +1,27 @@
+{{- if and (eq .chezmoi.os "darwin") (stat "/Applications/Rex.app") -}}
+{{- $themesFile := joinPath .chezmoi.sourceDir ".chezmoitemplates" "rex-custom-themes.json" -}}
+{{- $themeID := "" -}}
+{{- range (include $themesFile | fromJson) -}}
+{{-   if eq .name $.terminal.theme -}}{{- $themeID = .id -}}{{- end -}}
+{{- end -}}
+{{- if not $themeID -}}
+{{-   fail (printf "%s has no Rex theme named %q" $themesFile .terminal.theme) -}}
+{{- end -}}
+#!/bin/bash
+
+# rex-custom-themes.json: {{ include $themesFile | sha256sum }}
+
+set -eufo pipefail
+
+# Rex reads terminal settings from macOS defaults; init.lua does not support them yet.
+defaults write com.superlogical.rex Workspace.terminalFontName -string {{ .terminal.font.family | quote }}
+defaults write com.superlogical.rex Workspace.terminalFontStyle -string {{ .terminal.font.style | quote }}
+defaults write com.superlogical.rex Workspace.terminalFontPointSize -float {{ .terminal.font.size }}
+
+# Workspace.customThemes holds every Rex custom theme, so themes added only in Rex are replaced.
+defaults write com.superlogical.rex Workspace.customThemes -data "$(xxd -p {{ $themesFile | quote }} | tr -d '\n')"
+defaults write com.superlogical.rex Workspace.darkThemeID -string {{ $themeID | quote }}
+
+echo "Rex config updated. Restart Rex if the font or theme does not change."
+
+{{ end -}}
