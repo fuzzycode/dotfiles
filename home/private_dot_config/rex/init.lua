@@ -11,7 +11,6 @@ bind_prefixed("t", "client.tab.new")
 bind_prefixed("v", "pane.split.right")
 bind_prefixed("-", "pane.split.down")
 bind_prefixed("b", "pane.split.down")
-bind_prefixed("x", "pane.close")
 bind_prefixed("z", "pane.zoom")
 
 bind_prefixed("tab", "pane.focus_next")
@@ -20,6 +19,37 @@ rex.bind("ctrl+h", "pane.focus.left")
 rex.bind("ctrl+j", "pane.focus.down")
 rex.bind("ctrl+k", "pane.focus.up")
 rex.bind("ctrl+l", "pane.focus.right")
+
+local function window_block_count(view, block_id)
+  for _, window in ipairs(view.windows or {}) do
+    local count, contains_block = 0, false
+    for _, layer in ipairs(window.layers or {}) do
+      for _, block in ipairs(layer.blocks or {}) do
+        count = count + 1
+        if block.block_id == block_id then contains_block = true end
+      end
+    end
+    if contains_block then return count end
+  end
+end
+
+rex.action{
+  name = "close_pane_or_tab",
+  title = "Close Pane or Tab",
+  category = "Pane",
+  keywords = "close pane tab last kill",
+  run = function(ctx)
+    local view, err = rex.session.view{}
+    if view == nil then error(err, 0) end
+    if window_block_count(view, ctx.block_id) == 1 then
+      rex.client.queue("client.tab.close")
+    else
+      rex.client.queue("pane.close")
+    end
+  end,
+}
+
+bind_prefixed("x", "close_pane_or_tab")
 
 local home = os.getenv("HOME")
 local projects_root = home .. "/workspace"
