@@ -167,3 +167,86 @@ rex.action{
 }
 
 bind_prefixed("p", "open_project")
+
+local rex_cli = home .. "/.local/bin/rex"
+local list_agents_script = home .. "/.config/rex/list-agents.lua"
+
+local function run_rex(argv)
+  local command = { rex_cli }
+  for _, arg in ipairs(argv) do table.insert(command, arg) end
+  local r, err = rex.exec(command, { timeout = 10 })
+  if r == nil then error("select_agent: " .. err, 0) end
+  if not r.ok then error("select_agent: " .. r.stderr, 0) end
+  return r.stdout
+end
+
+-- Config actions can only reach their own session, so a separate rex do
+-- script, which can attach to every session, collects the agents.
+local function list_agents()
+  local result = rex.json.decode(run_rex({ "do", list_agents_script, "--json" }))
+  return result.agents or {}
+end
+
+local function pick_agent(agents)
+  local items = {}
+  for _, agent in ipairs(agents) do
+    local subtitle = agent.app .. " · tab " .. agent.tab
+    if agent.cwd then subtitle = subtitle .. " · " .. abbreviate_home(agent.cwd) end
+    if agent.msg and agent.msg ~= "" then subtitle = subtitle .. " · " .. agent.msg end
+    table.insert(items, {
+      id = agent.block_id,
+      title = agent.session_label,
+      subtitle = subtitle,
+      icon = "terminal",
+      detail = agent.state,
+    })
+  end
+  local choice, why = rex.ui.pick{
+    title = "Select agent",
+    placeholder = "Filter agents",
+    items = items,
+  }
+  if choice == nil then
+    if why == "cancelled" then return nil end
+    error("select_agent: " .. why, 0)
+  end
+  return choice
+end
+
+rex.action{
+  name = "select_agent",
+  title = "Select Agent…",
+  category = "Session",
+  keywords = "agent pi claude codex ai session switch status",
+  args = { block_id = "string?" },
+  run = function(ctx, args)
+    local agents = list_agents()
+    if #agents == 0 then error("select_agent: no running agents", 0) end
+
+    local block_id = args.block_id or pick_agent(agents)
+    if block_id == nil then return end
+
+    local target
+    for _, agent in ipairs(agents) do
+      if agent.block_id == block_id then target = agent end
+    end
+    if target == nil then
+      error("select_agent: not a running agent: " .. block_id, 0)
+    end
+
+    run_rex({ "focus", "-s", target.session_id, target.block_id })
+
+    rex.client.queue("session.select", {
+      session_id = target.session_id,
+      window_id = target.window_id,
+    })
+    return {
+      session_id = target.session_id,
+      block_id = target.block_id,
+      app = target.app,
+      state = target.state,
+    }
+  end,
+}
+
+bind_prefixed("a", "select_agent")
