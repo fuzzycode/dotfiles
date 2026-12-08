@@ -6,6 +6,8 @@ end
 
 bind_prefixed(prefix, "pane.send_key", { key = prefix })
 
+bind_prefixed("t", "client.tab.new")
+
 bind_prefixed("v", "pane.split.right")
 bind_prefixed("-", "pane.split.down")
 bind_prefixed("b", "pane.split.down")
