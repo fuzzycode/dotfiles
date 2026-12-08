@@ -18,10 +18,16 @@ defaults write com.superlogical.rex Workspace.terminalFontName -string {{ .termi
 defaults write com.superlogical.rex Workspace.terminalFontStyle -string {{ .terminal.font.style | quote }}
 defaults write com.superlogical.rex Workspace.terminalFontPointSize -float {{ .terminal.font.size }}
 
+{{ if lookPath "fish" -}}
+defaults write com.superlogical.rex Workspace.terminalStartupCommand -string {{ lookPath "fish" | quote }}
+{{- else -}}
+defaults delete com.superlogical.rex Workspace.terminalStartupCommand 2>/dev/null || true
+{{- end }}
+
 # Workspace.customThemes holds every Rex custom theme, so themes added only in Rex are replaced.
 defaults write com.superlogical.rex Workspace.customThemes -data "$(xxd -p {{ $themesFile | quote }} | tr -d '\n')"
 defaults write com.superlogical.rex Workspace.darkThemeID -string {{ $themeID | quote }}
 
-echo "Rex config updated. Restart Rex if the font or theme does not change."
+echo "Rex config updated. Restart Rex if the font, theme, or shell does not change."
 
 {{ end -}}
