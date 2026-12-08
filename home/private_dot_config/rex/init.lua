@@ -19,6 +19,8 @@ rex.bind("ctrl+h", "pane.focus.left")
 rex.bind("ctrl+j", "pane.focus.down")
 rex.bind("ctrl+k", "pane.focus.up")
 rex.bind("ctrl+l", "pane.focus.right")
+rex.bind("ctrl+shift+h", "client.tab.previous")
+rex.bind("ctrl+shift+l", "client.tab.next")
 
 local function window_block_count(view, block_id)
   for _, window in ipairs(view.windows or {}) do
