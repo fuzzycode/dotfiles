@@ -1,2 +1,9 @@
 theme = "rose-pine-moon"
 menu_bar = false
+mode = "stack"
+line_numbers = true
+wrap_lines = false
+hunk_headers = true
+agent_notes = false
+copy_decorations = false
+cursor_line = "row"
