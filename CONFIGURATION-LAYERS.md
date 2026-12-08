@@ -104,6 +104,11 @@ The managed skill hook installs the listed skills globally for OpenCode with
 repository exists; install machine-local or work-specific skills manually
 instead.
 
+On macOS with Rex installed, chezmoi links `~/.local/bin/rex` to the Rex CLI
+and runs `rex skill setup --agent pi`. That installs the Rex skill into the
+shared `~/.agents/skills/rex` directory, which Pi and Copilot CLI both read.
+Rex owns the skill contents and updates them with Rex.
+
 Do not move the remaining OpenCode directory into `dotfiles-work` or the public
 repository. Migrate selectively rather than copying the directory wholesale:
 keep generated state, dependencies, package metadata, absolute host paths, and

@@ -1,0 +1,10 @@
+{{- $rex := "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" -}}
+{{- if and (eq .chezmoi.os "darwin") (stat $rex) -}}
+#!/bin/bash
+
+set -eufo pipefail
+
+# Pi uses the shared ~/.agents/skills directory, which Copilot CLI also reads.
+{{ $rex | quote }} skill setup --agent pi --session-naming
+
+{{ end -}}

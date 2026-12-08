@@ -55,6 +55,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/codebook/codebook.toml` | `home/private_dot_config/codebook/codebook.toml` | `managed` | Shared English variants and Swedish code-spelling dictionaries plus project vocabulary |
 | `~/.config/yazi/theme.toml` | `home/private_dot_config/yazi/theme.toml` | `managed` | Rose Pine Moon UI theme; no generated Yazi state is managed |
 | `~/.ignore` | `home/dot_ignore` | `managed` | Validate target ownership |
+| `~/.local/bin/rex` | `home/private_dot_local/bin/symlink_rex.tmpl` | `managed` | macOS-only link to the Rex CLI inside `Rex.app`; removed when Rex is not installed |
 
 ## Chezmoi Source-Only Items
 
@@ -66,7 +67,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `home/.chezmoidata/terminal.yaml` | `managed` | Shared terminal theme, font family, style, and size used by Ghostty and Rex |
 | `home/.chezmoitemplates/rex-custom-themes.json` | `source-only` | Rex custom themes exported from `Workspace.customThemes`; the Rex script writes them and selects `terminal.theme` as the dark theme |
 | `home/.chezmoiscripts/common/**` | `managed` | Fisher, plugin, and make-ls bootstrap scripts are conditional on the required tools being available |
-| `home/.chezmoiscripts/darwin/**` | `blocked` | Brew, VS Code, and Rex scripts are macOS-specific; the Rex script writes terminal font and theme defaults because Rex `init.lua` cannot set them yet; macOS defaults script is empty |
+| `home/.chezmoiscripts/darwin/**` | `blocked` | Brew, VS Code, and Rex scripts are macOS-specific; the Rex script writes terminal font and theme defaults because Rex `init.lua` cannot set them yet; the Rex skill script runs `rex skill setup --agent pi` to install the shared `~/.agents/skills/rex` skill; macOS defaults script is empty |
 | `home/.chezmoiscripts/windows/**` | `blocked` | VS Code, migration, and plugin scripts exist but native Windows behavior remains untested |
 | `home/private_dot_config/vscode/**` | `source-only` | Rendered or copied directly by platform scripts; never installed under `~/.config/vscode` |
 | `home/workspace/.keep` | `source-only` | Creates or preserves a workspace directory; ownership purpose is unclear |
