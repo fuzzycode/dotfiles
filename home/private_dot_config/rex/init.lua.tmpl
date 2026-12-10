@@ -56,6 +56,8 @@ bind_prefixed("x", "close_pane_or_tab")
 
 local home = os.getenv("HOME")
 local projects_root = home .. "/workspace"
+-- Sessions created from config use the account's login shell, not the shell set in the Rex app.
+local shell = {{ if lookPath "fish" }}{{ lookPath "fish" | quote }}{{ else }}nil{{ end }}
 
 local function basename(path)
   return path:match("([^/]+)/*$")
@@ -153,7 +155,7 @@ rex.action{
           {
             layout = rex.layout.block{
               flavor = "com.superlogical.terminal.shell",
-              options = { cwd = dir },
+              options = { cwd = dir, shell = shell },
             },
           },
         },
