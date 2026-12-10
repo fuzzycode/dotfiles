@@ -55,7 +55,8 @@ rex.action{
 bind_prefixed("x", "close_pane_or_tab")
 
 local home = os.getenv("HOME")
-local projects_root = home .. "/workspace"
+local projects_file = {{ joinPath .xdgConfigDir "dotfiles-local" "rex" "projects" | quote }}
+local default_project_entries = { "~/workspace/*" }
 -- Sessions created from config use the account's login shell, not the shell set in the Rex app.
 local shell = {{ if lookPath "fish" }}{{ lookPath "fish" | quote }}{{ else }}nil{{ end }}
 
@@ -78,18 +79,65 @@ local function normalize_dir(path)
   return (path:gsub("/+$", ""))
 end
 
-local function list_projects()
-  local r, err = rex.exec({
-    "find", projects_root, "-mindepth", "1", "-maxdepth", "1",
-    "-type", "d", "-not", "-name", ".*",
-  })
+local function read_project_entries()
+  local file = io.open(projects_file, "r")
+  if file == nil then return default_project_entries end
+  local entries = {}
+  for line in file:lines() do
+    line = line:match("^%s*(.-)%s*$")
+    if line ~= "" and line:sub(1, 1) ~= "#" then
+      table.insert(entries, line)
+    end
+  end
+  file:close()
+  return entries
+end
+
+local function append_all(list, items)
+  for _, item in ipairs(items) do table.insert(list, item) end
+  return list
+end
+
+-- Missing paths make find exit nonzero but still list the others, so stale
+-- entries are skipped instead of breaking the picker.
+local function find_dirs(paths, filters)
+  if #paths == 0 then return {} end
+  local r, err = rex.exec(append_all(append_all({ "find", "-H" }, paths), filters))
   if r == nil then error(err, 0) end
-  if not r.ok then error(r.stderr, 0) end
   local dirs = {}
   for line in r.stdout:gmatch("[^\n]+") do
     table.insert(dirs, line)
   end
-  table.sort(dirs, function(a, b) return a:lower() < b:lower() end)
+  return dirs
+end
+
+local function list_projects()
+  local roots, singles = {}, {}
+  for _, entry in ipairs(read_project_entries()) do
+    local root = entry:match("^(.*)/%*$")
+    if root then
+      table.insert(roots, normalize_dir(root))
+    else
+      table.insert(singles, normalize_dir(entry))
+    end
+  end
+
+  local found = append_all(
+    find_dirs(roots, { "-mindepth", "1", "-maxdepth", "1", "-type", "d", "-not", "-name", ".*" }),
+    find_dirs(singles, { "-maxdepth", "0", "-type", "d" }))
+
+  local dirs, seen = {}, {}
+  for _, dir in ipairs(found) do
+    if not seen[dir] then
+      seen[dir] = true
+      table.insert(dirs, dir)
+    end
+  end
+  table.sort(dirs, function(a, b)
+    local name_a, name_b = basename(a):lower(), basename(b):lower()
+    if name_a ~= name_b then return name_a < name_b end
+    return a:lower() < b:lower()
+  end)
   return dirs
 end
 

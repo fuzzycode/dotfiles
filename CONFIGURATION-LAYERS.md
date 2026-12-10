@@ -52,6 +52,7 @@ zsh/zshenv
 zsh/zprofile
 zsh/zshrc
 git/config
+rex/projects
 ```
 
 Only these files are loaded automatically. Additional files are allowed as
@@ -59,9 +60,9 @@ supporting files, but a supported hook must source them explicitly. Do not add
 `fish/aliases.fish`, `zsh/tools.zsh`, or another arbitrary file and expect it
 to be loaded automatically.
 
-Overlay files are ordinary Fish, Zsh, or Git configuration files. They are not
-chezmoi templates and must not use chezmoi source prefixes such as
-`private_` or `dot_`.
+Overlay files are ordinary Fish, Zsh, or Git configuration files, or the plain
+Rex project list described below. They are not chezmoi templates and must not
+use chezmoi source prefixes such as `private_` or `dot_`.
 
 The Git configuration is included in the order work, machine-local, and then
 the legacy `~/.gitconfig.local` hook.
@@ -81,6 +82,25 @@ The work overlay is loaded only when `DOTFILES_PROFILE` was rendered as
 The work repository may exist on a personal machine, but its files are not
 loaded unless the rendered profile is `work`. The machine-local overlay is
 loaded regardless of profile.
+
+## Rex Project List
+
+The Rex `open_project` picker lists subdirectories of `~/workspace` by
+default. When `~/.config/dotfiles-local/rex/projects` exists, it replaces that
+default. Only the machine-local overlay is read; the work overlay has no
+project list.
+
+Write one entry per line. Blank lines and lines starting with `#` are ignored,
+and a leading `~` means the home directory. An entry ending in `/*` adds each
+non-hidden subdirectory; any other entry adds that directory itself. Entries
+that do not exist are skipped.
+
+```text
+~/workspace/*
+~/.local/share/chezmoi
+```
+
+The file is read each time the picker opens, so no reload is needed.
 
 ## OpenCode Configuration
 
