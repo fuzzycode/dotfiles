@@ -21,7 +21,6 @@ rex.bind("ctrl+k", "pane.focus.up")
 rex.bind("ctrl+l", "pane.focus.right")
 rex.bind("ctrl+shift+h", "client.tab.previous")
 rex.bind("ctrl+shift+l", "client.tab.next")
-rex.bind("cmd+o", "client.quick_terminal.toggle")
 
 local function find_window(view, block_id)
   for _, window in ipairs(view.windows or {}) do
@@ -64,8 +63,10 @@ bind_prefixed("x", "close_pane_or_tab")
 local home = os.getenv("HOME")
 local projects_file = {{ joinPath .xdgConfigDir "dotfiles-local" "rex" "projects" | quote }}
 local default_project_entries = { "~/workspace/*" }
+local fish = {{ if lookPath "fish" }}{{ lookPath "fish" | quote }}{{ else }}nil{{ end }}
+local git = {{ if lookPath "git" }}{{ lookPath "git" | quote }}{{ else }}"git"{{ end }}
 -- Sessions created from config use the account's login shell, not the shell set in the Rex app.
-local shell = {{ if lookPath "fish" }}{{ lookPath "fish" | quote }}{{ else }}nil{{ end }}
+local shell = fish
 
 local function basename(path)
   return path:match("([^/]+)/*$")
@@ -308,3 +309,68 @@ rex.action{
 }
 
 bind_prefixed("a", "select_agent")
+
+local terminal_creator = "com.superlogical.terminal"
+local quick_terminal_label = "quick-terminal"
+
+local function find_session_id(label)
+  local result, err = rex.call("session.list")
+  if result == nil then error(err, 0) end
+  for _, s in ipairs(result.sessions or {}) do
+    if s.label == label then return s.session_id end
+  end
+end
+
+local function project_root(block_id)
+  local process = block_id and rex.block.call(terminal_creator, "process", { block_id = block_id })
+  local cwd = process and process.foreground and process.foreground.cwd
+  if cwd == nil then return home end
+  local r = rex.exec({ git, "-C", cwd, "rev-parse", "--show-toplevel" }, { timeout = 5 })
+  if r == nil or not r.ok then return home end
+  return (r.stdout:gsub("%s+$", ""))
+end
+
+local function check_exec(r, err)
+  if r == nil then error(err, 0) end
+  if not r.ok then error(r.stderr, 0) end
+  return r
+end
+
+local function terminal_block_ids(session_id)
+  local r = check_exec(rex.exec({ rex_cli, "block", "ls", "-s", session_id, "--json" }, { timeout = 5 }))
+  local ids = {}
+  for _, block in ipairs(rex.json.decode(r.stdout).blocks or {}) do
+    if block.creator_name == terminal_creator then table.insert(ids, block.block_id) end
+  end
+  return ids
+end
+
+-- The quick terminal is one session shared by every workspace. Its fish shells
+-- cd themselves when this universal variable changes (see
+-- fish/conf.d/rex-quick-terminal.fish), so nothing is typed over a half-written
+-- command line.
+local function point_quick_terminal_at(session_id, dir)
+  local blocks = terminal_block_ids(session_id)
+  if #blocks == 0 then return end
+  check_exec(rex.exec(append_all(
+    { fish, "-c", "set -U __rex_quick_terminal_cd $argv", "--", tostring(os.time()), dir },
+    blocks), { timeout = 5 }))
+end
+
+rex.action{
+  name = "toggle_quick_terminal",
+  title = "Toggle Quick Terminal in Project",
+  category = "Window",
+  keywords = "quick terminal quake dropdown project root directory cd",
+  run = function(ctx)
+    local ok, err = pcall(function()
+      local session_id = find_session_id(quick_terminal_label)
+      if fish == nil or session_id == nil or session_id == ctx.session_id then return end
+      point_quick_terminal_at(session_id, project_root(ctx.block_id))
+    end)
+    if not ok then rex.log("warn", "toggle_quick_terminal: " .. tostring(err)) end
+    rex.client.queue("client.quick_terminal.toggle")
+  end,
+}
+
+rex.bind("cmd+o", "toggle_quick_terminal")
