@@ -23,7 +23,7 @@ rex.bind("ctrl+shift+h", "client.tab.previous")
 rex.bind("ctrl+shift+l", "client.tab.next")
 rex.bind("cmd+o", "client.quick_terminal.toggle")
 
-local function window_block_count(view, block_id)
+local function find_window(view, block_id)
   for _, window in ipairs(view.windows or {}) do
     local count, contains_block = 0, false
     for _, layer in ipairs(window.layers or {}) do
@@ -32,7 +32,7 @@ local function window_block_count(view, block_id)
         if block.block_id == block_id then contains_block = true end
       end
     end
-    if contains_block then return count end
+    if contains_block then return window, count end
   end
 end
 
@@ -44,10 +44,17 @@ rex.action{
   run = function(ctx)
     local view, err = rex.session.view{}
     if view == nil then error(err, 0) end
-    if window_block_count(view, ctx.block_id) == 1 then
+    local window, block_count = find_window(view, ctx.block_id)
+    if window == nil then error("close_pane_or_tab: the pane is not in a tab", 0) end
+    if block_count > 1 then
+      rex.client.queue("pane.close")
+    elseif #view.windows == 1 then
+      -- The app applies its "Closing last tab" setting only when it closes the tab itself.
       rex.client.queue("client.tab.close")
     else
-      rex.client.queue("pane.close")
+      -- client.tab.close takes no target, so the app may close a different tab than the one holding this pane.
+      local _, close_err = rex.session.close_window{ window_id = window.window_id, undoable = true }
+      if close_err ~= nil then error(close_err, 0) end
     end
   end,
 }
