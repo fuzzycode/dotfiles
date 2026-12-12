@@ -17,6 +17,15 @@ set -eufo pipefail
 defaults write com.superlogical.rex Workspace.terminalFontName -string {{ .terminal.font.family | quote }}
 defaults write com.superlogical.rex Workspace.terminalFontStyle -string {{ .terminal.font.style | quote }}
 defaults write com.superlogical.rex Workspace.terminalFontPointSize -float {{ .terminal.font.size }}
+defaults write com.superlogical.rex Workspace.terminalCopyOnSelect -bool true
+defaults write com.superlogical.rex Workspace.terminalSmoothScrolling -bool true
+defaults write com.superlogical.rex Workspace.terminalCursorBlinkUsesCustomInterval -bool false
+defaults write com.superlogical.rex Workspace.terminalCursorBlinkIntervalMilliseconds -int 0
+defaults write com.superlogical.rex Workspace.tabIconTintMode -string off
+defaults write com.superlogical.rex Workspace.appIcon -string shell
+defaults write com.superlogical.rex Workspace.activityGrouping -string priority
+defaults write com.superlogical.rex Workspace.playsProgramActivitySounds -bool false
+defaults write com.superlogical.rex rex.agents.names-sessions -bool true
 
 {{ if lookPath "fish" -}}
 defaults write com.superlogical.rex Workspace.terminalStartupCommand -string {{ lookPath "fish" | quote }}
@@ -27,6 +36,7 @@ defaults delete com.superlogical.rex Workspace.terminalStartupCommand 2>/dev/nul
 # Workspace.customThemes holds every Rex custom theme, so themes added only in Rex are replaced.
 defaults write com.superlogical.rex Workspace.customThemes -data "$(xxd -p {{ $themesFile | quote }} | tr -d '\n')"
 defaults write com.superlogical.rex Workspace.darkThemeID -string {{ $themeID | quote }}
+defaults write com.superlogical.rex Workspace.lightThemeID -string merino-light
 
 echo "Rex config updated. Restart Rex if the font, theme, or shell does not change."
 
