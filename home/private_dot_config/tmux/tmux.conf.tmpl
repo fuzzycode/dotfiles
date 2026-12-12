@@ -12,7 +12,10 @@ set -g status-interval 3
 set -g mouse on
 set -g detach-on-destroy off
 set -g pane-border-status off
-set -g allow-set-title off
+# Accept application titles and recognize Pi without renaming all Node apps.
+set -g allow-set-title on
+set -g automatic-rename on
+set -g automatic-rename-format '#{?#{&&:#{==:#{pane_current_command},node},#{m:π - *,#{pane_title}}},pi,#{pane_current_command}}'
 # set -g pane-border-format "#{?@pane_title_explicit,#{pane_title},}"
 # set-hook -g window-layout-changed 'run-shell "~/.config/tmux/scripts/update-pane-border-status.sh #{hook_window}"'
 # run-shell 'tmux list-windows -a -F "#{window_id}" | while read -r window_id; do ~/.config/tmux/scripts/update-pane-border-status.sh "$window_id"; done'
