@@ -21,6 +21,10 @@ set -g automatic-rename-format '#{?#{&&:#{==:#{pane_current_command},node},#{m:Ï
 # run-shell 'tmux list-windows -a -F "#{window_id}" | while read -r window_id; do ~/.config/tmux/scripts/update-pane-border-status.sh "$window_id"; done'
 set -g history-limit 1000000
 
+# Suggested settings from Pi Agent
+set -g extended-keys-format csi-u
+set -g extended-keys on
+
 #######
 # Key Bindings
 #######
