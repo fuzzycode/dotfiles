@@ -102,6 +102,26 @@ that do not exist are skipped.
 
 The file is read each time the picker opens, so no reload is needed.
 
+## Terminal Font Size
+
+`home/.chezmoidata/terminal.yaml` sets the Ghostty and Rex font. On macOS,
+`size` applies when any external display is connected and `laptop_size` when
+only the built-in display is. The `net.bjornlarsson.terminal-font-size`
+LaunchAgent runs `~/.local/libexec/display-watch`, which chezmoi compiles from
+`home/.chezmoitemplates/display-watch.swift`. It runs
+`~/.local/bin/terminal-font-size auto` at login and after every display change.
+
+That command writes `font-size` to `~/.local/state/ghostty/font-size`, which the
+Ghostty config includes, and sends Ghostty `SIGUSR2` to reload. It also writes
+Rex's `Workspace.terminalFontPointSize` default, which Rex reads at launch, and
+sends the size to each running Rex app through the
+`client.setting.terminal.typography.size` action. Rex accepts that action only
+with Remote Control on (Rex Settings > General), which the Rex config script
+turns on. Run
+`terminal-font-size laptop`, `external`, or a point size to override the size
+until the next display change. The agent logs to
+`~/Library/Logs/terminal-font-size.log`.
+
 ## OpenCode Configuration
 
 OpenCode uses the standard local directory, with only a small portable baseline

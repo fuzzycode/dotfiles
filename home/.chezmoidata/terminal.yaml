@@ -3,4 +3,7 @@ terminal:
   font:
     family: JetBrainsMono Nerd Font
     style: Bold
+    # Used when an external display is connected, and wherever displays are not detected.
     size: 20
+    # Used on macOS when only the built-in display is connected.
+    laptop_size: 16

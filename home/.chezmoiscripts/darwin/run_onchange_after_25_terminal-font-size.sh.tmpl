@@ -1,0 +1,29 @@
+{{- if eq .chezmoi.os "darwin" -}}
+{{- $source := joinPath .chezmoi.sourceDir ".chezmoitemplates" "display-watch.swift" -}}
+{{- $agent := joinPath .chezmoi.sourceDir "Library" "LaunchAgents" "net.bjornlarsson.terminal-font-size.plist.tmpl" -}}
+#!/bin/bash
+
+# Reruns when the watcher, the LaunchAgent, or the font sizes change.
+# display-watch.swift: {{ include $source | sha256sum }}
+# LaunchAgent: {{ include $agent | sha256sum }}
+# Font sizes: {{ .terminal.font.size }} {{ .terminal.font.laptop_size }}
+
+set -eufo pipefail
+
+label=net.bjornlarsson.terminal-font-size
+domain="gui/$(id -u)"
+plist="$HOME/Library/LaunchAgents/$label.plist"
+
+mkdir -p "$HOME/.local/libexec"
+swiftc -parse-as-library -O -o "$HOME/.local/libexec/display-watch" {{ $source | quote }}
+
+# Restarting the agent applies the current sizes, because it runs
+# terminal-font-size when it starts. bootstrap fails until the previous
+# instance has stopped, so retry briefly.
+launchctl bootout "$domain/$label" 2>/dev/null || true
+for _ in 1 2 3 4 5 6 7 8 9; do
+    launchctl bootstrap "$domain" "$plist" 2>/dev/null && exit 0
+    sleep 0.5
+done
+launchctl bootstrap "$domain" "$plist"
+{{ end -}}

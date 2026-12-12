@@ -2,6 +2,11 @@
 font-family = {{ .terminal.font.family }}
 font-style = {{ .terminal.font.style }}
 font-size = {{ .terminal.font.size }}
+{{- if eq .chezmoi.os "darwin" }}
+# ~/.local/bin/terminal-font-size writes this file to switch the size with the
+# connected displays. It loads after this file, so its font-size wins.
+config-file = ?{{ .xdgStateDir }}/ghostty/font-size
+{{- end }}
 theme = {{ .terminal.theme }}
 term = xterm-ghostty
 {{ if lookPath "fish" }}

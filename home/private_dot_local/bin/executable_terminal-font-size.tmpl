@@ -1,0 +1,72 @@
+#!/bin/sh
+
+# Sets the Ghostty and Rex font size for the connected displays.
+#
+# Usage: terminal-font-size [auto|laptop|external|POINTS]
+#
+# auto, the default, uses the external size when any display other than the
+# built-in one is connected, and the laptop size otherwise. The
+# net.bjornlarsson.terminal-font-size LaunchAgent runs it in auto mode
+# whenever the display configuration changes.
+
+set -eu
+
+# The LaunchAgent's PATH has only the system directories.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+
+external_size={{ .terminal.font.size }}
+laptop_size={{ .terminal.font.laptop_size }}
+display_watch="$HOME/.local/libexec/display-watch"
+ghostty_include="{{ .xdgStateDir }}/ghostty/font-size"
+
+usage() {
+    echo "usage: terminal-font-size [auto|laptop|external|POINTS]" >&2
+    exit 64
+}
+
+case "${1:-auto}" in
+    auto)
+        if [ -x "$display_watch" ] && [ "$("$display_watch" --class)" = builtin ]; then
+            size=$laptop_size
+        else
+            size=$external_size
+        fi
+        ;;
+    laptop) size=$laptop_size ;;
+    external) size=$external_size ;;
+    '' | . | *[!0-9.]*) usage ;;
+    *) size=$1 ;;
+esac
+
+# Ghostty loads this file from its config and reloads on SIGUSR2. Terminals
+# whose size was changed by hand keep that size.
+line="font-size = $size"
+if [ "$(cat "$ghostty_include" 2>/dev/null)" != "$line" ]; then
+    mkdir -p "$(dirname "$ghostty_include")"
+    printf '%s\n' "$line" >"$ghostty_include"
+    pkill -USR2 -x ghostty 2>/dev/null || true
+    echo "Ghostty font size: $size"
+fi
+
+rex="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+if [ -x "$rex" ]; then
+    if [ "$(defaults read com.superlogical.rex Workspace.terminalFontPointSize 2>/dev/null)" != "$size" ]; then
+        defaults write com.superlogical.rex Workspace.terminalFontPointSize -float "$size"
+        echo "Rex font size: $size"
+    fi
+
+    # Rex reads that default only at launch, so also send the size to each
+    # running Rex app. Rex can't report the current size, so send it every
+    # time. Apps accept the action only with Remote Control turned on in
+    # Rex Settings > General.
+    rex_app() {
+        "$rex" -S "unix://$HOME/Library/Application Support/rex/server.sock" \
+            --autostart=false --timeout 3s "$@"
+    }
+    clients=$(rex_app client ls --json 2>/dev/null |
+        jq -r '.clients[] | select(.info.kind == "app") | .client_id' 2>/dev/null) || true
+    for client in $clients; do
+        rex_app -C "$client" do client.setting.terminal.typography.size value="$size" >/dev/null 2>&1 ||
+            echo "Rex: could not apply the font size; turn on Remote Control in Rex Settings > General." >&2
+    done
+fi

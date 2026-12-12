@@ -16,7 +16,7 @@ set -eufo pipefail
 # Rex reads terminal settings from macOS defaults; init.lua does not support them yet.
 defaults write com.superlogical.rex Workspace.terminalFontName -string {{ .terminal.font.family | quote }}
 defaults write com.superlogical.rex Workspace.terminalFontStyle -string {{ .terminal.font.style | quote }}
-defaults write com.superlogical.rex Workspace.terminalFontPointSize -float {{ .terminal.font.size }}
+# ~/.local/bin/terminal-font-size sets Workspace.terminalFontPointSize for the connected displays.
 defaults write com.superlogical.rex Workspace.terminalCopyOnSelect -bool true
 defaults write com.superlogical.rex Workspace.terminalSmoothScrolling -bool true
 defaults write com.superlogical.rex Workspace.terminalCursorBlinkUsesCustomInterval -bool false
@@ -26,6 +26,8 @@ defaults write com.superlogical.rex Workspace.appIcon -string shell
 defaults write com.superlogical.rex Workspace.activityGrouping -string priority
 defaults write com.superlogical.rex Workspace.playsProgramActivitySounds -bool false
 defaults write com.superlogical.rex rex.agents.names-sessions -bool true
+# Lets terminal-font-size change the font size of the running app.
+defaults write com.superlogical.rex rex.client.remoteControl -bool true
 
 {{ if lookPath "fish" -}}
 defaults write com.superlogical.rex Workspace.terminalStartupCommand -string {{ lookPath "fish" | quote }}
