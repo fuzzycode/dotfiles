@@ -28,7 +28,7 @@ tmux:
     clean: '#[fg=#6e6a86,bg=#393552]'
     insertions: '#[fg=#9ccfd8,bg=#393552]'
     deletions: '#[fg=#eb6f92,bg=#393552]'
-  layout: [branch, ' ', flags]
+  layout: [branch, .., remote-branch, divergence, ' ', flags]
   options:
     branch_max_len: 32
     branch_trim: right
