@@ -56,6 +56,7 @@ This inventory records the initial ownership review. It is deliberately conserva
 | `~/.config/yazi/theme.toml` | `home/private_dot_config/yazi/theme.toml` | `managed` | Rose Pine Moon UI theme; no generated Yazi state is managed |
 | `~/.ignore` | `home/dot_ignore` | `managed` | Validate target ownership |
 | `~/.local/bin/rex` | `home/private_dot_local/bin/symlink_rex.tmpl` | `managed` | macOS-only link to the Rex CLI inside `Rex.app`; removed when Rex is not installed |
+| `~/.pi/agent/extensions/btw/**` | `home/dot_pi/agent/extensions/btw/**` | `managed` | Pi `/btw` side-thread extension (alias `/handoff`) that opens Rex split panes; adapted from MIT-licensed `pi-herdr-btw`. Other `~/.pi` content (settings, packages, sessions, auth) stays unmanaged. Test with `node --test tests/pi-btw.test.ts` |
 
 ## Chezmoi Source-Only Items
 
