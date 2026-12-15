@@ -8,7 +8,5 @@ skills:
       skill: ast-grep-outline
     - source: github/awesome-copilot
       skill: conventional-commit
-    - source: herdrdev/herdr
-      skill: herdr
     - source: kepano/obsidian-skills
       skill: "*"
