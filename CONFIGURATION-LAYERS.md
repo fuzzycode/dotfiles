@@ -106,21 +106,30 @@ The file is read each time the picker opens, so no reload is needed.
 
 `home/.chezmoidata/terminal.yaml` sets the Ghostty and Rex font. On macOS,
 `size` applies when any external display is connected and `laptop_size` when
-only the built-in display is. The `net.bjornlarsson.terminal-font-size`
-LaunchAgent runs `~/.local/libexec/display-watch`, which chezmoi compiles from
-`home/.chezmoitemplates/display-watch.swift`. It runs
-`~/.local/bin/terminal-font-size auto` at login and after every display change.
+only the built-in display is. `~/.local/bin/terminal-font-size` switches
+between them: `external` and `laptop` pick a size, a number sets that point
+size, and `auto`, the default, picks by the displays `system_profiler` reports.
 
-That command writes `font-size` to `~/.local/state/ghostty/font-size`, which the
+Stecker runs it when a monitor connects or disconnects. Stecker only runs
+Shortcuts, so it needs two Shortcuts, each with one Run Shell Script action
+(Shortcuts Settings > Advanced > Allow Running Scripts must be on):
+
+```sh
+"$HOME/.local/bin/terminal-font-size" external   # on connect
+"$HOME/.local/bin/terminal-font-size" laptop     # on disconnect
+```
+
+Stecker sees USB and Thunderbolt devices, so the monitor, or the dock it hangs
+off, must show up as one. Stecker and its Shortcuts are set up by hand and not
+managed by chezmoi.
+
+The command writes `font-size` to `~/.local/state/ghostty/font-size`, which the
 Ghostty config includes, and sends Ghostty `SIGUSR2` to reload. It also writes
 Rex's `Workspace.terminalFontPointSize` default, which Rex reads at launch, and
 sends the size to each running Rex app through the
 `client.setting.terminal.typography.size` action. Rex accepts that action only
 with Remote Control on (Rex Settings > General), which the Rex config script
-turns on. Run
-`terminal-font-size laptop`, `external`, or a point size to override the size
-until the next display change. The agent logs to
-`~/Library/Logs/terminal-font-size.log`.
+turns on. A size set by hand lasts until the next time Stecker runs it.
 
 ## OpenCode Configuration
 

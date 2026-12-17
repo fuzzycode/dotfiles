@@ -1,0 +1,15 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+
+# Removes the display watcher that used to switch the terminal font size.
+# Stecker now runs terminal-font-size when a monitor connects or disconnects.
+
+set -eu
+
+label=net.bjornlarsson.terminal-font-size
+
+launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+rm -f "$HOME/Library/LaunchAgents/$label.plist" \
+    "$HOME/.local/libexec/display-watch"
+rmdir "$HOME/.local/libexec" 2>/dev/null || true
+{{ end -}}

@@ -1,6 +1,5 @@
 {{ if ne .chezmoi.os "darwin" }}
 .config/homebrew/**
-Library/LaunchAgents/**
 .local/bin/terminal-font-size
 {{ end }}
 {{ if eq .chezmoi.os "windows" }}

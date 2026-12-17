@@ -5,18 +5,17 @@
 # Usage: terminal-font-size [auto|laptop|external|POINTS]
 #
 # auto, the default, uses the external size when any display other than the
-# built-in one is connected, and the laptop size otherwise. The
-# net.bjornlarsson.terminal-font-size LaunchAgent runs it in auto mode
-# whenever the display configuration changes.
+# built-in one is connected, and the laptop size otherwise. Stecker automations
+# run it with external when a monitor connects and laptop when it disconnects,
+# through Shortcuts with a Run Shell Script action.
 
 set -eu
 
-# The LaunchAgent's PATH has only the system directories.
+# Shortcuts' shell has only the system directories in PATH.
 PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
 
 external_size={{ .terminal.font.size }}
 laptop_size={{ .terminal.font.laptop_size }}
-display_watch="$HOME/.local/libexec/display-watch"
 ghostty_include="{{ .xdgStateDir }}/ghostty/font-size"
 
 usage() {
@@ -24,9 +23,22 @@ usage() {
     exit 64
 }
 
+# Exits 1 when only the built-in display is connected. The built-in display is
+# the one system_profiler reports as spdisplays_internal, and it is missing
+# with the lid closed.
+has_external_display() {
+    system_profiler SPDisplaysDataType -json 2>/dev/null |
+        jq -e '[.SPDisplaysDataType[]?.spdisplays_ndrvs[]?
+                | select(.spdisplays_connection_type != "spdisplays_internal")]
+               | length > 0' >/dev/null
+}
+
 case "${1:-auto}" in
     auto)
-        if [ -x "$display_watch" ] && [ "$("$display_watch" --class)" = builtin ]; then
+        # Anything but a clear answer, such as a missing jq, means external.
+        status=0
+        has_external_display || status=$?
+        if [ "$status" -eq 1 ]; then
             size=$laptop_size
         else
             size=$external_size
